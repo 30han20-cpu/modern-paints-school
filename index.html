@@ -124,6 +124,119 @@
 </head>
 <body class="antialiased selection:bg-gold-500 selection:text-navy-950">
 
+    <!-- Standalone Full-Page Authentication Gate (Shown first before entering the site) -->
+    <div id="auth-gate-page" class="min-h-screen hero-pattern flex flex-col justify-center items-center p-4 sm:p-6 relative z-50">
+        <div class="w-full max-w-md">
+            <!-- School & Sponsors Header -->
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-3xl shadow-gold">
+                    <i class="fa-solid fa-paint-roller"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                    مدرسة الدهانات والديكورات الحديثة
+                </h1>
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
+                    <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold">
+                        برعاية GLC Paints
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold">
+                        الوكيل MP Define
+                    </span>
+                </div>
+            </div>
+
+            <!-- Auth Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-500/35 shadow-card">
+                <!-- Switch Tabs -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 bg-navy-950 rounded-2xl border border-white/10 mb-6">
+                    <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs sm:text-sm font-black gold-gradient-bg text-navy-950 transition-all">
+                        تسجيل الدخول
+                    </button>
+                    <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all">
+                        إنشاء حساب جديد
+                    </button>
+                </div>
+
+                <!-- Error Message -->
+                <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold"></div>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleUserLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف أو ID GLC</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-id-badge absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                            <input type="text" id="login-identifier" required placeholder="أدخل رقم الهاتف أو ID GLC" class="w-full bg-navy-950 border border-white/15 rounded-xl pr-10 pl-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-navy-950 border border-white/15 rounded-xl pr-10 pl-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        <span>دخول إلى الموقع</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" onsubmit="handleUserRegister(event)" class="hidden space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الرباعي <span class="text-rose-400">*</span></label>
+                        <input type="text" id="signup-name" required placeholder="الاسم الرباعي بالكامل" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف <span class="text-rose-400">*</span></label>
+                            <input type="tel" id="signup-phone" required placeholder="010xxxxxxxx" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">ID GLC <span class="text-rose-400">*</span></label>
+                            <input type="text" id="signup-glcid" required placeholder="GLC-123" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">الرقم القومي (اختياري)</label>
+                            <input type="text" id="signup-nid" maxlength="14" placeholder="14 رقم" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">التخصص / الصفة</label>
+                            <select id="signup-role" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-400">
+                                <option value="فني دهانات وديكورات">فني دهانات وديكورات</option>
+                                <option value="مهندس ديكور">مهندس ديكور</option>
+                                <option value="مقاول تشطيبات">مقاول تشطيبات</option>
+                                <option value="تاجر / موزع GLC">تاجر / موزع GLC</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور <span class="text-rose-400">*</span></label>
+                        <input type="password" id="signup-password" required minlength="4" placeholder="اختر كلمة مرور (4 أحرف أو أكثر)" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                    </div>
+                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        <span>تسجيل الدخول للموقع</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </form>
+
+                <!-- Quick Install App Button on Auth Page -->
+                <div class="mt-5 pt-4 border-t border-white/10 text-center">
+                    <button onclick="triggerAppInstall()" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>
+                        <span>تثبيت التطبيق على الهاتف أو اللابتوب</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website Wrapper (Hidden until user logs in or registers) -->
+    <div id="main-website-container" class="hidden">
+
     <!-- Top Navigation Bar -->
     <header class="fixed top-0 inset-x-0 z-40 glass-card border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -154,6 +267,12 @@
 
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-2">
+                    <!-- User Profile / Logout Button -->
+                    <button id="nav-auth-btn" onclick="openProfileModal()" class="bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/40 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5" title="ملفي الشخصي">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span id="nav-auth-label">حسابي</span>
+                    </button>
+
                     <!-- Install App Button (PWA) -->
                     <button id="install-app-btn" onclick="triggerAppInstall()" class="bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5" title="تثبيت التطبيق على الهاتف أو اللابتوب">
                         <i class="fa-solid fa-download"></i>
@@ -176,6 +295,10 @@
 
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <button onclick="toggleMobileMenu(); openProfileModal();" class="w-full text-right px-4 py-2.5 rounded-xl text-sky-300 bg-sky-500/15 border border-sky-500/30 font-bold flex items-center gap-2">
+                <i class="fa-solid fa-user-check"></i>
+                <span id="mobile-auth-label">حسابي الشخصي</span>
+            </button>
             <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">الرئيسية</a>
             <a href="#encyclopedia" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">موسوعة الدهانات والديكورات</a>
             <a href="#calculator" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">حاسبة الدهانات ومحاكي الألوان</a>
@@ -634,6 +757,8 @@
         </div>
     </footer>
 
+    </div> <!-- End of #main-website-container -->
+
     <!-- Admin Dashboard Modal (Registrants Sheet & Excel Export) -->
     <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -756,6 +881,131 @@
         </div>
     </div>
 
+    <!-- User Login / Register Modal -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative text-right max-h-[92vh] overflow-y-auto">
+            <button onclick="closeAuthModal()" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-navy-800 hover:bg-rose-500/20 text-slate-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Logged In Profile View -->
+            <div id="auth-profile-view" class="hidden text-center">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-2xl shadow-gold">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-2">عضو مسجل في المدرسة</span>
+                <h3 id="profile-name-display" class="text-xl font-black text-white mb-1"></h3>
+                <p id="profile-role-display" class="text-xs text-gold-400 font-bold mb-5"></p>
+
+                <div class="bg-navy-950 rounded-2xl p-4 text-right space-y-2.5 border border-white/10 text-xs sm:text-sm mb-5">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">رقم الهاتف:</span>
+                        <span id="profile-phone-display" class="font-mono font-bold text-white" dir="ltr"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">ID GLC:</span>
+                        <span id="profile-glcid-display" class="font-mono font-bold text-sky-300" dir="ltr"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">الرقم القومي:</span>
+                        <span id="profile-nid-display" class="font-mono font-bold text-slate-300" dir="ltr"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <a href="#iftar-section" onclick="closeAuthModal()" class="w-full gold-gradient-bg text-navy-950 font-black py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>الانتقال لتسجيل الإفطار الرمضاني</span>
+                    </a>
+                    <button onclick="logoutUser()" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-bold py-2.5 rounded-xl text-xs">
+                        <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login & Register Tabs View -->
+            <div id="auth-forms-view">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-11 h-11 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-white">بوابة أعضاء المدرسة</h3>
+                        <p class="text-xs text-slate-400">برعاية GLC Paints • الوكيل MP Define</p>
+                    </div>
+                </div>
+
+                <!-- Switch Tabs -->
+                <div class="grid grid-cols-2 gap-2 p-1 bg-navy-950 rounded-2xl border border-white/10 mb-5">
+                    <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs sm:text-sm font-black gold-gradient-bg text-navy-950 transition-all">
+                        تسجيل الدخول
+                    </button>
+                    <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all">
+                        إنشاء حساب جديد
+                    </button>
+                </div>
+
+                <!-- Error Message -->
+                <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold"></div>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleUserLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف أو ID GLC</label>
+                        <input type="text" id="login-identifier" required placeholder="أدخل رقم الهاتف أو ID GLC" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
+                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                    </div>
+                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all">
+                        دخول إلى حسابي
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" onsubmit="handleUserRegister(event)" class="hidden space-y-3.5">
+    <!-- Logged-in Member Profile Modal -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative text-center">
+            <button onclick="closeProfileModal()" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-navy-800 hover:bg-rose-500/20 text-slate-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-2xl shadow-gold">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-2">عضو مسجل في المدرسة</span>
+            <h3 id="profile-name-display" class="text-xl font-black text-white mb-1"></h3>
+            <p id="profile-role-display" class="text-xs text-gold-400 font-bold mb-5"></p>
+
+            <div class="bg-navy-950 rounded-2xl p-4 text-right space-y-2.5 border border-white/10 text-xs sm:text-sm mb-5">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">رقم الهاتف:</span>
+                    <span id="profile-phone-display" class="font-mono font-bold text-white" dir="ltr"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">ID GLC:</span>
+                    <span id="profile-glcid-display" class="font-mono font-bold text-sky-300" dir="ltr"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">الرقم القومي:</span>
+                    <span id="profile-nid-display" class="font-mono font-bold text-slate-300" dir="ltr"></span>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="#iftar-section" onclick="closeProfileModal()" class="w-full gold-gradient-bg text-navy-950 font-black py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>الانتقال لتسجيل الإفطار الرمضاني</span>
+                </a>
+                <button onclick="logoutUser()" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-bold py-2.5 rounded-xl text-xs">
+                    <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج والعودة لصفحة الدخول
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Banner -->
     <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-800 border border-gold-500/40 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5">
         <i class="fa-solid fa-circle-info text-gold-400"></i>
@@ -766,6 +1016,8 @@
     <script>
         // 1. Constants & Storage Keys
         const STORAGE_KEY = 'modern_paints_iftar_2027_v1';
+        const USERS_STORAGE_KEY = 'modern_paints_users_v1';
+        const CURRENT_USER_KEY = 'modern_paints_current_user_v1';
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnpdgaye';
         const ADMIN_EMAIL = '30han20@gmail.com';
         const ADMIN_PASSCODE = '2027';
@@ -1214,11 +1466,132 @@
             }
         }
 
+        // 10. User Authentication (Login & Registration System)
+        function getRegisteredUsers() {
+            try {
+                return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function getCurrentUser() {
+            try {
+                return JSON.parse(localStorage.getItem(CURRENT_USER_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function updateAuthUI() {
+            const user = getCurrentUser();
+            const authGate = document.getElementById('auth-gate-page');
+            const mainSite = document.getElementById('main-website-container');
+            const navLabel = document.getElementById('nav-auth-label');
+            const mobileLabel = document.getElementById('mobile-auth-label');
+
+            if (user) {
+                // Hide standalone auth page and enter the main website immediately
+                authGate.classList.add('hidden');
+                mainSite.classList.remove('hidden');
+
+                const firstName = user.fullName.split(' ')[0];
+                navLabel.textContent = `أهلاً، ${firstName}`;
+                mobileLabel.textContent = `حسابي (${user.fullName})`;
+
+                document.getElementById('profile-name-display').textContent = user.fullName;
+                document.getElementById('profile-role-display').textContent = user.role;
+                document.getElementById('profile-phone-display').textContent = user.phone;
+                document.getElementById('profile-glcid-display').textContent = user.glcId;
+                document.getElementById('profile-nid-display').textContent = user.nationalId || 'غير مسجل';
+
+                // Auto-fill Ramadan Iftar form if empty
+                const regName = document.getElementById('reg-fullname');
+                const regPhone = document.getElementById('reg-phone');
+                const regGlc = document.getElementById('reg-glcid');
+                const regNid = document.getElementById('reg-nid');
+                if (regName && !regName.value) regName.value = user.fullName;
+                if (regPhone && !regPhone.value) regPhone.value = user.phone;
+                if (regGlc && !regGlc.value) regGlc.value = user.glcId;
+                if (regNid && !regNid.value && user.nationalId) regNid.value = user.nationalId;
+            } else {
+                // Show standalone auth page and keep main website hidden
+                authGate.classList.remove('hidden');
+                mainSite.classList.add('hidden');
+            }
+        }
+
+        function openProfileModal() {
+            updateAuthUI();
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+// ... existing code ... -->
+            users.push(newUser);
+            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(newUser));
+
+            // Notify Formspree about new member registration
+            fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `عضو جديد في مدرسة الدهانات - ${fullName}`,
+                    'نوع العملية': 'إنشاء حساب عضو جديد',
+                    'الاسم': fullName,
+                    'الهاتف': phone,
+                    'ID GLC': glcId,
+                    'الصفة': role
+                })
+            }).catch(() => {});
+
+            updateAuthUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToastMessage(`مرحباً بك يا ${fullName}! تم دخولك إلى الموقع بنجاح.`);
+        }
+
+        function handleUserLogin(event) {
+            event.preventDefault();
+            const identifier = document.getElementById('login-identifier').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            const errorBox = document.getElementById('auth-error-box');
+            errorBox.classList.add('hidden');
+
+            const users = getRegisteredUsers();
+            const matched = users.find(u => (u.phone === identifier || u.glcId === identifier) && u.password === password);
+
+            if (!matched) {
+                errorBox.textContent = 'بيانات الدخول غير صحيحة. تأكد من رقم الهاتف / ID GLC وكلمة المرور أو أنشئ حساباً جديداً.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(matched));
+            updateAuthUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToastMessage(`أهلاً بعودتك، ${matched.fullName}!`);
+        }
+
+        function logoutUser() {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            closeProfileModal();
+            updateAuthUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToastMessage('تم تسجيل الخروج من حسابك.');
+        }
+
         // Initialize on Load
         document.addEventListener('DOMContentLoaded', () => {
             renderManagement(managementMembers);
             calculatePaint();
             setupPWA();
+            updateAuthUI();
         });
     </script>
 </body>
