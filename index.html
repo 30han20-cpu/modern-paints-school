@@ -203,9 +203,10 @@
                 </div>
 
                 <!-- Admin Confirmation Email Field -->
-                <div id="admin-confirm-email-wrapper" class="hidden">
-                    <label class="block text-xs font-bold text-gold-400 mb-1">بريد تأكيد حساب الإدارة <span class="text-rose-400">*</span></label>
-                    <input type="email" id="signup-admin-email" value="30han20@gmail.com" placeholder="30han20@gmail.com" class="w-full bg-navy-950 border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                <div id="admin-confirm-email-wrapper" class="hidden space-y-2">
+                    <label class="block text-xs font-bold text-gold-400">البريد الإلكتروني لتأكيد حساب الإدارة <span class="text-rose-400">*</span></label>
+                    <input type="email" id="signup-admin-email" placeholder="example@domain.com" class="w-full bg-navy-950 border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                    <p class="text-[11px] text-slate-400">سيتم إرسال رسالة تأكيد تحتوي على رمز التحقق ورابط التفعيل إلى هذا البريد.</p>
                 </div>
 
                 <div>
@@ -223,15 +224,22 @@
             <div id="admin-pending-confirm-box" class="hidden mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-xs space-y-3">
                 <div class="font-extrabold text-amber-300 flex items-center gap-2">
                     <i class="fa-solid fa-envelope-circle-check text-base"></i>
-                    <span>تم إرسال رابط التأكيد (Confirm) إلى البريد الإلكتروني</span>
+                    <span>تم إرسال رسالة التأكيد إلى البريد الإلكتروني</span>
                 </div>
-                <p class="text-slate-300 leading-relaxed">
-                    حساب الإدارة مسجل الآن في حالة <strong class="text-white">بانتظار التأكيد</strong> ولن يدخل إلى الموقع إلا بعد الضغط على زر <strong class="text-gold-400">Confirm</strong> المرسل إلى: <span id="pending-admin-email-text" class="font-mono text-gold-300">30han20@gmail.com</span>
+                <p id="pending-admin-delivery-note" class="text-slate-300 leading-relaxed">
+                    حساب الإدارة مسجل الآن في حالة <strong class="text-white">بانتظار التأكيد</strong> ولن يدخل إلى الموقع إلا بعد تأكيد الرسالة المرسلة إلى: <span id="pending-admin-email-text" class="font-mono text-gold-300"></span>
                 </p>
+                <div class="space-y-2">
+                    <label class="block text-[11px] font-bold text-gold-300">أدخل رمز التأكيد (OTP) المرسل في رسالة البريد الإلكتروني:</label>
+                    <input type="text" id="pending-admin-otp-input" maxlength="6" placeholder="مثال: 482910" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white font-mono tracking-widest focus:outline-none focus:border-emerald-400" dir="ltr">
+                </div>
                 <div id="pending-confirm-link-box" class="p-2.5 rounded-xl bg-navy-950 border border-white/10 break-all text-[11px] text-sky-300 font-mono"></div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button type="button" id="confirm-admin-email-btn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-black text-xs cursor-pointer">
-                        <i class="fa-solid fa-check ml-1"></i> Confirm (تأكيد التفعيل من الإيميل)
+                        <i class="fa-solid fa-check ml-1"></i> تأكيد الحساب (Confirm)
+                    </button>
+                    <button type="button" id="resend-admin-email-btn" onclick="resendAdminConfirmationEmail()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-white/10 text-sky-300 font-bold text-xs cursor-pointer">
+                        <i class="fa-solid fa-rotate-right ml-1"></i> إعادة إرسال الرسالة
                     </button>
                     <button type="button" onclick="cancelPendingAdminRegistration()" class="text-slate-400 hover:text-white text-xs font-bold cursor-pointer">
                         إلغاء
@@ -1083,7 +1091,6 @@
     <script>
         // Constants & Storage Keys
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnpdgaye';
-        const ADMIN_CONFIRM_EMAIL = '30han20@gmail.com';
         const STORAGE_KEY = 'modern_paints_iftar_2027_v1';
         const USERS_DB_KEY = 'modern_paints_users_db_v1';
         const CURRENT_USER_KEY = 'modern_paints_current_user_v1';
@@ -1235,23 +1242,25 @@
         function toggleAdminEmailField() {
             const roleEl = document.getElementById('signup-role');
             const wrapper = document.getElementById('admin-confirm-email-wrapper');
-            const emailInput = document.getElementById('signup-admin-email');
             if (!roleEl || !wrapper) return;
             const isAdmin = roleEl.value === 'الإدارة';
             wrapper.classList.toggle('hidden', !isAdmin);
-            if (isAdmin && emailInput && !emailInput.value.trim()) {
-                emailInput.value = ADMIN_CONFIRM_EMAIL;
-            }
         }
 
         function renderPendingAdminBox(pendingData) {
             const box = document.getElementById('admin-pending-confirm-box');
             const emailText = document.getElementById('pending-admin-email-text');
             const linkBox = document.getElementById('pending-confirm-link-box');
+            const deliveryNote = document.getElementById('pending-admin-delivery-note');
             if (!box || !pendingData) return;
 
-            if (emailText) emailText.textContent = pendingData.confirmEmail || ADMIN_CONFIRM_EMAIL;
-            if (linkBox) linkBox.textContent = pendingData.confirmUrl;
+            if (emailText) emailText.textContent = pendingData.confirmEmail;
+            if (linkBox) linkBox.textContent = `رابط التفعيل المباشر: ${pendingData.confirmUrl}`;
+            if (deliveryNote) {
+                deliveryNote.innerHTML = pendingData.emailSent
+                    ? `تم إرسال رسالة التأكيد فعلياً إلى البريد <strong class="text-emerald-300 font-mono">${escapeHtml(pendingData.confirmEmail)}</strong>. الحساب في حالة <strong class="text-white">بانتظار التأكيد</strong> ولن يدخل للموقع إلا بعد تأكيد الكود أو فتح الرابط.`
+                    : `حساب الإدارة مسجل الآن في حالة <strong class="text-white">بانتظار التأكيد</strong> للبريد <strong class="text-gold-300 font-mono">${escapeHtml(pendingData.confirmEmail)}</strong> ولن يدخل إلى الموقع إلا بعد إتمام التأكيد.`;
+            }
             box.classList.remove('hidden');
         }
 
@@ -1261,15 +1270,76 @@
             if (box) box.classList.add('hidden');
         }
 
+        async function dispatchAdminConfirmationEmail(pendingAdmin) {
+            try {
+                const res = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        email: pendingAdmin.confirmEmail,
+                        _replyto: pendingAdmin.confirmEmail,
+                        _subject: `رسالة تأكيد حساب إدارة - مدرسة الدهانات (${pendingAdmin.otpCode})`,
+                        'رسالة_التأكيد': 'يرجى تأكيد حساب الإدارة لتفعيل الدخول إلى موقع مدرسة الدهانات والديكورات الحديثة',
+                        'البريد_المرسل_إليه': pendingAdmin.confirmEmail,
+                        'الاسم': pendingAdmin.fullName,
+                        'رقم_الهاتف': pendingAdmin.phone,
+                        'ID_GLC': pendingAdmin.glcId,
+                        'رمز_التأكيد_OTP': pendingAdmin.otpCode,
+                        'رابط_التأكيد_Confirm': pendingAdmin.confirmUrl
+                    })
+                });
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function resendAdminConfirmationEmail() {
+            const pending = getPendingAdmin();
+            if (!pending) {
+                showAuthError('لا يوجد طلب تأكيد معلق لإعادة إرساله.');
+                return;
+            }
+            const btn = document.getElementById('resend-admin-email-btn');
+            const orig = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin ml-1"></i> جاري الإرسال...`;
+            }
+            const sent = await dispatchAdminConfirmationEmail(pending);
+            pending.emailSent = sent;
+            localStorage.setItem(PENDING_ADMIN_KEY, JSON.stringify(pending));
+            renderPendingAdminBox(pending);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+            showToastMessage(sent ? `تم إرسال رسالة التأكيد إلى ${pending.confirmEmail}` : 'تعذر الإرسال الفوري، يمكنك تأكيد الكود أو الرابط.');
+        }
+
         function activatePendingAdminAccount(tokenFromUrl = null) {
+            clearAuthError();
             const pending = getPendingAdmin();
             if (!pending) {
                 showAuthError('لا يوجد طلب تأكيد حساب إدارة معلق.');
                 return;
             }
-            if (tokenFromUrl && pending.token !== tokenFromUrl) {
-                showAuthError('رابط التأكيد غير صالح أو منتهي.');
-                return;
+
+            if (tokenFromUrl) {
+                if (pending.token !== tokenFromUrl) {
+                    showAuthError('رابط التأكيد غير صالح أو منتهي.');
+                    return;
+                }
+            } else {
+                const enteredOtp = (document.getElementById('pending-admin-otp-input')?.value || '').trim();
+                if (!enteredOtp) {
+                    showAuthError(`يرجى إدخال رمز التأكيد (OTP) المرسل إلى البريد ${pending.confirmEmail}.`);
+                    return;
+                }
+                if (enteredOtp !== pending.otpCode) {
+                    showAuthError('رمز التأكيد (OTP) غير صحيح. تحقق من الرسالة المرسلة إلى بريدك الإلكتروني.');
+                    return;
+                }
             }
 
             const users = getUsersDB();
@@ -1287,7 +1357,7 @@
                 nationalId: pending.nationalId,
                 role: 'الإدارة',
                 password: pending.password,
-                adminEmail: pending.confirmEmail || ADMIN_CONFIRM_EMAIL,
+                adminEmail: pending.confirmEmail,
                 emailConfirmed: true,
                 createdAt: new Date().toLocaleString('ar-EG')
             };
@@ -1361,15 +1431,7 @@
             const nameInput = document.getElementById('full-name');
             const phoneInput = document.getElementById('phone-number');
             const glcInput = document.getElementById('glc-id');
-            const nidInput = document.getElementById('national-id');
-
-            if (nameInput && !nameInput.value && user.fullName) nameInput.value = user.fullName;
-            if (phoneInput && !phoneInput.value && user.phone) phoneInput.value = user.phone;
-            if (glcInput && !glcInput.value && user.glcId) glcInput.value = user.glcId;
-            if (nidInput && !nidInput.value && user.nationalId) nidInput.value = user.nationalId;
-        }
-
-        function handleRegisterSubmit(e) {
+        async function handleRegisterSubmit(e) {
             e.preventDefault();
             clearAuthError();
 
@@ -1406,8 +1468,21 @@
                     return;
                 }
 
-                const confirmEmail = (document.getElementById('signup-admin-email')?.value || ADMIN_CONFIRM_EMAIL).trim() || ADMIN_CONFIRM_EMAIL;
+                const confirmEmail = (document.getElementById('signup-admin-email')?.value || '').trim();
+                if (!confirmEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(confirmEmail)) {
+                    showAuthError('يرجى إدخال بريد إلكتروني صحيح لإرسال رسالة تأكيد حساب الإدارة.');
+                    return;
+                }
+
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إرسال رسالة التأكيد...</span>`;
+                }
+
                 const token = 'ADM-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+                const otpCode = String(Math.floor(100000 + Math.random() * 900000));
                 const baseUrl = window.location.href.split('#')[0].split('?')[0];
                 const confirmUrl = `${baseUrl}?confirm_admin=${token}`;
 
@@ -1420,25 +1495,20 @@
                     password,
                     confirmEmail,
                     token,
+                    otpCode,
                     confirmUrl,
+                    emailSent: false,
                     createdAt: new Date().toLocaleString('ar-EG')
                 };
 
+                const sentOk = await dispatchAdminConfirmationEmail(pendingAdmin);
+                pendingAdmin.emailSent = sentOk;
                 localStorage.setItem(PENDING_ADMIN_KEY, JSON.stringify(pendingAdmin));
 
-                fetch(FORMSPREE_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        _subject: `تأكيد حساب إدارة جديد (Confirm Required): ${fullName}`,
-                        'نوع_العملية': 'طلب تأكيد حساب إدارة عبر البريد الإلكتروني',
-                        'الاسم': fullName,
-                        'رقم_الهاتف': phone,
-                        'ID_GLC': glcId,
-                        'بريد_التأكيد': confirmEmail,
-                        'رابط_التأكيد_Confirm': confirmUrl
-                    })
-                }).catch(() => {});
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origBtnHtml;
+                }
 
                 renderPendingAdminBox(pendingAdmin);
                 return;
