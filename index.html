@@ -180,6 +180,7 @@
                                 <option value="مهندس ديكور">مهندس ديكور</option>
                                 <option value="مقاول تشطيبات">مقاول تشطيبات</option>
                                 <option value="تاجر / موزع GLC">تاجر / موزع GLC</option>
+                                <option value="الإدارة">الإدارة (بحد أقصى 2 حساب)</option>
                             </select>
                         </div>
                     </div>
@@ -245,7 +246,7 @@
                             <span class="hidden sm:inline">تثبيت التطبيق</span>
                         </button>
 
-                        <button type="button" id="nav-admin-btn" class="bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/35 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="كشف الإدارة">
+                        <button type="button" id="nav-admin-btn" class="hidden bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/35 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="كشف الإدارة">
                             <i class="fa-solid fa-table-list"></i>
                             <span class="hidden md:inline">كشف الإدارة</span>
                         </button>
@@ -264,6 +265,10 @@
                 <a href="#tools" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-slate-200">حاسبة الدهانات ومحاكاة الألوان</a>
                 <a href="#management" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-slate-200">إدارة المدرسة (45 عضواً)</a>
                 <a href="#iftar-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl bg-gold-500/15 text-gold-400">التسجيل في الإفطار الرمضاني 2027</a>
+                <button type="button" id="mobile-admin-btn" onclick="toggleMobileMenu(); openAdminModal();" class="hidden w-full text-right py-2 px-3 rounded-xl bg-gold-500/15 text-gold-400 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-table-list"></i>
+                    <span>كشف الإدارة</span>
+                </button>
                 <button type="button" onclick="toggleMobileMenu(); openProfileModal();" class="w-full text-right py-2 px-3 rounded-xl bg-sky-500/15 text-sky-300 flex items-center gap-2">
                     <i class="fa-solid fa-user-check"></i>
                     <span id="mobile-auth-label">حسابي الشخصي</span>
@@ -671,28 +676,52 @@
             <!-- Unlocked Table -->
             <div id="admin-dashboard-content" class="hidden">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div class="text-sm font-bold text-slate-300">
-                        إجمالي المسجلين على هذا الجهاز: <span id="admin-total-count" class="text-gold-400 font-black">0</span>
+                    <div class="text-sm font-bold text-slate-300 flex flex-wrap items-center gap-4">
+                        <span>إجمالي المسجلين في الإفطار: <span id="admin-total-count" class="text-gold-400 font-black">0</span></span>
+                        <span>إجمالي حسابات الموقع المسجلة: <span id="admin-users-count" class="text-sky-300 font-black">0</span></span>
                     </div>
                     <button type="button" onclick="exportRegistrantsToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-file-excel"></i> تصدير كشف Excel (CSV)
                     </button>
                 </div>
 
-                <div class="overflow-x-auto rounded-2xl border border-white/10">
-                    <table class="w-full text-right border-collapse">
-                        <thead class="bg-navy-950 text-gold-400 text-xs">
-                            <tr>
-                                <th class="p-3">رقم التذكرة</th>
-                                <th class="p-3">الاسم الرباعي</th>
-                                <th class="p-3">الرقم القومي</th>
-                                <th class="p-3">رقم الهاتف</th>
-                                <th class="p-3">ID GLC</th>
-                                <th class="p-3">وقت التسجيل</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-table-body" class="bg-navy-900/50"></tbody>
-                    </table>
+                <!-- Site Registered Accounts Summary -->
+                <div class="mb-6">
+                    <h4 class="text-sm font-extrabold text-sky-300 mb-2.5">سجل جميع الحسابات المسجلة على الموقع</h4>
+                    <div class="overflow-x-auto rounded-2xl border border-white/10">
+                        <table class="w-full text-right border-collapse">
+                            <thead class="bg-navy-950 text-sky-300 text-xs">
+                                <tr>
+                                    <th class="p-3">الاسم الرباعي</th>
+                                    <th class="p-3">التخصص</th>
+                                    <th class="p-3">ID GLC</th>
+                                    <th class="p-3">رقم الهاتف</th>
+                                    <th class="p-3">تاريخ إنشاء الحساب</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-table-body" class="bg-navy-900/50"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Iftar Registrations Table -->
+                <div>
+                    <h4 class="text-sm font-extrabold text-gold-400 mb-2.5">كشف المسجلين في الإفطار الرمضاني 2027</h4>
+                    <div class="overflow-x-auto rounded-2xl border border-white/10">
+                        <table class="w-full text-right border-collapse">
+                            <thead class="bg-navy-950 text-gold-400 text-xs">
+                                <tr>
+                                    <th class="p-3">رقم التذكرة</th>
+                                    <th class="p-3">الاسم الرباعي</th>
+                                    <th class="p-3">الرقم القومي</th>
+                                    <th class="p-3">رقم الهاتف</th>
+                                    <th class="p-3">ID GLC</th>
+                                    <th class="p-3">وقت التسجيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body" class="bg-navy-900/50"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -736,6 +765,7 @@
         const USERS_DB_KEY = 'modern_paints_users_db_v1';
         const CURRENT_USER_KEY = 'modern_paints_current_user_v1';
         const ADMIN_PASSCODE = '2027';
+        const MAX_ADMIN_ACCOUNTS = 2;
 
         // 45 Management Members List
         const MANAGEMENT_MEMBERS = [
@@ -796,12 +826,31 @@
             }
         }
 
+        function isAdminAccount(user) {
+            return Boolean(user && user.role === 'الإدارة');
+        }
+
+        function syncAdminButtonVisibility(user) {
+            const navAdminBtn = document.getElementById('nav-admin-btn');
+            const mobileAdminBtn = document.getElementById('mobile-admin-btn');
+            const allowed = isAdminAccount(user);
+
+            if (navAdminBtn) {
+                navAdminBtn.classList.toggle('hidden', !allowed);
+            }
+            if (mobileAdminBtn) {
+                mobileAdminBtn.classList.toggle('hidden', !allowed);
+            }
+        }
+
         // Enter Main Website after Auth
         function enterMainWebsite(user) {
             const authGate = document.getElementById('auth-gate-page');
             const mainSite = document.getElementById('main-website-container');
             if (authGate) authGate.classList.add('hidden');
             if (mainSite) mainSite.classList.remove('hidden');
+
+            syncAdminButtonVisibility(user);
 
             const firstName = (user.fullName || 'عضو').split(' ')[0];
             const navLabel = document.getElementById('nav-auth-label');
@@ -846,6 +895,14 @@
             if (exists) {
                 showAuthError('هذا الرقم أو ID GLC مسجل بالفعل، يمكنك تسجيل الدخول مباشرة.');
                 return;
+            }
+
+            if (role === 'الإدارة') {
+                const currentAdminsCount = users.filter(u => u.role === 'الإدارة').length;
+                if (currentAdminsCount >= MAX_ADMIN_ACCOUNTS) {
+                    showAuthError('عذراً، تم الوصول للحد الأقصى المسموح وهو 2 حساب فقط لتخصص الإدارة.');
+                    return;
+                }
             }
 
             const newUser = {
@@ -902,6 +959,7 @@
 
         function logoutUser() {
             localStorage.removeItem(CURRENT_USER_KEY);
+            syncAdminButtonVisibility(null);
             closeProfileModal();
             document.getElementById('main-website-container').classList.add('hidden');
             document.getElementById('auth-gate-page').classList.remove('hidden');
@@ -1100,6 +1158,10 @@
         }
 
         function openAdminModal() {
+            const currentUser = getCurrentUser();
+            if (!isAdminAccount(currentUser)) {
+                return;
+            }
             const modal = document.getElementById('admin-modal');
             if (modal) modal.classList.remove('hidden');
         }
@@ -1110,6 +1172,10 @@
         }
 
         function verifyAdminAccess() {
+            const currentUser = getCurrentUser();
+            if (!isAdminAccount(currentUser)) {
+                return;
+            }
             const input = document.getElementById('admin-pass-input');
             if (input && input.value === ADMIN_PASSCODE) {
                 document.getElementById('admin-lock-screen').classList.add('hidden');
@@ -1123,9 +1189,31 @@
 
         function renderAdminTable() {
             const tbody = document.getElementById('admin-table-body');
+            const usersTbody = document.getElementById('admin-users-table-body');
             const countEl = document.getElementById('admin-total-count');
+            const usersCountEl = document.getElementById('admin-users-count');
             const records = getRegistrants();
+            const users = getUsersDB();
+
             if (countEl) countEl.textContent = records.length;
+            if (usersCountEl) usersCountEl.textContent = users.length;
+
+            if (usersTbody) {
+                if (users.length === 0) {
+                    usersTbody.innerHTML = '<tr><td colspan="5" class="p-5 text-center text-slate-400 text-xs">لا توجد حسابات مسجلة على الموقع حالياً.</td></tr>';
+                } else {
+                    usersTbody.innerHTML = users.map(u => `
+                        <tr class="border-b border-white/10 hover:bg-white/5 text-xs">
+                            <td class="p-3 font-bold text-white">${u.fullName}</td>
+                            <td class="p-3 font-bold ${u.role === 'الإدارة' ? 'text-gold-400' : 'text-sky-300'}">${u.role || 'عضو'}</td>
+                            <td class="p-3 font-mono text-slate-200">${u.glcId}</td>
+                            <td class="p-3 font-mono text-slate-300" dir="ltr">${u.phone}</td>
+                            <td class="p-3 text-slate-400">${u.createdAt || '-'}</td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
             if (!tbody) return;
 
             if (records.length === 0) {
