@@ -2,30 +2,25 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مدرسة الدهانات والديكورات الحديثة | برعاية GLC Paints</title>
-    
-    <!-- PWA & Mobile App Meta Tags -->
     <meta name="theme-color" content="#070B14">
-    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="مدرسة الدهانات">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23070B14'/%3E%3Ccircle cx='256' cy='256' r='200' fill='%23D4AF37' fill-opacity='0.15'/%3E%3Cpath d='M160 150h192c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32v-48c0-17.7 14.3-32 32-32zm224 64h24c13.3 0 24 10.7 24 24v32c0 13.3-10.7 24-24 24H272v40h16c8.8 0 16 7.2 16 16v96c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-96c0-8.8 7.2-16 16-16h16v-56c0-13.3 10.7-24 24-24h112v-40z' fill='%23F5C451'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23070B14'/%3E%3Cpath d='M160 150h192c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32v-48c0-17.7 14.3-32 32-32zm224 64h24c13.3 0 24 10.7 24 24v32c0 13.3-10.7 24-24 24H272v40h16c8.8 0 16 7.2 16 16v96c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-96c0-8.8 7.2-16 16-16h16v-56c0-13.3 10.7-24 24-24h112v-40z' fill='%23F5C451'/%3E%3C/svg%3E">
-    
-    <!-- Google Fonts: Cairo & Tajawal -->
+
+    <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- QRious Library for High-Precision QR Code Canvas Generation -->
+
+    <!-- QRious Library for High-Quality QR Code Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
     <script>
@@ -33,26 +28,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                        tajawal: ['Tajawal', 'sans-serif'],
+                        sans: ['Cairo', 'sans-serif'],
                     },
                     colors: {
                         navy: {
+                            800: '#111827',
+                            900: '#0B1120',
                             950: '#070B14',
-                            900: '#0D1323',
-                            800: '#141E36',
-                            700: '#1E2C4D',
                         },
                         gold: {
-                            300: '#FDE68A',
-                            400: '#F5C451',
-                            500: '#D4AF37',
-                            600: '#B48A1E',
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
                         }
                     },
                     boxShadow: {
-                        'gold': '0 10px 30px -5px rgba(212, 175, 55, 0.28)',
-                        'card': '0 20px 40px -15px rgba(0, 0, 0, 0.55)',
+                        'gold': '0 10px 30px -5px rgba(234, 179, 8, 0.25)',
+                        'card': '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
                     }
                 }
             }
@@ -66,147 +59,124 @@
             color: #F8FAFC;
             overflow-x: hidden;
         }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #FACC15 0%, #EAB308 50%, #CA8A04 100%);
+        }
         .gold-gradient-text {
-            background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #F59E0B 100%);
+            background: linear-gradient(135deg, #FEF08A 0%, #FACC15 50%, #EAB308 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .gold-gradient-bg {
-            background: linear-gradient(135deg, #F5C451 0%, #D4AF37 60%, #B48A1E 100%);
-        }
-        .glass-card {
-            background: rgba(20, 30, 54, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .hero-pattern {
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.12) 0%, transparent 45%);
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #070B14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1E2C4D;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #D4AF37;
-        }
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            #printable-ticket, #printable-ticket * {
-                visibility: visible;
-            }
-            #printable-ticket {
+            body * { visibility: hidden; }
+            #ticket-result-card, #ticket-result-card * { visibility: visible; }
+            #ticket-result-card {
                 position: fixed;
-                left: 50%;
-                top: 50%;
-                transform: translate(-50%, -50%);
-                width: 420px;
-                background: #0D1323 !important;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #0B1120 !important;
                 color: #FFFFFF !important;
-                border: 2px solid #D4AF37 !important;
-                padding: 24px !important;
-                border-radius: 24px !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
             }
         }
     </style>
 </head>
 <body class="antialiased selection:bg-gold-500 selection:text-navy-950">
 
-    <!-- Standalone Full-Page Authentication Gate (Shown first before entering the site) -->
-    <div id="auth-gate-page" class="min-h-screen hero-pattern flex flex-col justify-center items-center p-4 sm:p-6 relative z-50">
-        <div class="w-full max-w-md">
-            <!-- School & Sponsors Header -->
+    <!-- ===================================================================== -->
+    <!-- 1. STANDALONE AUTH GATE PAGE (LOGIN / CREATE ACCOUNT)                  -->
+    <!-- ===================================================================== -->
+    <div id="auth-gate-page" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden bg-navy-950">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="w-full max-w-md relative z-10">
+            <!-- Academy Branding Header -->
             <div class="text-center mb-6">
-                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-3xl shadow-gold">
+                <div class="w-16 h-16 mx-auto rounded-2xl gold-gradient-bg flex items-center justify-center text-navy-950 text-2xl shadow-gold mb-4">
                     <i class="fa-solid fa-paint-roller"></i>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">
                     مدرسة الدهانات والديكورات الحديثة
                 </h1>
-                <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
-                    <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold">
+                <div class="mt-2 inline-flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+                    <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">
                         برعاية GLC Paints
                     </span>
-                    <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold">
-                        الوكيل MP Define
+                    <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                        الوكيل الإعلاني MP Define
                     </span>
                 </div>
             </div>
 
             <!-- Auth Card -->
-            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-500/35 shadow-card">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-500/35 shadow-card relative z-20">
                 <!-- Switch Tabs -->
-                <div class="grid grid-cols-2 gap-2 p-1.5 bg-navy-950 rounded-2xl border border-white/10 mb-6">
-                    <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs sm:text-sm font-black gold-gradient-bg text-navy-950 transition-all">
+                <div class="grid grid-cols-2 gap-2 p-1.5 bg-navy-950 rounded-2xl border border-white/10 mb-6 relative z-30">
+                    <button type="button" id="tab-login-btn" class="py-2.5 rounded-xl text-xs sm:text-sm font-black gold-gradient-bg text-navy-950 transition-all cursor-pointer select-none">
                         تسجيل الدخول
                     </button>
-                    <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all">
+                    <button type="button" id="tab-register-btn" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all cursor-pointer select-none">
                         إنشاء حساب جديد
                     </button>
                 </div>
 
                 <!-- Error Message -->
-                <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold"></div>
+                <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold text-center"></div>
 
                 <!-- Login Form -->
-                <form id="login-form" onsubmit="handleUserLogin(event)" class="space-y-4">
+                <form id="login-form" class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف أو ID GLC</label>
                         <div class="relative">
-                            <i class="fa-solid fa-id-badge absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                            <i class="fa-solid fa-id-badge absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-400 pointer-events-none"></i>
                             <input type="text" id="login-identifier" required placeholder="أدخل رقم الهاتف أو ID GLC" class="w-full bg-navy-950 border border-white/15 rounded-xl pr-10 pl-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
                         <div class="relative">
-                            <i class="fa-solid fa-lock absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                            <i class="fa-solid fa-lock absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-400 pointer-events-none"></i>
                             <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-navy-950 border border-white/15 rounded-xl pr-10 pl-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                         </div>
                     </div>
-                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer">
                         <span>دخول إلى الموقع</span>
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
                 </form>
 
                 <!-- Register Form -->
-                <form id="register-form" onsubmit="handleUserRegister(event)" class="hidden space-y-3.5">
+                <form id="register-form" class="hidden space-y-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الرباعي <span class="text-rose-400">*</span></label>
-                        <input type="text" id="signup-name" required placeholder="الاسم الرباعي بالكامل" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                        <input type="text" id="signup-name" required placeholder="مثال: أحمد محمد محمود علي" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف <span class="text-rose-400">*</span></label>
-                            <input type="tel" id="signup-phone" required placeholder="010xxxxxxxx" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                            <input type="tel" id="signup-phone" required maxlength="11" placeholder="01012345678" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-300 mb-1">ID GLC <span class="text-rose-400">*</span></label>
-                            <input type="text" id="signup-glcid" required placeholder="GLC-123" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                            <input type="text" id="signup-glcid" required placeholder="GLC-12345" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-300 mb-1">الرقم القومي (اختياري)</label>
-                            <input type="text" id="signup-nid" maxlength="14" placeholder="14 رقم" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                            <input type="text" id="signup-nid" maxlength="14" placeholder="14 رقم" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1">التخصص / الصفة</label>
-                            <select id="signup-role" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold-400">
-                                <option value="فني دهانات وديكورات">فني دهانات وديكورات</option>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">التخصص</label>
+                            <select id="signup-role" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                                <option value="فني دهانات وديكور">فني دهانات وديكور</option>
                                 <option value="مهندس ديكور">مهندس ديكور</option>
                                 <option value="مقاول تشطيبات">مقاول تشطيبات</option>
                                 <option value="تاجر / موزع GLC">تاجر / موزع GLC</option>
@@ -215,9 +185,9 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور <span class="text-rose-400">*</span></label>
-                        <input type="password" id="signup-password" required minlength="4" placeholder="اختر كلمة مرور (4 أحرف أو أكثر)" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        <input type="password" id="signup-password" required minlength="4" placeholder="اختر كلمة مرور سهلة الحفظ" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                     </div>
-                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer">
                         <span>تسجيل الدخول للموقع</span>
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
@@ -225,7 +195,7 @@
 
                 <!-- Quick Install App Button on Auth Page -->
                 <div class="mt-5 pt-4 border-t border-white/10 text-center">
-                    <button onclick="triggerAppInstall()" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5">
+                    <button type="button" id="auth-install-btn" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-download"></i>
                         <span>تثبيت التطبيق على الهاتف أو اللابتوب</span>
                     </button>
@@ -234,115 +204,97 @@
         </div>
     </div>
 
-    <!-- Main Website Wrapper (Hidden until user logs in or registers) -->
-    <div id="main-website-container" class="hidden">
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN WEBSITE CONTAINER (REVEALED IMMEDIATELY AFTER AUTH)           -->
+    <!-- ===================================================================== -->
+    <div id="main-website-container" class="hidden min-h-screen flex flex-col">
 
-    <!-- Top Navigation Bar -->
-    <header class="fixed top-0 inset-x-0 z-40 glass-card border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo & Title -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-2xl gold-gradient-bg flex items-center justify-center text-navy-950 shadow-gold group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-paint-roller text-xl"></i>
+        <!-- Sticky Top Navbar -->
+        <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20 gap-3">
+                    <!-- Brand -->
+                    <a href="#hero" class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl gold-gradient-bg flex items-center justify-center text-navy-950 text-xl shrink-0 shadow-gold">
+                            <i class="fa-solid fa-paint-roller"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm sm:text-base font-black text-white truncate">مدرسة الدهانات والديكورات الحديثة</div>
+                            <div class="text-[11px] text-gold-400 font-bold truncate">برعاية GLC Paints • الوكيل MP Define</div>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Links -->
+                    <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-300">
+                        <a href="#hero" class="hover:text-gold-400 transition-colors">الرئيسية</a>
+                        <a href="#encyclopedia" class="hover:text-gold-400 transition-colors">موسوعة الدهانات</a>
+                        <a href="#tools" class="hover:text-gold-400 transition-colors">الحاسبة والألوان</a>
+                        <a href="#management" class="hover:text-gold-400 transition-colors">إدارة المدرسة (45)</a>
+                        <a href="#iftar-section" class="text-gold-400 hover:text-gold-300 transition-colors">إفطار رمضان 2027</a>
+                    </nav>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="nav-auth-btn" class="bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/40 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="ملفي الشخصي">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span id="nav-auth-label">حسابي</span>
+                        </button>
+
+                        <button type="button" id="install-app-btn" class="bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="تثبيت التطبيق">
+                            <i class="fa-solid fa-download"></i>
+                            <span class="hidden sm:inline">تثبيت التطبيق</span>
+                        </button>
+
+                        <button type="button" id="nav-admin-btn" class="bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/35 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="كشف الإدارة">
+                            <i class="fa-solid fa-table-list"></i>
+                            <span class="hidden md:inline">كشف الإدارة</span>
+                        </button>
+
+                        <button type="button" id="mobile-menu-toggle-btn" class="lg:hidden p-2.5 rounded-xl bg-navy-800 text-slate-200 hover:text-gold-400 border border-white/10 cursor-pointer" aria-label="القائمة">
+                            <i class="fa-solid fa-bars text-lg"></i>
+                        </button>
                     </div>
-                    <div>
-                        <span class="block text-sm sm:text-base font-extrabold text-white leading-tight">
-                            مدرسة الدهانات والديكورات الحديثة
-                        </span>
-                        <span class="block text-[11px] text-gold-400 font-semibold">
-                            برعاية GLC Paints • الوكيل MP Define
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-300">
-                    <a href="#home" class="hover:text-gold-400 transition-colors">الرئيسية</a>
-                    <a href="#encyclopedia" class="hover:text-gold-400 transition-colors">موسوعة الدهانات</a>
-                    <a href="#calculator" class="hover:text-gold-400 transition-colors">حاسبة الكميات</a>
-                    <a href="#management" class="hover:text-gold-400 transition-colors">إدارة المدرسة</a>
-                    <a href="#iftar-section" class="hover:text-gold-400 transition-colors">الإفطار الرمضاني 2027</a>
-                </nav>
-
-                <!-- Action Buttons -->
-                <div class="flex items-center gap-2">
-                    <!-- User Profile / Logout Button -->
-                    <button id="nav-auth-btn" onclick="openProfileModal()" class="bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/40 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5" title="ملفي الشخصي">
-                        <i class="fa-solid fa-user-check"></i>
-                        <span id="nav-auth-label">حسابي</span>
-                    </button>
-
-                    <!-- Install App Button (PWA) -->
-                    <button id="install-app-btn" onclick="triggerAppInstall()" class="bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/40 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5" title="تثبيت التطبيق على الهاتف أو اللابتوب">
-                        <i class="fa-solid fa-download"></i>
-                        <span class="hidden sm:inline">تثبيت التطبيق</span>
-                    </button>
-
-                    <!-- Admin Sheet Button -->
-                    <button onclick="openAdminModal()" class="bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/35 font-bold text-xs px-3 py-2.5 rounded-xl transition-all flex items-center gap-1.5" title="كشف المسجلين للإدارة">
-                        <i class="fa-solid fa-table-list"></i>
-                        <span class="hidden md:inline">كشف الإدارة</span>
-                    </button>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-navy-800 text-slate-200 hover:text-gold-400 border border-white/10" aria-label="القائمة">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
-            <button onclick="toggleMobileMenu(); openProfileModal();" class="w-full text-right px-4 py-2.5 rounded-xl text-sky-300 bg-sky-500/15 border border-sky-500/30 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-user-check"></i>
-                <span id="mobile-auth-label">حسابي الشخصي</span>
-            </button>
-            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">الرئيسية</a>
-            <a href="#encyclopedia" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">موسوعة الدهانات والديكورات</a>
-            <a href="#calculator" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">حاسبة الدهانات ومحاكي الألوان</a>
-            <a href="#management" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">إدارة المدرسة (45 عضو)</a>
-            <a href="#iftar-section" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gold-400 bg-navy-800/60 font-bold">التسجيل في الإفطار الرمضاني 2027</a>
-            <button onclick="toggleMobileMenu(); triggerAppInstall();" class="w-full text-right px-4 py-2.5 rounded-xl text-sky-300 bg-sky-500/10 border border-sky-500/25 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-                <span>تثبيت التطبيق على جهازك (هاتف / لابتوب)</span>
-            </button>
-            <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full text-right px-4 py-2.5 rounded-xl text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 font-bold flex items-center gap-2">
-                <i class="fa-solid fa-table-list"></i>
-                <span>كشف المسجلين وتصدير Excel (الإدارة)</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-pattern overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Official Sponsorship Banner -->
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-8">
-                <div class="glass-card px-4 py-2 rounded-2xl flex items-center gap-2.5 border border-gold-500/30">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
-                    <span class="text-xs sm:text-sm text-slate-300">برعاية شركة:</span>
-                    <span class="text-sm sm:text-base font-black text-white tracking-wider">GLC PAINTS</span>
-                </div>
-                <div class="glass-card px-4 py-2 rounded-2xl flex items-center gap-2.5 border border-sky-500/30">
-                    <i class="fa-solid fa-bullhorn text-sky-400 text-xs"></i>
-                    <span class="text-xs sm:text-sm text-slate-300">الوكيل الإعلاني:</span>
-                    <span class="text-sm sm:text-base font-black text-sky-300 tracking-wider">MP DEFINE</span>
                 </div>
             </div>
 
-            <!-- Main Headline -->
-            <div class="text-center max-w-4xl mx-auto">
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
-                    <span class="block text-white mb-2">أهلاً بكم في</span>
-                    <span class="gold-gradient-text">مدرسة الدهانات والديكورات الحديثة</span>
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-white/10 px-4 py-4 space-y-2 text-sm font-bold">
+                <a href="#hero" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-slate-200">الرئيسية</a>
+                <a href="#encyclopedia" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-slate-200">موسوعة الدهانات والديكورات</a>
+                <a href="#tools" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-slate-200">حاسبة الدهانات ومحاكاة الألوان</a>
+                <a href="#management" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-slate-200">إدارة المدرسة (45 عضواً)</a>
+                <a href="#iftar-section" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl bg-gold-500/15 text-gold-400">التسجيل في الإفطار الرمضاني 2027</a>
+                <button type="button" onclick="toggleMobileMenu(); openProfileModal();" class="w-full text-right py-2 px-3 rounded-xl bg-sky-500/15 text-sky-300 flex items-center gap-2">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span id="mobile-auth-label">حسابي الشخصي</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="relative py-16 sm:py-24 overflow-hidden">
+            <div class="absolute top-10 right-10 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 left-10 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6">
+                    <span class="px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-400 text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-award ml-1"></i> برعاية شركة GLC Paints
+                    </span>
+                    <span class="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/35 text-sky-300 text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-bullhorn ml-1"></i> الوكيل الإعلاني شركة MP Define
+                    </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight max-w-4xl mx-auto mb-6">
+                    أكبر صرح لتطوير فنون
+                    <span class="gold-gradient-text block sm:inline">الدهانات والديكورات الحديثة</span>
                 </h1>
-                <p class="text-slate-300 text-base sm:text-lg lg:text-xl font-tajawal leading-relaxed mb-10 max-w-2xl mx-auto">
-                    المنصة التعليمية والمهنية الرائدة لتطوير مهارات الفنيين والمهندسين في أحدث تقنيات الدهانات المعمارية، الديكورات العصرية، ومعايير الجودة العالمية.
+
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                    نجمع نخبة مهندسي الديكور وفنيي الدهانات في مصر لتقديم أحدث تقنيات التشطيب والدهانات الديكورية والإنشائية بأعلى معايير الجودة والاحترافية.
                 </p>
 
-                <!-- Primary Action Buttons -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a href="#iftar-section" class="w-full sm:w-auto gold-gradient-bg text-navy-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-gold hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3">
                         <i class="fa-solid fa-kaaba text-lg"></i>
@@ -350,1126 +302,487 @@
                         <i class="fa-solid fa-qrcode text-lg"></i>
                     </a>
 
-                    <button onclick="triggerAppInstall()" class="w-full sm:w-auto glass-card hover:bg-navy-800 text-emerald-300 font-bold text-base px-7 py-4 rounded-2xl border border-emerald-500/35 transition-all flex items-center justify-center gap-2.5">
+                    <button type="button" id="hero-install-btn" class="w-full sm:w-auto glass-card hover:bg-navy-800 text-emerald-300 font-bold text-base px-7 py-4 rounded-2xl border border-emerald-500/35 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
                         <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i>
                         <span>تثبيت التطبيق على الجهاز</span>
                     </button>
                 </div>
             </div>
+        </section>
 
-            <!-- Key Highlights Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-16">
-                <div class="glass-card p-5 rounded-3xl text-center">
-                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-users-gear"></i>
-                    </div>
-                    <div class="text-2xl sm:text-3xl font-black text-white">45+</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">قيادات وإدارة المدرسة</div>
-                </div>
-                <div class="glass-card p-5 rounded-3xl text-center">
-                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-brush"></i>
-                    </div>
-                    <div class="text-2xl sm:text-3xl font-black text-white">GLC</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">الراعي الرسمي للدهانات</div>
-                </div>
-                <div class="glass-card p-5 rounded-3xl text-center">
-                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <div class="text-2xl sm:text-3xl font-black text-white">MP Define</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">الوكيل الإعلاني المعتمد</div>
-                </div>
-                <div class="glass-card p-5 rounded-3xl text-center">
-                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-moon"></i>
-                    </div>
-                    <div class="text-2xl sm:text-3xl font-black text-white">2027</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">ملتقى الإفطار الرمضاني</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Paints & Decor Encyclopedia Section -->
-    <section id="encyclopedia" class="py-20 bg-navy-900/60 border-y border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-gold-400 font-bold text-sm tracking-wider uppercase">المعرفة الفنية والاحترافية</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-white mt-2 mb-4">موسوعة الدهانات والديكورات الحديثة</h2>
-                <p class="text-slate-400 text-sm sm:text-base font-tajawal">
-                    دليلك الشامل لأحدث خامات التشطيب، أنظمة التأسيس السليمة، وصيحات الديكور الداخلي والخارجي المعتمدة في مدرسة الدهانات.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="glass-card p-6 rounded-3xl hover:border-gold-500/40 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-gold-500/10 text-gold-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">نظام التأسيس والمعجون</h3>
-                    <p class="text-slate-300 text-sm font-tajawal leading-relaxed mb-4">
-                        الأساس المتين لأي دهان ناجح يبدأ بتنظيف السطح، تطبيق سيلر مائي عالي النفاذية (مثل GLC سيلر)، ثم سحب 3 سكاكين معجون أكريليك مع الصنفرة الدقيقة بين كل طبقة.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs bg-navy-800 text-gold-300 px-3 py-1 rounded-full">سيلر مائي</span>
-                        <span class="text-xs bg-navy-800 text-gold-300 px-3 py-1 rounded-full">معجون دايتون</span>
-                    </div>
+        <!-- Paints & Decor Encyclopedia Section -->
+        <section id="encyclopedia" class="py-16 bg-navy-900/60 border-y border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-gold-400 text-xs font-extrabold tracking-wider uppercase">المعرفة الفنية المتكاملة</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-2 mb-3">موسوعة الدهانات والديكورات الحديثة</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">دليل شامل لأنواع الدهانات، خطوات التأسيس الاحترافي، وأحدث الخامات الديكورية المعتمدة.</p>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="glass-card p-6 rounded-3xl hover:border-gold-500/40 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-500/10 text-sky-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-fill-drip"></i>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">التأسيس الصحيح (السيلر والمعجون)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            يبدأ التشطيب المثالي بصنفرة المحارة جيداً وتطبيق وجه سيلر مائي عالي النفاذية لعزل الأملاح، يليه 3 سكاكين معجون أكريليك مع الصنفرة المتدرجة لضمان سطح أملس كالمرآة.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">الدهانات البلاستيكية والقطيفة</h3>
-                    <p class="text-slate-300 text-sm font-tajawal leading-relaxed mb-4">
-                        دهانات مطفية ونصف لامعة قابلة للغسيل ومقاومة للبقع، بالإضافة إلى دهانات القطيفة (Velvet) والشمواه التي تمنح الجدران ملمساً مخملياً فاخراً وانعكاسات ضوئية ساحرة.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs bg-navy-800 text-sky-300 px-3 py-1 rounded-full">سوبر دايتون</span>
-                        <span class="text-xs bg-navy-800 text-sky-300 px-3 py-1 rounded-full">قطيفة ديكورية</span>
-                    </div>
-                </div>
 
-                <!-- Card 3 -->
-                <div class="glass-card p-6 rounded-3xl hover:border-gold-500/40 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/10 text-purple-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-gem"></i>
+                    <!-- Card 2 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">الدهانات البلاستيكية والربع لامع</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            تتميز دهانات GLC الحديثة بقوة تغطية فائقة، ومقاومة عالية للغسيل والاحتكاك، وثبات لوني يدوم لسنوات طويلة مع درجات مط، ربع لامع، ونصف لامع تناسب كافة المساحات.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">بديل الرخام، الخشب والاستوكو</h3>
-                    <p class="text-slate-300 text-sm font-tajawal leading-relaxed mb-4">
-                        دمج الدهانات الديكورية (مثل الاستوكو الإيطالي والترخيم) مع ألواح بديل الرخام وبديل الخشب WPC وشرائح الاستيل الذهبي لإبداع خلفيات شاشات ومداخل عصرية.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs bg-navy-800 text-purple-300 px-3 py-1 rounded-full">استوكو أنتيكا</span>
-                        <span class="text-xs bg-navy-800 text-purple-300 px-3 py-1 rounded-full">ديكورات حديثة</span>
-                    </div>
-                </div>
 
-                <!-- Card 4 -->
-                <div class="glass-card p-6 rounded-3xl hover:border-gold-500/40 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-shield-halved"></i>
+                    <!-- Card 3 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">الدهانات الديكورية (القطيفة والرخامي)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            تشمل دهانات القطيفة (Velvet)، السواحيلي، الاستوكو، وبديل الرخام، والتي تضفي فخامة استثنائية ولمسات فنية ثلاثية الأبعاد على حوائط الريسبشن والمداخل.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">علاج الرطوبة والأملاح</h3>
-                    <p class="text-slate-300 text-sm font-tajawal leading-relaxed mb-4">
-                        تشخيص مصدر التسريب أولاً، ثم إزالة القشور المتضررة، واستخدام برايمر عازل للرطوبة والأملاح (سيلر عازل) قبل إعادة التأسيس لضمان عدم تقشر الدهان مستقبلاً.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs bg-navy-800 text-emerald-300 px-3 py-1 rounded-full">عزل الرطوبة</span>
-                        <span class="text-xs bg-navy-800 text-emerald-300 px-3 py-1 rounded-full">حماية الجدران</span>
-                    </div>
-                </div>
 
-                <!-- Card 5 -->
-                <div class="glass-card p-6 rounded-3xl hover:border-gold-500/40 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-orange-500/10 text-rose-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-sun"></i>
+                    <!-- Card 4 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">عزل الرطوبة ومعالجة الشروخ</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            استخدام عوازل الرطوبة الإيبوكسية والأكريليك المرنة لمعالجة الجدران المعرضة للرشح، مع استخدام شريط الفايبر والمعجون المرن لمنع عودة الشروخ الشعرية مستقبلاً.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">الدهانات الخارجية والواجهات</h3>
-                    <p class="text-slate-300 text-sm font-tajawal leading-relaxed mb-4">
-                        دهانات أكريليك مرنة وجرافيانو مقاومة للأشعة فوق البنفسجية والأمطار والتشققات الشعرية، تحافظ على ثبات الألوان ورونق الواجهات لسنوات طويلة.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs bg-navy-800 text-rose-300 px-3 py-1 rounded-full">جرافيانو</span>
-                        <span class="text-xs bg-navy-800 text-rose-300 px-3 py-1 rounded-full">مقاوم للعوامل الجوية</span>
-                    </div>
-                </div>
 
-                <!-- Card 6 -->
-                <div class="glass-card p-6 rounded-3xl hover:border-gold-500/40 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/10 text-cyan-400 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-microchip"></i>
+                    <!-- Card 5 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">دهانات الواجهات الخارجية (الجرافيتو)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            أنظمة تشطيب خارجية مقاومة لأشعة الشمس فوق البنفسجية والأمطار والأتربة مثل الجرافيتو والدهانات المطاطية المرنة التي تحافظ على جمال الواجهات لعقود.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">التلوين بالكمبيوتر وتناسق الألوان</h3>
-                    <p class="text-slate-300 text-sm font-tajawal leading-relaxed mb-4">
-                        اعتماد قاعدة 60-30-10 في توزيع الألوان (60% لون أساسي هادئ، 30% لون ثانوي، 10% لون جريء للإكسسوارات) مع دقة التلوين الإلكتروني من كتالوجات GLC.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs bg-navy-800 text-cyan-300 px-3 py-1 rounded-full">تلوين إلكتروني</span>
-                        <span class="text-xs bg-navy-800 text-cyan-300 px-3 py-1 rounded-full">كتالوج GLC</span>
+
+                    <!-- Card 6 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-500/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">دهانات الأخشاب والدوكو والبولي يوريثان</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            تأسيس وتشطيب الأبواب والموبيليا باستخدام السيلر الحراري، البوليستر، والورنيشات الشفافة والملونة (البولي يوريثان) المقاومة للخدش والحرارة.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Interactive Paint Calculator & Color Visualizer -->
-    <section id="calculator" class="py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                <!-- Paint Quantity Calculator -->
-                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/10">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-12 h-12 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-xl">
-                            <i class="fa-solid fa-calculator"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl sm:text-2xl font-black text-white">حاسبة كميات الدهان التقديرية</h3>
-                            <p class="text-xs text-slate-400">احسب كمية البلاستيك والمعجون المطلوبة لمساحة شقتك أو غرفتك</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-bold text-slate-300 mb-2">إجمالي مساحة الجدران والأسقف (بالمتر المربع):</label>
-                            <input type="number" id="wall-area" value="120" min="10" max="5000" oninput="calculatePaint()" class="w-full bg-navy-950 border border-white/15 rounded-2xl px-4 py-3.5 text-white font-bold focus:outline-none focus:border-gold-400">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-slate-300 mb-2">عدد أوجه التشطيب المطلوبة:</label>
-                            <select id="coats-count" onchange="calculatePaint()" class="w-full bg-navy-950 border border-white/15 rounded-2xl px-4 py-3.5 text-white font-bold focus:outline-none focus:border-gold-400">
-                                <option value="2">وجهين تشطيب (القياسي)</option>
-                                <option value="3">3 أوجه تشطيب (تغطية فائقة)</option>
-                            </select>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-3 pt-4">
-                            <div class="bg-navy-950/90 p-4 rounded-2xl border border-gold-500/20 text-center">
-                                <span class="block text-xs text-slate-400 mb-1">دهان التشطيب</span>
-                                <span id="res-paint" class="text-xl sm:text-2xl font-black text-gold-400">24 لتر</span>
-                            </div>
-                            <div class="bg-navy-950/90 p-4 rounded-2xl border border-sky-500/20 text-center">
-                                <span class="block text-xs text-slate-400 mb-1">سيلر التأسيس</span>
-                                <span id="res-primer" class="text-xl sm:text-2xl font-black text-sky-400">12 لتر</span>
-                            </div>
-                            <div class="bg-navy-950/90 p-4 rounded-2xl border border-emerald-500/20 text-center">
-                                <span class="block text-xs text-slate-400 mb-1">معجون (3 سكاكين)</span>
-                                <span id="res-putty" class="text-xl sm:text-2xl font-black text-emerald-400">90 كجم</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Live Color Visualizer -->
-                <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/10 flex flex-col justify-between">
-                    <div>
+        <!-- Interactive Tools: Paint Calculator & Color Simulator -->
+        <section id="tools" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Paint Quantity Calculator -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
                         <div class="flex items-center gap-3 mb-6">
-                            <div class="w-12 h-12 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-palette"></i>
+                            <div class="w-11 h-11 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-calculator"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl sm:text-2xl font-black text-white">معاينة تناسق الألوان العصرية</h3>
-                                <p class="text-xs text-slate-400">اختر درجة اللون لمشاهدة تأثيرها الفوري على الغرفة</p>
+                                <h3 class="text-xl font-black text-white">حاسبة كميات الدهان</h3>
+                                <p class="text-xs text-slate-400">احسب الكمية التقديرية المطلوبة لمشروعك بدقة</p>
                             </div>
                         </div>
 
-                        <!-- Room Preview Box -->
-                        <div id="room-preview" class="h-44 rounded-2xl p-5 flex flex-col justify-between transition-colors duration-500 border border-white/15 relative overflow-hidden" style="background-color: #E6DFD3;">
-                            <div class="flex justify-between items-center">
-                                <span id="selected-color-name" class="px-3 py-1 rounded-xl bg-navy-950/80 text-white text-xs font-bold backdrop-blur-md">فانيلا لاتيه (Vanilla Latte)</span>
-                                <span id="selected-color-code" class="px-3 py-1 rounded-xl bg-navy-950/80 text-gold-300 text-xs font-mono font-bold">#E6DFD3</span>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">مساحة الحوائط بالمتر المربع (م²)</label>
+                                <input type="number" id="calc-area" value="120" min="1" oninput="calculatePaintNeeds()" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-gold-400">
                             </div>
-                            <div class="bg-navy-950/75 backdrop-blur-md p-3 rounded-xl text-white text-xs flex items-center justify-between">
-                                <span><i class="fa-solid fa-lightbulb text-gold-400 ml-1"></i> إضاءة دافئة 3000K مثالية لهذا اللون</span>
-                                <span class="font-bold text-gold-400">GLC Palette</span>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1.5">عدد الأوجه</label>
+                                    <select id="calc-coats" onchange="calculatePaintNeeds()" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-gold-400">
+                                        <option value="2" selected>وجهان (القياسي)</option>
+                                        <option value="3">3 أوجه (تغطية كاملة)</option>
+                                        <option value="1">وجه واحد (تجديد)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1.5">حالة السطح</label>
+                                    <select id="calc-surface" onchange="calculatePaintNeeds()" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-white font-bold focus:outline-none focus:border-gold-400">
+                                        <option value="1" selected>معجون ناعم جديد</option>
+                                        <option value="1.2">سطح خشن / ماص</option>
+                                        <option value="0.9">مدهون مسبقاً</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-navy-950 border border-gold-500/30 flex items-center justify-between">
+                                <span class="text-sm font-bold text-slate-300">الكمية التقديرية المطلوبة:</span>
+                                <span id="calc-result" class="text-2xl font-black text-gold-400">24 لتر تقريباً</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Color Swatches -->
-                    <div class="grid grid-cols-5 gap-2.5 mt-5">
-                        <button onclick="setRoomColor('#E6DFD3', 'فانيلا لاتيه (Vanilla Latte)')" class="h-11 rounded-xl border-2 border-white/30 hover:scale-105 transition-transform" style="background-color: #E6DFD3;" title="فانيلا لاتيه"></button>
-                        <button onclick="setRoomColor('#C8D3D5', 'رمادي ثلجي (Ice Grey)')" class="h-11 rounded-xl border-2 border-white/30 hover:scale-105 transition-transform" style="background-color: #C8D3D5;" title="رمادي ثلجي"></button>
-                        <button onclick="setRoomColor('#8FA69B', 'أخضر مريمي (Sage Green)')" class="h-11 rounded-xl border-2 border-white/30 hover:scale-105 transition-transform" style="background-color: #8FA69B;" title="أخضر مريمي"></button>
-                        <button onclick="setRoomColor('#2C3E50', 'كحلي ملكي (Royal Navy)')" class="h-11 rounded-xl border-2 border-white/30 hover:scale-105 transition-transform" style="background-color: #2C3E50;" title="كحلي ملكي"></button>
-                        <button onclick="setRoomColor('#D2B48C', 'بيج رملي (Warm Sand)')" class="h-11 rounded-xl border-2 border-white/30 hover:scale-105 transition-transform" style="background-color: #D2B48C;" title="بيج رملي"></button>
+                    <!-- Live Color Palette Previewer -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-swatchbook"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">معاينة ألوان الديكور الحديثة</h3>
+                                <p class="text-xs text-slate-400">اختر درجة اللون لمعاينة تناسقها الفوري</p>
+                            </div>
+                        </div>
+
+                        <div id="room-color-preview" class="h-40 rounded-2xl border border-white/15 mb-4 flex items-end p-4 transition-colors duration-300" style="background-color: #E6DFD3;">
+                            <div class="px-4 py-2 rounded-xl bg-navy-950/85 backdrop-blur text-xs font-bold text-white">
+                                اللون المختار: <span id="selected-color-name" class="text-gold-400">فانيلا لاتيه (Vanilla Latte)</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+                            <button type="button" onclick="setPreviewColor('#E6DFD3', 'فانيلا لاتيه (Vanilla Latte)')" class="h-10 rounded-xl border-2 border-white/30 cursor-pointer" style="background-color: #E6DFD3;" title="فانيلا لاتيه"></button>
+                            <button type="button" onclick="setPreviewColor('#CFC9BE', 'جريج دافئ (Warm Greige)')" class="h-10 rounded-xl border-2 border-white/30 cursor-pointer" style="background-color: #CFC9BE;" title="جريج دافئ"></button>
+                            <button type="button" onclick="setPreviewColor('#A3B1A8', 'أخضر سيج (Sage Green)')" class="h-10 rounded-xl border-2 border-white/30 cursor-pointer" style="background-color: #A3B1A8;" title="أخضر سيج"></button>
+                            <button type="button" onclick="setPreviewColor('#8FA3B8', 'أزرق سماوي هادئ (Misty Blue)')" class="h-10 rounded-xl border-2 border-white/30 cursor-pointer" style="background-color: #8FA3B8;" title="أزرق سماوي"></button>
+                            <button type="button" onclick="setPreviewColor('#C58F76', 'تيراكوتا عصري (Terracotta)')" class="h-10 rounded-xl border-2 border-white/30 cursor-pointer" style="background-color: #C58F76;" title="تيراكوتا"></button>
+                            <button type="button" onclick="setPreviewColor('#2B3648', 'كحلي ملكي (Royal Navy)')" class="h-10 rounded-xl border-2 border-white/30 cursor-pointer" style="background-color: #2B3648;" title="كحلي ملكي"></button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- School Management Section (45 Members) -->
-    <section id="management" class="py-20 bg-navy-900/60 border-y border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div>
-                    <span class="text-gold-400 font-bold text-sm">الهيكل الإداري والقيادي</span>
-                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">إدارة مدرسة الدهانات والديكورات الحديثة</h2>
-                    <p class="text-slate-400 text-sm mt-2 font-tajawal">نخبة من رواد وخبراء مجال الدهانات والديكور في مصر والوطن العربي (45 عضواً).</p>
-                </div>
-
-                <!-- Search Box -->
-                <div class="relative w-full md:w-80">
-                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="member-search" onkeyup="filterMembers()" placeholder="ابحث عن اسم عضو الإدارة..." class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400">
-                </div>
-            </div>
-
-            <!-- Grid of 45 Management Members -->
-            <div id="management-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                <!-- Populated automatically via JavaScript -->
-            </div>
-            <div id="no-members-msg" class="hidden text-center py-10 text-slate-400 font-bold">
-                لا يوجد عضو مطابق لبحثك حالياً.
-            </div>
-        </div>
-    </section>
-
-    <!-- Ramadan Iftar 2027 Registration Section -->
-    <section id="iftar-section" class="py-20 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-gold-500/35 shadow-card">
-                <div class="text-center mb-8">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold mb-3">
-                        <i class="fa-solid fa-moon"></i>
-                        <span>الحدث السنوي الأضخم لعائلة الدهانات</span>
+        <!-- Management Team Section (45 Members) -->
+        <section id="management" class="py-16 bg-navy-900/60 border-y border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-gold-400 text-xs font-extrabold">قيادات ورموز المدرسة</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">أسماء إدارة المدرسة (45 عضواً)</h2>
                     </div>
-                    <h2 class="text-2xl sm:text-4xl font-black text-white mb-2">التسجيل في الإفطار الرمضاني لعام 2027</h2>
-                    <p class="text-slate-300 text-sm sm:text-base font-tajawal">
+                    <div class="w-full md:w-80 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="management-search" placeholder="ابحث عن اسم عضو الإدارة..." class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div id="management-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
+                <div id="management-empty" class="hidden text-center py-10 text-slate-400 font-bold">
+                    لا توجد نتائج مطابقة لبحثك.
+                </div>
+            </div>
+        </section>
+
+        <!-- Ramadan Iftar 2027 Registration & QR Ticket Section -->
+        <section id="iftar-section" class="py-20 relative">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30 text-xs font-extrabold mb-3">
+                        <i class="fa-solid fa-moon"></i> الحدث السنوي الأضخم لعائلة الدهانات
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">التسجيل في الإفطار الرمضاني لعام 2027</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
                         سجّل بياناتك الآن للحصول على بطاقة الدعوة الإلكترونية الخاصة بك والمزودة برمز <span class="text-gold-400 font-bold">QR Code</span> للدخول السريع.
                     </p>
                 </div>
 
-                <!-- Registration Form -->
-                <form id="iftar-form" onsubmit="handleIftarRegistration(event)" class="space-y-5">
-                    <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">الاسم الرباعي <span class="text-rose-400">*</span></label>
-                        <div class="relative">
-                            <i class="fa-solid fa-user absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
-                            <input type="text" id="reg-fullname" required placeholder="مثال: أحمد محمد محمود علي" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400">
-                        </div>
-                    </div>
+                <!-- Registration Form Card -->
+                <div id="registration-form-card" class="glass-card rounded-3xl p-6 sm:p-10 border border-gold-500/35 shadow-card">
+                    <div id="form-error-msg" class="hidden mb-5 p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold text-center"></div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <form id="iftar-registration-form" class="space-y-5">
                         <div>
-                            <label class="block text-sm font-bold text-slate-200 mb-2">الرقم القومي (14 رقم) <span class="text-rose-400">*</span></label>
+                            <label class="block text-xs font-bold text-slate-200 mb-2">الاسم الرباعي <span class="text-rose-400">*</span></label>
                             <div class="relative">
-                                <i class="fa-solid fa-id-card absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
-                                <input type="text" id="reg-nid" required maxlength="14" inputmode="numeric" placeholder="29001010101234" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 tracking-wider" dir="ltr">
+                                <i class="fa-solid fa-user absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                                <input type="text" id="fullName" required placeholder="مثال: أحمد محمد محمود علي" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-200 mb-2">الرقم القومي (14 رقم) <span class="text-rose-400">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-id-card absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                                    <input type="text" id="nationalId" required maxlength="14" inputmode="numeric" placeholder="29001010101234" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-200 mb-2">رقم الهاتف <span class="text-rose-400">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-phone absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                                    <input type="tel" id="phoneNumber" required maxlength="11" inputmode="tel" placeholder="01012345678" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                                </div>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-bold text-slate-200 mb-2">رقم الهاتف <span class="text-rose-400">*</span></label>
+                            <label class="block text-xs font-bold text-slate-200 mb-2">ID GLC <span class="text-rose-400">*</span></label>
                             <div class="relative">
-                                <i class="fa-solid fa-phone absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
-                                <input type="tel" id="reg-phone" required maxlength="15" inputmode="tel" placeholder="01012345678" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 tracking-wider" dir="ltr">
+                                <i class="fa-solid fa-barcode absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
+                                <input type="text" id="glcId" required placeholder="أدخل كود ID GLC الخاص بك" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                             </div>
                         </div>
-                    </div>
 
-                    <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">ID GLC <span class="text-rose-400">*</span></label>
-                        <div class="relative">
-                            <i class="fa-solid fa-id-badge absolute right-4 top-1/2 -translate-y-1/2 text-gold-400"></i>
-                            <input type="text" id="reg-glcid" required placeholder="أدخل رقم أو كود ID GLC الخاص بك" class="w-full bg-navy-950 border border-white/15 rounded-2xl pr-11 pl-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" dir="ltr">
-                        </div>
-                    </div>
-
-                    <!-- Validation Error Box -->
-                    <div id="form-error-box" class="hidden p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-sm font-bold flex items-center gap-2.5">
-                        <i class="fa-solid fa-circle-exclamation text-lg"></i>
-                        <span id="form-error-text"></span>
-                    </div>
-
-                    <button type="submit" id="submit-reg-btn" class="w-full gold-gradient-bg text-navy-950 font-black text-base sm:text-lg py-4 rounded-2xl shadow-gold hover:brightness-110 active:scale-98 transition-all flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-qrcode text-xl"></i>
-                        <span>تأكيد التسجيل وإصدار كود QR</span>
-                    </button>
-                </form>
-
-                <!-- Generated QR Code & Digital Invitation Card (Shown after registration) -->
-                <div id="qr-result-container" class="hidden mt-8 pt-8 border-t border-white/10">
-                    <div class="bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 px-4 py-3 rounded-2xl text-sm font-bold text-center mb-6 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-circle-check text-lg"></i>
-                        <span id="cloud-sync-status">تم تسجيل بياناتك وإصدار بطاقة الدعوة بنجاح!</span>
-                    </div>
-
-                    <!-- Printable Ticket Card -->
-                    <div id="printable-ticket" class="max-w-md mx-auto bg-navy-950 border-2 border-gold-500/50 rounded-3xl p-6 text-center shadow-2xl relative overflow-hidden">
-                        <div class="text-xs font-bold text-gold-400 mb-1">مدرسة الدهانات والديكورات الحديثة</div>
-                        <div class="text-[11px] text-slate-400 mb-4">برعاية GLC Paints • الوكيل MP Define</div>
-                        
-                        <div class="inline-block px-4 py-1 rounded-full bg-gold-500/15 text-gold-300 text-xs font-extrabold mb-4">
-                            بطاقة دعوة الإفطار الرمضاني 2027
-                        </div>
-
-                        <!-- QR Canvas Wrapper -->
-                        <div class="bg-white p-3.5 rounded-2xl inline-block shadow-lg mb-4">
-                            <canvas id="qr-canvas"></canvas>
-                        </div>
-
-                        <div class="text-xs text-slate-400 mb-3">امسح رمز QR عند البوابة للتحقق من البيانات</div>
-
-                        <div class="bg-navy-900/90 rounded-2xl p-4 text-right space-y-2 border border-white/10 text-xs sm:text-sm">
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">رقم التذكرة:</span>
-                                <span id="ticket-id-display" class="font-mono font-bold text-gold-400" dir="ltr"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">الاسم:</span>
-                                <span id="ticket-name-display" class="font-bold text-white"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">الرقم القومي:</span>
-                                <span id="ticket-nid-display" class="font-mono font-bold text-slate-200" dir="ltr"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">الهاتف:</span>
-                                <span id="ticket-phone-display" class="font-mono font-bold text-slate-200" dir="ltr"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">ID GLC:</span>
-                                <span id="ticket-glcid-display" class="font-mono font-bold text-sky-300" dir="ltr"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Ticket Action Buttons -->
-                    <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
-                        <button onclick="downloadQRImage()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-download"></i>
-                            <span>حفظ صورة QR</span>
+                        <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-4 rounded-2xl text-base shadow-gold hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-3 cursor-pointer">
+                            <i class="fa-solid fa-qrcode text-xl"></i>
+                            <span>تأكيد التسجيل وإصدار كود QR</span>
                         </button>
-                        <button onclick="window.print()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-print"></i>
-                            <span>طباعة البطاقة</span>
+                    </form>
+                </div>
+
+                <!-- Generated QR Ticket Card -->
+                <div id="ticket-result-card" class="hidden glass-card rounded-3xl p-6 sm:p-10 border-2 border-gold-500/50 shadow-card">
+                    <div class="text-center border-b border-white/10 pb-6 mb-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold mb-3">
+                            <i class="fa-solid fa-circle-check"></i> تم تأكيد التسجيل وإرسال البيانات بنجاح
+                        </div>
+                        <h3 class="text-2xl font-black text-white">بطاقة دعوة الإفطار الرمضاني 2027</h3>
+                        <p class="text-xs text-gold-400 font-bold mt-1">مدرسة الدهانات والديكورات الحديثة • برعاية GLC Paints</p>
+                        <div class="mt-3 inline-block px-4 py-1 rounded-xl bg-navy-950 border border-gold-500/40 font-mono text-sm font-black text-gold-400" id="ticket-id-display">
+                            GLC-2027-000000
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <!-- QR Code Display -->
+                        <div class="flex flex-col items-center justify-center bg-white p-5 rounded-3xl shadow-lg">
+                            <canvas id="qr-canvas" class="rounded-lg"></canvas>
+                            <span class="mt-3 text-[11px] font-extrabold text-navy-950">امسح الرمز عند بوابة الدخول</span>
+                        </div>
+
+                        <!-- Ticket Details -->
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10">
+                                <div class="text-[11px] text-slate-400">الاسم الرباعي</div>
+                                <div id="ticket-name" class="font-extrabold text-white mt-0.5">-</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10">
+                                <div class="text-[11px] text-slate-400">الرقم القومي</div>
+                                <div id="ticket-nid" class="font-mono font-bold text-slate-200 mt-0.5">-</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10">
+                                    <div class="text-[11px] text-slate-400">رقم الهاتف</div>
+                                    <div id="ticket-phone" class="font-mono font-bold text-slate-200 mt-0.5" dir="ltr">-</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10">
+                                    <div class="text-[11px] text-slate-400">ID GLC</div>
+                                    <div id="ticket-glcid" class="font-mono font-bold text-gold-400 mt-0.5" dir="ltr">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/10">
+                        <button type="button" onclick="downloadQRImage()" class="py-3 px-4 rounded-xl gold-gradient-bg text-navy-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-download"></i> تحميل صورة QR
                         </button>
-                        <button onclick="resetRegistrationForm()" class="bg-navy-800 hover:bg-navy-700 text-slate-200 font-bold text-sm px-5 py-3 rounded-xl border border-white/10 transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-plus"></i>
-                            <span>تسجيل شخص آخر</span>
+                        <button type="button" onclick="window.print()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-print"></i> طباعة البطاقة
+                        </button>
+                        <button type="button" onclick="resetIftarForm()" class="py-3 px-4 rounded-xl bg-navy-950 hover:bg-navy-800 text-slate-300 border border-white/15 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-plus"></i> تسجيل شخص آخر
                         </button>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="bg-navy-950 border-t border-white/10 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="flex items-center justify-center gap-2.5 mb-3">
-                <div class="w-9 h-9 rounded-xl gold-gradient-bg text-navy-950 flex items-center justify-center">
-                    <i class="fa-solid fa-paint-roller"></i>
-                </div>
-                <span class="text-lg font-black text-white">مدرسة الدهانات والديكورات الحديثة</span>
+        <!-- Footer -->
+        <footer class="mt-auto bg-navy-950 border-t border-white/10 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="text-lg font-black text-white">مدرسة الدهانات والديكورات الحديثة</div>
+                <div class="text-xs text-gold-400 font-bold mt-1">برعاية شركة GLC Paints • الوكيل الإعلاني شركة MP Define</div>
+                <p class="text-xs text-slate-500 mt-4">© 2026 - 2027 جميع الحقوق محفوظة لمدرسة الدهانات والديكورات الحديثة.</p>
             </div>
-            <p class="text-xs sm:text-sm text-slate-400 mb-4">
-                برعاية شركة <strong class="text-white">GLC Paints</strong> • الوكيل الإعلاني شركة <strong class="text-sky-400">MP Define</strong>
-            </p>
-            <div class="text-xs text-slate-500">
-                جميع الحقوق محفوظة © 2027 مدرسة الدهانات والديكورات الحديثة
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MODALS (PROFILE, ADMIN PANEL, INSTALL GUIDE)                       -->
+    <!-- ===================================================================== -->
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-sky-500/40 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-circle text-sky-400"></i> بيانات حسابي
+                </h3>
+                <button type="button" onclick="closeProfileModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="profile-details-content" class="mb-6"></div>
+            <div class="flex gap-3">
+                <button type="button" onclick="logoutUser()" class="flex-1 py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold text-xs cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج
+                </button>
+                <button type="button" onclick="closeProfileModal()" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer">
+                    إغلاق
+                </button>
             </div>
         </div>
-    </footer>
+    </div>
 
-    </div> <!-- End of #main-website-container -->
-
-    <!-- Admin Dashboard Modal (Registrants Sheet & Excel Export) -->
+    <!-- Admin Dashboard Modal -->
     <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <!-- Modal Header -->
-            <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl gold-gradient-bg text-navy-950 flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-table-list"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-black text-white">كشف مسجلي الإفطار الرمضاني 2027</h3>
-                        <p class="text-xs text-slate-400">إدارة وتصدير بيانات المسجلين بصيغة Excel (CSV)</p>
-                    </div>
-                </div>
-                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-rose-500/20 text-slate-300 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
+        <div class="glass-card rounded-3xl max-w-4xl w-full p-6 border border-gold-500/40 shadow-card max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-table-list text-gold-400"></i> كشف المسجلين في الإفطار الرمضاني 2027
+                </h3>
+                <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
-            <!-- Admin Passcode Lock Screen -->
-            <div id="admin-lock-screen" class="p-8 text-center max-w-sm mx-auto my-auto">
-                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-2xl">
+            <!-- Lock Screen -->
+            <div id="admin-lock-screen" class="max-w-sm mx-auto py-8 text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-lock"></i>
                 </div>
-                <h4 class="text-lg font-black text-white mb-2">دخول الإدارة</h4>
-                <p class="text-xs text-slate-400 mb-4">أدخل رمز مرور الإدارة لعرض الكشف (الرمز الافتراضي: <span class="text-gold-400 font-bold">2027</span>)</p>
-                <input type="password" id="admin-pass-input" placeholder="••••" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-center text-white font-bold tracking-widest mb-3 focus:outline-none focus:border-gold-400" onkeydown="if(event.key==='Enter') verifyAdminPass()">
-                <div id="admin-pass-error" class="hidden text-rose-400 text-xs font-bold mb-3">رمز المرور غير صحيح!</div>
-                <button onclick="verifyAdminPass()" class="w-full gold-gradient-bg text-navy-950 font-black py-3 rounded-xl">دخول للكشف</button>
+                <h4 class="text-base font-extrabold text-white mb-2">منطقة مخصصة للإدارة</h4>
+                <p class="text-xs text-slate-400 mb-4">أدخل رمز مرور الإدارة لعرض الكشف وتصدير Excel (الرمز: 2027)</p>
+                <input type="password" id="admin-pass-input" placeholder="رمز المرور" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-center text-white font-mono mb-3 focus:outline-none focus:border-gold-400">
+                <div id="admin-pass-error" class="hidden text-xs text-rose-400 font-bold mb-3">رمز المرور غير صحيح!</div>
+                <button type="button" onclick="verifyAdminAccess()" class="w-full py-3 rounded-xl gold-gradient-bg text-navy-950 font-black text-sm cursor-pointer">
+                    فتح الكشف
+                </button>
             </div>
 
-            <!-- Admin Table Content -->
-            <div id="admin-content-screen" class="hidden flex-1 flex flex-col overflow-hidden p-5 sm:p-6">
+            <!-- Unlocked Table -->
+            <div id="admin-dashboard-content" class="hidden">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div class="text-sm font-bold text-slate-300">
-                        إجمالي المسجلين على هذا الجهاز: <span id="admin-total-count" class="text-gold-400 font-black text-lg">0</span>
+                        إجمالي المسجلين على هذا الجهاز: <span id="admin-total-count" class="text-gold-400 font-black">0</span>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="exportRegistrantsToCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-excel"></i>
-                            <span>تصدير كشف Excel (CSV)</span>
-                        </button>
-                        <button onclick="emailFullSheetToAdmin()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
-                            <i class="fa-solid fa-envelope"></i>
-                            <span>إرسال الكشف لبريد الإدارة</span>
-                        </button>
-                    </div>
+                    <button type="button" onclick="exportRegistrantsToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-excel"></i> تصدير كشف Excel (CSV)
+                    </button>
                 </div>
 
-                <div class="flex-1 overflow-auto rounded-2xl border border-white/10 bg-navy-950">
-                    <table class="w-full text-right text-xs sm:text-sm">
-                        <thead class="bg-navy-800 text-gold-400 font-bold sticky top-0">
+                <div class="overflow-x-auto rounded-2xl border border-white/10">
+                    <table class="w-full text-right border-collapse">
+                        <thead class="bg-navy-950 text-gold-400 text-xs">
                             <tr>
-                                <th class="p-3.5">رقم التذكرة</th>
-                                <th class="p-3.5">الاسم الرباعي</th>
-                                <th class="p-3.5">الرقم القومي</th>
-                                <th class="p-3.5">رقم الهاتف</th>
-                                <th class="p-3.5">ID GLC</th>
-                                <th class="p-3.5">وقت التسجيل</th>
-                                <th class="p-3.5 text-center">إجراء</th>
+                                <th class="p-3">رقم التذكرة</th>
+                                <th class="p-3">الاسم الرباعي</th>
+                                <th class="p-3">الرقم القومي</th>
+                                <th class="p-3">رقم الهاتف</th>
+                                <th class="p-3">ID GLC</th>
+                                <th class="p-3">وقت التسجيل</th>
                             </tr>
                         </thead>
-                        <tbody id="admin-table-body" class="divide-y divide-white/5 text-slate-200">
-                            <!-- Populated by JS -->
-                        </tbody>
+                        <tbody id="admin-table-body" class="bg-navy-900/50"></tbody>
                     </table>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Custom Install Guide Modal (For iOS Safari, Android, Windows/Mac) -->
+    <!-- Install Guide Modal -->
     <div id="install-guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative text-right">
-            <button onclick="document.getElementById('install-guide-modal').classList.add('hidden')" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-navy-800 hover:bg-rose-500/20 text-slate-300 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="w-14 h-14 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-2xl mb-4 shadow-gold">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <h3 class="text-xl font-black text-white mb-2">تثبيت التطبيق على جهازك</h3>
-            <p class="text-slate-400 text-xs font-tajawal mb-5">يعمل الموقع كتطبيق مستقل بأيقونة على الشاشة الرئيسية ويدعم العمل بدون إنترنت:</p>
-
-            <div class="space-y-3 text-xs sm:text-sm">
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10">
-                    <div class="font-bold text-emerald-400 mb-1"><i class="fa-brands fa-android ml-1.5"></i> هواتف أندرويد (Chrome):</div>
-                    <p class="text-slate-300">اضغط على القائمة <strong>(⋮)</strong> في أعلى المتصفح ثم اختر <strong>"تثبيت التطبيق" (Install App)</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</p>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10">
-                    <div class="font-bold text-sky-400 mb-1"><i class="fa-brands fa-apple ml-1.5"></i> هواتف آيفون وآيباد (Safari):</div>
-                    <p class="text-slate-300">اضغط على زر المشاركة <strong>(Share <i class="fa-solid fa-arrow-up-from-bracket"></i>)</strong> بالأسفل ثم اختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.</p>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10">
-                    <div class="font-bold text-gold-400 mb-1"><i class="fa-solid fa-laptop ml-1.5"></i> اللابتوب والكمبيوتر (Chrome / Edge):</div>
-                    <p class="text-slate-300">اضغط على أيقونة التثبيت <strong>(<i class="fa-solid fa-desktop"></i>)</strong> الموجودة داخل شريط العنوان بالأعلى.</p>
-                </div>
-            </div>
-
-            <button onclick="document.getElementById('install-guide-modal').classList.add('hidden')" class="w-full mt-5 gold-gradient-bg text-navy-950 font-black py-3 rounded-xl">
-                فهمت، شكراً
-            </button>
-        </div>
-    </div>
-
-    <!-- Custom Confirm Delete Modal -->
-    <div id="confirm-delete-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-navy-900 border border-rose-500/40 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
-            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl">
-                <i class="fa-solid fa-trash-can"></i>
-            </div>
-            <h4 class="text-lg font-black text-white mb-1">تأكيد حذف السجل</h4>
-            <p class="text-xs text-slate-400 mb-5">هل أنت متأكد من حذف التذكرة رقم <span id="delete-target-id" class="text-gold-400 font-bold" dir="ltr"></span>؟</p>
-            <div class="flex gap-3">
-                <button onclick="confirmDeleteAction()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-sm">نعم، احذف</button>
-                <button onclick="document.getElementById('confirm-delete-modal').classList.add('hidden')" class="flex-1 bg-navy-800 text-slate-300 font-bold py-2.5 rounded-xl text-sm">إلغاء</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- User Login / Register Modal -->
-    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative text-right max-h-[92vh] overflow-y-auto">
-            <button onclick="closeAuthModal()" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-navy-800 hover:bg-rose-500/20 text-slate-300 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Logged In Profile View -->
-            <div id="auth-profile-view" class="hidden text-center">
-                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-2xl shadow-gold">
-                    <i class="fa-solid fa-user-check"></i>
-                </div>
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-2">عضو مسجل في المدرسة</span>
-                <h3 id="profile-name-display" class="text-xl font-black text-white mb-1"></h3>
-                <p id="profile-role-display" class="text-xs text-gold-400 font-bold mb-5"></p>
-
-                <div class="bg-navy-950 rounded-2xl p-4 text-right space-y-2.5 border border-white/10 text-xs sm:text-sm mb-5">
-                    <div class="flex justify-between">
-                        <span class="text-slate-400">رقم الهاتف:</span>
-                        <span id="profile-phone-display" class="font-mono font-bold text-white" dir="ltr"></span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-400">ID GLC:</span>
-                        <span id="profile-glcid-display" class="font-mono font-bold text-sky-300" dir="ltr"></span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-400">الرقم القومي:</span>
-                        <span id="profile-nid-display" class="font-mono font-bold text-slate-300" dir="ltr"></span>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <a href="#iftar-section" onclick="closeAuthModal()" class="w-full gold-gradient-bg text-navy-950 font-black py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
-                        <i class="fa-solid fa-qrcode"></i>
-                        <span>الانتقال لتسجيل الإفطار الرمضاني</span>
-                    </a>
-                    <button onclick="logoutUser()" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-bold py-2.5 rounded-xl text-xs">
-                        <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج
-                    </button>
-                </div>
-            </div>
-
-            <!-- Login & Register Tabs View -->
-            <div id="auth-forms-view">
-                <div class="flex items-center gap-3 mb-5">
-                    <div class="w-11 h-11 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-id-card-clip"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-black text-white">بوابة أعضاء المدرسة</h3>
-                        <p class="text-xs text-slate-400">برعاية GLC Paints • الوكيل MP Define</p>
-                    </div>
-                </div>
-
-                <!-- Switch Tabs -->
-                <div class="grid grid-cols-2 gap-2 p-1 bg-navy-950 rounded-2xl border border-white/10 mb-5">
-                    <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs sm:text-sm font-black gold-gradient-bg text-navy-950 transition-all">
-                        تسجيل الدخول
-                    </button>
-                    <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all">
-                        إنشاء حساب جديد
-                    </button>
-                </div>
-
-                <!-- Error Message -->
-                <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold"></div>
-
-                <!-- Login Form -->
-                <form id="login-form" onsubmit="handleUserLogin(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف أو ID GLC</label>
-                        <input type="text" id="login-identifier" required placeholder="أدخل رقم الهاتف أو ID GLC" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
-                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
-                    </div>
-                    <button type="submit" class="w-full gold-gradient-bg text-navy-950 font-black py-3.5 rounded-xl text-sm shadow-gold hover:brightness-110 transition-all">
-                        دخول إلى حسابي
-                    </button>
-                </form>
-
-                <!-- Register Form -->
-                <form id="register-form" onsubmit="handleUserRegister(event)" class="hidden space-y-3.5">
-    <!-- Logged-in Member Profile Modal -->
-    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative text-center">
-            <button onclick="closeProfileModal()" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-navy-800 hover:bg-rose-500/20 text-slate-300 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl gold-gradient-bg text-navy-950 flex items-center justify-center text-2xl shadow-gold">
-                <i class="fa-solid fa-user-check"></i>
-            </div>
-            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-2">عضو مسجل في المدرسة</span>
-            <h3 id="profile-name-display" class="text-xl font-black text-white mb-1"></h3>
-            <p id="profile-role-display" class="text-xs text-gold-400 font-bold mb-5"></p>
-
-            <div class="bg-navy-950 rounded-2xl p-4 text-right space-y-2.5 border border-white/10 text-xs sm:text-sm mb-5">
-                <div class="flex justify-between">
-                    <span class="text-slate-400">رقم الهاتف:</span>
-                    <span id="profile-phone-display" class="font-mono font-bold text-white" dir="ltr"></span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">ID GLC:</span>
-                    <span id="profile-glcid-display" class="font-mono font-bold text-sky-300" dir="ltr"></span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">الرقم القومي:</span>
-                    <span id="profile-nid-display" class="font-mono font-bold text-slate-300" dir="ltr"></span>
-                </div>
-            </div>
-
-            <div class="space-y-2.5">
-                <a href="#iftar-section" onclick="closeProfileModal()" class="w-full gold-gradient-bg text-navy-950 font-black py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
-                    <i class="fa-solid fa-qrcode"></i>
-                    <span>الانتقال لتسجيل الإفطار الرمضاني</span>
-                </a>
-                <button onclick="logoutUser()" class="w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-bold py-2.5 rounded-xl text-xs">
-                    <i class="fa-solid fa-right-from-bracket ml-1"></i> تسجيل الخروج والعودة لصفحة الدخول
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-emerald-500/40 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i> تثبيت التطبيق على جهازك
+                </h3>
+                <button type="button" onclick="document.getElementById('install-guide-modal').classList.add('hidden')" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
+            <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+                <div class="p-3 rounded-xl bg-navy-950 border border-white/10">
+                    <strong class="text-emerald-400 block mb-1">على هواتف الأندرويد (Chrome):</strong>
+                    اضغط على النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر <strong>"تثبيت التطبيق" (Install App)</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.
+                </div>
+                <div class="p-3 rounded-xl bg-navy-950 border border-white/10">
+                    <strong class="text-sky-400 block mb-1">على هواتف الآيفون (Safari):</strong>
+                    اضغط على زر المشاركة (مربع يخرج منه سهم لأعلى) في الأسفل، ثم اختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.
+                </div>
+                <div class="p-3 rounded-xl bg-navy-950 border border-white/10">
+                    <strong class="text-gold-400 block mb-1">على الكمبيوتر واللابتوب (Chrome / Edge):</strong>
+                    اضغط على أيقونة التثبيت الموجودة في شريط العنوان بالأعلى لتثبيته كبرنامج مستقل على سطح المكتب.
+                </div>
+            </div>
+            <button type="button" onclick="document.getElementById('install-guide-modal').classList.add('hidden')" class="w-full mt-5 py-3 rounded-xl gold-gradient-bg text-navy-950 font-black text-xs cursor-pointer">
+                حسناً، فهمت
+            </button>
         </div>
     </div>
 
-    <!-- Toast Notification Banner -->
-    <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-800 border border-gold-500/40 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5">
-        <i class="fa-solid fa-circle-info text-gold-400"></i>
-        <span id="app-toast-text"></span>
-    </div>
-
-    <!-- Application JavaScript -->
     <script>
-        // 1. Constants & Storage Keys
-        const STORAGE_KEY = 'modern_paints_iftar_2027_v1';
-        const USERS_STORAGE_KEY = 'modern_paints_users_v1';
-        const CURRENT_USER_KEY = 'modern_paints_current_user_v1';
+        // Constants & Storage Keys
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnpdgaye';
-        const ADMIN_EMAIL = '30han20@gmail.com';
+        const STORAGE_KEY = 'modern_paints_iftar_2027_v1';
+        const USERS_DB_KEY = 'modern_paints_users_db_v1';
+        const CURRENT_USER_KEY = 'modern_paints_current_user_v1';
         const ADMIN_PASSCODE = '2027';
 
-        // 2. Full List of 45 School Management Members
-        const managementMembers = [
-            "ابو علي",
-            "محمد المعداوي",
-            "محمد مسعد ابو فياض",
-            "مصطفى الخطيب",
-            "ابو عمر",
-            "كابو السياف",
-            "مصطفي سعيد",
-            "Ayman Abdelwahab",
-            "سامى عبدالتواب",
-            "كريم كيشو",
-            "Essam Abdo",
-            "محمد آل دليم",
-            "عبدالله مطاوع",
-            "محمد الجندى",
-            "عمر محمد",
-            "اشرف اسبونش",
-            "حماده السراميجى",
-            "أحمد البطوط",
-            "Ahm ED",
-            "اشرف خلف",
-            "غريب محمد",
-            "محمد رومى",
-            "وليد ضاحى",
-            "حماده حنفي",
-            "هاني عزت",
-            "احمد ابوياسين",
-            "مصطفي احمد حسن",
-            "مؤمن عبد النعيم",
-            "Ahmed Ragab",
-            "Yasser Alteraawi",
-            "هشام الصعيدي",
-            "هشام ابوعدنان",
-            "Hares El Bauomy",
-            "محمد الجبلاوى ابوانس",
-            "تامر عفيفى",
-            "محمود الحلواني",
-            "محمد فتحي",
-            "Zaher Hamadah",
-            "رفيق عبدالنور",
-            "مصطفى محمد صلاح",
-            "كامل البيجى",
-            "بدر رجب",
-            "حسن نشأت",
-            "أيمن جابر",
-            "Hamed Elbaz"
+        // 45 Management Members List
+        const MANAGEMENT_MEMBERS = [
+            "ابو علي", "محمد المعداوي", "محمد مسعد ابو فياض", "مصطفى الخطيب", "ابو عمر",
+            "كابو السياف", "مصطفي سعيد", "Ayman Abdelwahab", "سامى عبدالتواب", "كريم كيشو",
+            "Essam Abdo", "محمد آل دليم", "عبدالله مطاوع", "محمد الجندى", "عمر محمد",
+            "اشرف اسبونش", "حماده السراميجى", "أحمد البطوط", "Ahm ED", "اشرف خلف",
+            "غريب محمد", "محمد رومى", "وليد ضاحى", "حماده حنفي", "هاني عزت",
+            "احمد ابوياسين", "مصطفي احمد حسن", "مؤمن عبد النعيم", "Ahmed Ragab", "Yasser Alteraawi",
+            "هشام الصعيدي", "هشام ابوعدنان", "Hares El Bauomy", "محمد الجبلاوى ابوانس", "تامر عفيفى",
+            "محمود الحلواني", "محمد فتحي", "Zaher Hamadah", "رفيق عبدالنور", "مصطفى محمد صلاح",
+            "كامل البيجى", "بدر رجب", "حسن نشأت", "أيمن جابر", "Hamed Elbaz"
         ];
 
-        // 3. Render Management Members Grid
-        function renderManagement(list) {
-            const grid = document.getElementById('management-grid');
-            const emptyMsg = document.getElementById('no-members-msg');
-            grid.innerHTML = '';
+        // Switch Auth Tabs (Login / Register)
+        function switchAuthTab(tab) {
+            const loginBtn = document.getElementById('tab-login-btn');
+            const registerBtn = document.getElementById('tab-register-btn');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const errorBox = document.getElementById('auth-error-box');
 
-            if (list.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                return;
-            }
-            emptyMsg.classList.add('hidden');
+            if (errorBox) errorBox.classList.add('hidden');
 
-            list.forEach((name, idx) => {
-                const card = document.createElement('div');
-                card.className = 'glass-card p-4 rounded-2xl border border-white/10 hover:border-gold-500/45 transition-all flex items-center gap-3 group';
-                card.innerHTML = `
-                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 font-black text-sm flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
-                        ${idx + 1}
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-sm font-bold text-white truncate" title="${name}">${name}</div>
-                        <div class="text-[11px] text-slate-400">إدارة المدرسة</div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function filterMembers() {
-            const query = document.getElementById('member-search').value.trim().toLowerCase();
-            const filtered = managementMembers.filter(m => m.toLowerCase().includes(query));
-            renderManagement(filtered);
-        }
-
-        // 4. Mobile Navigation Toggle
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        // 5. Paint Calculator & Color Visualizer Logic
-        function calculatePaint() {
-            const area = parseFloat(document.getElementById('wall-area').value) || 0;
-            const coats = parseInt(document.getElementById('coats-count').value) || 2;
-            const paintLiters = Math.ceil((area * coats) / 10);
-            const primerLiters = Math.ceil(area / 10);
-            const puttyKg = Math.ceil(area * 0.75);
-
-            document.getElementById('res-paint').textContent = paintLiters + ' لتر';
-            document.getElementById('res-primer').textContent = primerLiters + ' لتر';
-            document.getElementById('res-putty').textContent = puttyKg + ' كجم';
-        }
-
-        function setRoomColor(hex, label) {
-            document.getElementById('room-preview').style.backgroundColor = hex;
-            document.getElementById('selected-color-name').textContent = label;
-            document.getElementById('selected-color-code').textContent = hex;
-        }
-
-        // 6. Local Storage Helpers
-        function getRegistrants() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveRegistrant(record) {
-            const current = getRegistrants();
-            current.unshift(record);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-        }
-
-        // 7. Ramadan Iftar 2027 Registration & High-Precision QR Code Generation
-        async function handleIftarRegistration(event) {
-            event.preventDefault();
-
-            const fullName = document.getElementById('reg-fullname').value.trim();
-            const nationalId = document.getElementById('reg-nid').value.trim();
-            const phone = document.getElementById('reg-phone').value.trim();
-            const glcId = document.getElementById('reg-glcid').value.trim();
-
-            const errorBox = document.getElementById('form-error-box');
-            const errorText = document.getElementById('form-error-text');
-            errorBox.classList.add('hidden');
-
-            // Validation
-            if (fullName.split(/\s+/).length < 2) {
-                errorText.textContent = 'يرجى إدخال الاسم الكامل (الاسم الرباعي) بشكل صحيح.';
-                errorBox.classList.remove('hidden');
-                return;
-            }
-            if (!/^\d{14}$/.test(nationalId)) {
-                errorText.textContent = 'الرقم القومي يجب أن يتكون من 14 رقماً صحيحاً.';
-                errorBox.classList.remove('hidden');
-                return;
-            }
-            if (!/^[\d+]{8,15}$/.test(phone)) {
-                errorText.textContent = 'يرجى إدخال رقم هاتف صحيح.';
-                errorBox.classList.remove('hidden');
-                return;
-            }
-            if (!glcId) {
-                errorText.textContent = 'يرجى إدخال ID GLC الخاص بك.';
-                errorBox.classList.remove('hidden');
-                return;
-            }
-
-            const submitBtn = document.getElementById('submit-reg-btn');
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري التسجيل وإصدار الكود...</span>';
-
-            const ticketId = 'IFTAR27-' + Math.floor(100000 + Math.random() * 900000);
-            const timestamp = new Date().toLocaleString('ar-EG');
-
-            const record = {
-                ticketId,
-                fullName,
-                nationalId,
-                phone,
-                glcId,
-                timestamp
-            };
-
-            // Save locally
-            saveRegistrant(record);
-
-            // Send data asynchronously to Formspree endpoint
-            let cloudMsg = 'تم تسجيل بياناتك وإرسالها للإدارة بنجاح!';
-            try {
-                const response = await fetch(FORMSPREE_ENDPOINT, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        _subject: `تسجيل إفطار رمضاني 2027 - ${fullName}`,
-                        'رقم التذكرة': ticketId,
-                        'الاسم الرباعي': fullName,
-                        'الرقم القومي': nationalId,
-                        'رقم الهاتف': phone,
-                        'ID GLC': glcId,
-                        'وقت التسجيل': timestamp
-                    })
-                });
-                if (!response.ok) {
-                    cloudMsg = 'تم حفظ بياناتك وإصدار بطاقة الدعوة بنجاح!';
-                }
-            } catch (err) {
-                cloudMsg = 'تم حفظ بياناتك محلياً وإصدار بطاقة الدعوة بنجاح!';
-            }
-
-            // Generate QR Code with UTF-8 Arabic encoding support
-            const qrPayload = [
-                'مدرسة الدهانات والديكورات الحديثة',
-                'الإفطار الرمضاني 2027',
-                `التذكرة: ${ticketId}`,
-                `الاسم: ${fullName}`,
-                `الرقم القومي: ${nationalId}`,
-                `الهاتف: ${phone}`,
-                `ID GLC: ${glcId}`
-            ].join('\n');
-
-            // Encode UTF-8 string safely for QRious
-            const utf8EncodedPayload = unescape(encodeURIComponent(qrPayload));
-
-            const qrCanvas = document.getElementById('qr-canvas');
-            new QRious({
-                element: qrCanvas,
-                value: utf8EncodedPayload,
-                size: 240,
-                level: 'M',
-                background: '#FFFFFF',
-                foreground: '#070B14'
-            });
-
-            // Populate Ticket UI
-            document.getElementById('cloud-sync-status').textContent = cloudMsg;
-            document.getElementById('ticket-id-display').textContent = ticketId;
-            document.getElementById('ticket-name-display').textContent = fullName;
-            document.getElementById('ticket-nid-display').textContent = nationalId;
-            document.getElementById('ticket-phone-display').textContent = phone;
-            document.getElementById('ticket-glcid-display').textContent = glcId;
-
-            document.getElementById('iftar-form').classList.add('hidden');
-            document.getElementById('qr-result-container').classList.remove('hidden');
-
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fa-solid fa-qrcode text-xl"></i> <span>تأكيد التسجيل وإصدار كود QR</span>';
-        }
-
-        function resetRegistrationForm() {
-            document.getElementById('iftar-form').reset();
-            document.getElementById('qr-result-container').classList.add('hidden');
-            document.getElementById('iftar-form').classList.remove('hidden');
-        }
-
-        function downloadQRImage() {
-            const canvas = document.getElementById('qr-canvas');
-            const ticketId = document.getElementById('ticket-id-display').textContent || 'QR';
-            const link = document.createElement('a');
-            link.download = `${ticketId}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        }
-
-        // 8. Admin Modal, Sheet Table & Excel Export
-        function openAdminModal() {
-            document.getElementById('admin-modal').classList.remove('hidden');
-            document.getElementById('admin-pass-error').classList.add('hidden');
-            document.getElementById('admin-pass-input').value = '';
-        }
-
-        function closeAdminModal() {
-            document.getElementById('admin-modal').classList.add('hidden');
-        }
-
-        function verifyAdminPass() {
-            const val = document.getElementById('admin-pass-input').value.trim();
-            if (val === ADMIN_PASSCODE) {
-                document.getElementById('admin-lock-screen').classList.add('hidden');
-                document.getElementById('admin-content-screen').classList.remove('hidden');
-                renderAdminTable();
+            if (tab === 'login') {
+                loginBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-black gold-gradient-bg text-navy-950 transition-all cursor-pointer select-none';
+                registerBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all cursor-pointer select-none';
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
             } else {
-                document.getElementById('admin-pass-error').classList.remove('hidden');
+                registerBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-black gold-gradient-bg text-navy-950 transition-all cursor-pointer select-none';
+                loginBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all cursor-pointer select-none';
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
             }
         }
 
-        function renderAdminTable() {
-            const records = getRegistrants();
-            document.getElementById('admin-total-count').textContent = records.length;
-            const tbody = document.getElementById('admin-table-body');
-            tbody.innerHTML = '';
-
-            if (records.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400">لا توجد بيانات مسجلة على هذا الجهاز حتى الآن.</td></tr>`;
-                return;
-            }
-
-            records.forEach(r => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-white/5 transition-colors';
-                tr.innerHTML = `
-                    <td class="p-3.5 font-mono text-gold-400 font-bold" dir="ltr">${r.ticketId}</td>
-                    <td class="p-3.5 font-bold text-white">${r.fullName}</td>
-                    <td class="p-3.5 font-mono" dir="ltr">${r.nationalId}</td>
-                    <td class="p-3.5 font-mono" dir="ltr">${r.phone}</td>
-                    <td class="p-3.5 font-mono text-sky-300" dir="ltr">${r.glcId || '-'}</td>
-                    <td class="p-3.5 text-xs text-slate-400">${r.timestamp}</td>
-                    <td class="p-3.5 text-center">
-                        <button onclick="deleteRegistrant('${r.ticketId}')" class="text-rose-400 hover:text-rose-300 p-1.5 rounded-lg bg-rose-500/10" title="حذف">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
+        function showAuthError(msg) {
+            const errorBox = document.getElementById('auth-error-box');
+            if (!errorBox) return;
+            errorBox.textContent = msg;
+            errorBox.classList.remove('hidden');
         }
 
-        function deleteRegistrant(ticketId) {
-            const modal = document.getElementById('confirm-delete-modal');
-            document.getElementById('delete-target-id').textContent = ticketId;
-            modal.dataset.ticketId = ticketId;
-            modal.classList.remove('hidden');
-        }
-
-        function confirmDeleteAction() {
-            const modal = document.getElementById('confirm-delete-modal');
-            const ticketId = modal.dataset.ticketId;
-            const updated = getRegistrants().filter(r => r.ticketId !== ticketId);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-            modal.classList.add('hidden');
-            renderAdminTable();
-        }
-
-        function showToastMessage(msg) {
-            const toast = document.getElementById('app-toast');
-            document.getElementById('app-toast-text').textContent = msg;
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 4000);
-        }
-
-        function exportRegistrantsToCSV() {
-            const records = getRegistrants();
-            if (records.length === 0) {
-                showToastMessage('لا توجد بيانات مسجلة لتصديرها حالياً.');
-                return;
-            }
-            const headers = ['رقم التذكرة', 'الاسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'وقت التسجيل'];
-            const rows = records.map(r => [
-                r.ticketId,
-                `"${r.fullName}"`,
-                `"\t${r.nationalId}"`,
-                `"\t${r.phone}"`,
-                `"\t${r.glcId || ''}"`,
-                `"${r.timestamp}"`
-            ]);
-
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `كشف_الإفطار_الرمضاني_2027.csv`;
-            link.click();
-        }
-
-        function emailFullSheetToAdmin() {
-            const records = getRegistrants();
-            if (records.length === 0) {
-                showToastMessage('لا توجد بيانات مسجلة لإرسالها حالياً.');
-                return;
-            }
-            const bodyLines = records.map((r, i) => `${i + 1}. ${r.fullName} | قومي: ${r.nationalId} | هاتف: ${r.phone} | ID GLC: ${r.glcId || '-'} | تذكرة: ${r.ticketId}`);
-            const subject = encodeURIComponent('كشف مسجلي الإفطار الرمضاني 2027 - مدرسة الدهانات');
-            const body = encodeURIComponent(bodyLines.join('\n'));
-            window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
-        }
-
-        // 9. Progressive Web App (PWA) Dynamic Manifest & Service Worker Registration
-        let deferredInstallPrompt = null;
-
-        function setupPWA() {
-            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#070B14"/><circle cx="256" cy="256" r="200" fill="#D4AF37" fill-opacity="0.18"/><path d="M160 150h192c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32v-48c0-17.7 14.3-32 32-32zm224 64h24c13.3 0 24 10.7 24 24v32c0 13.3-10.7 24-24 24H272v40h16c8.8 0 16 7.2 16 16v96c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-96c0-8.8 7.2-16 16-16h16v-56c0-13.3 10.7-24 24-24h112v-40z" fill="#F5C451"/></svg>`;
-            const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
-
-            const manifest = {
-                name: "مدرسة الدهانات والديكورات الحديثة",
-                short_name: "مدرسة الدهانات",
-                description: "التطبيق الرسمي لمدرسة الدهانات والديكورات الحديثة برعاية GLC Paints والوكيل MP Define",
-                start_url: window.location.href,
-                display: "standalone",
-                background_color: "#070B14",
-                theme_color: "#070B14",
-                orientation: "portrait-primary",
-                icons: [
-                    { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-                    { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-                ]
-            };
-
-            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-            const manifestUrl = URL.createObjectURL(manifestBlob);
-            const linkEl = document.createElement('link');
-            linkEl.rel = 'manifest';
-            linkEl.href = manifestUrl;
-            document.head.appendChild(linkEl);
-
-            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-                const swCode = `
-                    const CACHE_NAME = 'modern-paints-app-v1';
-                    self.addEventListener('install', (e) => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', (e) => {
-                        e.waitUntil(clients.claim());
-                    });
-                    self.addEventListener('fetch', (e) => {
-                        if (e.request.method !== 'GET') return;
-                        e.respondWith(
-                            fetch(e.request)
-                                .then((res) => {
-                                    const copy = res.clone();
-                                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
-                                    return res;
-                                })
-                                .catch(() => caches.match(e.request))
-                        );
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                const swUrl = URL.createObjectURL(swBlob);
-                navigator.serviceWorker.register(swUrl).catch(() => {});
-            }
-
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredInstallPrompt = e;
-            });
-        }
-
-        async function triggerAppInstall() {
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                const { outcome } = await deferredInstallPrompt.userChoice;
-                if (outcome === 'accepted') {
-                    showToastMessage('جاري تثبيت تطبيق مدرسة الدهانات على جهازك...');
-                }
-                deferredInstallPrompt = null;
-            } else {
-                document.getElementById('install-guide-modal').classList.remove('hidden');
-            }
-        }
-
-        // 10. User Authentication (Login & Registration System)
-        function getRegisteredUsers() {
+        function getUsersDB() {
             try {
-                return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+                return JSON.parse(localStorage.getItem(USERS_DB_KEY) || '[]');
             } catch (e) {
                 return [];
             }
@@ -1477,121 +790,456 @@
 
         function getCurrentUser() {
             try {
-                return JSON.parse(localStorage.getItem(CURRENT_USER_KEY)) || null;
+                return JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
             } catch (e) {
                 return null;
             }
         }
 
-        function updateAuthUI() {
-            const user = getCurrentUser();
+        // Enter Main Website after Auth
+        function enterMainWebsite(user) {
             const authGate = document.getElementById('auth-gate-page');
             const mainSite = document.getElementById('main-website-container');
+            if (authGate) authGate.classList.add('hidden');
+            if (mainSite) mainSite.classList.remove('hidden');
+
+            const firstName = (user.fullName || 'عضو').split(' ')[0];
             const navLabel = document.getElementById('nav-auth-label');
             const mobileLabel = document.getElementById('mobile-auth-label');
+            if (navLabel) navLabel.textContent = firstName;
+            if (mobileLabel) mobileLabel.textContent = `حسابي (${firstName})`;
 
-            if (user) {
-                // Hide standalone auth page and enter the main website immediately
-                authGate.classList.add('hidden');
-                mainSite.classList.remove('hidden');
+            const fullNameInput = document.getElementById('fullName');
+            const phoneInput = document.getElementById('phoneNumber');
+            const glcInput = document.getElementById('glcId');
+            const nidInput = document.getElementById('nationalId');
 
-                const firstName = user.fullName.split(' ')[0];
-                navLabel.textContent = `أهلاً، ${firstName}`;
-                mobileLabel.textContent = `حسابي (${user.fullName})`;
+            if (fullNameInput && !fullNameInput.value) fullNameInput.value = user.fullName || '';
+            if (phoneInput && !phoneInput.value) phoneInput.value = user.phone || '';
+            if (glcInput && !glcInput.value) glcInput.value = user.glcId || '';
+            if (nidInput && !nidInput.value && user.nationalId) nidInput.value = user.nationalId;
 
-                document.getElementById('profile-name-display').textContent = user.fullName;
-                document.getElementById('profile-role-display').textContent = user.role;
-                document.getElementById('profile-phone-display').textContent = user.phone;
-                document.getElementById('profile-glcid-display').textContent = user.glcId;
-                document.getElementById('profile-nid-display').textContent = user.nationalId || 'غير مسجل';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-                // Auto-fill Ramadan Iftar form if empty
-                const regName = document.getElementById('reg-fullname');
-                const regPhone = document.getElementById('reg-phone');
-                const regGlc = document.getElementById('reg-glcid');
-                const regNid = document.getElementById('reg-nid');
-                if (regName && !regName.value) regName.value = user.fullName;
-                if (regPhone && !regPhone.value) regPhone.value = user.phone;
-                if (regGlc && !regGlc.value) regGlc.value = user.glcId;
-                if (regNid && !regNid.value && user.nationalId) regNid.value = user.nationalId;
-            } else {
-                // Show standalone auth page and keep main website hidden
-                authGate.classList.remove('hidden');
-                mainSite.classList.add('hidden');
+        // Handle Register Form Submit
+        function handleUserRegister(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('signup-name').value.trim();
+            const phone = document.getElementById('signup-phone').value.trim();
+            const glcId = document.getElementById('signup-glcid').value.trim();
+            const nationalId = document.getElementById('signup-nid').value.trim();
+            const role = document.getElementById('signup-role').value;
+            const password = document.getElementById('signup-password').value;
+
+            if (fullName.split(/\s+/).length < 2) {
+                showAuthError('يرجى إدخال الاسم بالكامل.');
+                return;
             }
-        }
+            if (!phone || !glcId) {
+                showAuthError('يرجى إدخال رقم الهاتف و ID GLC.');
+                return;
+            }
 
-        function openProfileModal() {
-            updateAuthUI();
-            document.getElementById('profile-modal').classList.remove('hidden');
-        }
+            const users = getUsersDB();
+            const exists = users.find(u => u.phone === phone || u.glcId.toLowerCase() === glcId.toLowerCase());
+            if (exists) {
+                showAuthError('هذا الرقم أو ID GLC مسجل بالفعل، يمكنك تسجيل الدخول مباشرة.');
+                return;
+            }
 
-        function closeProfileModal() {
-            document.getElementById('profile-modal').classList.add('hidden');
-        }
+            const newUser = {
+                fullName,
+                phone,
+                glcId,
+                nationalId,
+                role,
+                password,
+                createdAt: new Date().toLocaleString('ar-EG')
+            };
 
-        function switchAuthTab(tab) {
-// ... existing code ... -->
             users.push(newUser);
-            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+            localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
             localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(newUser));
 
-            // Notify Formspree about new member registration
             fetch(FORMSPREE_ENDPOINT, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
-                    _subject: `عضو جديد في مدرسة الدهانات - ${fullName}`,
-                    'نوع العملية': 'إنشاء حساب عضو جديد',
+                    _subject: `تسجيل عضوية جديدة بالموقع: ${fullName}`,
+                    'نوع_العملية': 'إنشاء حساب عضو جديد',
                     'الاسم': fullName,
-                    'الهاتف': phone,
-                    'ID GLC': glcId,
+                    'رقم_الهاتف': phone,
+                    'ID_GLC': glcId,
+                    'الرقم_القومي': nationalId || 'غير محدد',
                     'الصفة': role
                 })
             }).catch(() => {});
 
-            updateAuthUI();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToastMessage(`مرحباً بك يا ${fullName}! تم دخولك إلى الموقع بنجاح.`);
+            enterMainWebsite(newUser);
         }
 
-        function handleUserLogin(event) {
-            event.preventDefault();
+        // Handle Login Form Submit
+        function handleUserLogin(e) {
+            e.preventDefault();
             const identifier = document.getElementById('login-identifier').value.trim();
             const password = document.getElementById('login-password').value;
 
-            const errorBox = document.getElementById('auth-error-box');
-            errorBox.classList.add('hidden');
+            const users = getUsersDB();
+            const user = users.find(u =>
+                (u.phone === identifier || u.glcId.toLowerCase() === identifier.toLowerCase()) &&
+                u.password === password
+            );
 
-            const users = getRegisteredUsers();
-            const matched = users.find(u => (u.phone === identifier || u.glcId === identifier) && u.password === password);
-
-            if (!matched) {
-                errorBox.textContent = 'بيانات الدخول غير صحيحة. تأكد من رقم الهاتف / ID GLC وكلمة المرور أو أنشئ حساباً جديداً.';
-                errorBox.classList.remove('hidden');
+            if (!user) {
+                showAuthError('بيانات الدخول غير صحيحة. تأكد من الرقم/ID أو أنشئ حساباً جديداً.');
                 return;
             }
 
-            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(matched));
-            updateAuthUI();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToastMessage(`أهلاً بعودتك، ${matched.fullName}!`);
+            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+            enterMainWebsite(user);
         }
 
         function logoutUser() {
             localStorage.removeItem(CURRENT_USER_KEY);
             closeProfileModal();
-            updateAuthUI();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToastMessage('تم تسجيل الخروج من حسابك.');
+            document.getElementById('main-website-container').classList.add('hidden');
+            document.getElementById('auth-gate-page').classList.remove('hidden');
+            switchAuthTab('login');
         }
 
-        // Initialize on Load
+        function openProfileModal() {
+            const user = getCurrentUser();
+            if (!user) {
+                logoutUser();
+                return;
+            }
+            const content = document.getElementById('profile-details-content');
+            if (content) {
+                content.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-navy-950 border border-white/10 space-y-2.5 text-sm">
+                        <div class="flex justify-between"><span class="text-slate-400">الاسم:</span><span class="font-bold text-white">${user.fullName}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">ID GLC:</span><span class="font-mono font-bold text-gold-400">${user.glcId}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">رقم الهاتف:</span><span class="font-mono text-white" dir="ltr">${user.phone}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">التخصص:</span><span class="text-sky-300 font-semibold">${user.role || 'عضو'}</span></div>
+                    </div>
+                `;
+            }
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function renderManagementMembers(filterText = '') {
+            const grid = document.getElementById('management-grid');
+            const emptyState = document.getElementById('management-empty');
+            if (!grid) return;
+
+            const query = filterText.trim().toLowerCase();
+            const filtered = MANAGEMENT_MEMBERS.filter(name => name.toLowerCase().includes(query));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map((name, idx) => `
+                <div class="glass-card p-4 rounded-2xl border border-white/10 hover:border-gold-500/40 transition-all flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 font-black text-xs flex items-center justify-center shrink-0 group-hover:bg-gold-500 group-hover:text-navy-950 transition-colors">
+                        ${idx + 1}
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-extrabold text-white truncate">${name}</div>
+                        <div class="text-[11px] text-slate-400">إدارة المدرسة</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function calculatePaintNeeds() {
+            const area = parseFloat(document.getElementById('calc-area')?.value || '0');
+            const coats = parseInt(document.getElementById('calc-coats')?.value || '2', 10);
+            const surface = parseFloat(document.getElementById('calc-surface')?.value || '1');
+            const resultEl = document.getElementById('calc-result');
+            if (!resultEl) return;
+
+            if (isNaN(area) || area <= 0) {
+                resultEl.textContent = '0 لتر';
+                return;
+            }
+            const liters = Math.ceil((area * coats * surface) / 10);
+            resultEl.textContent = `${liters} لتر تقريباً`;
+        }
+
+        function setPreviewColor(hex, name) {
+            const roomBox = document.getElementById('room-color-preview');
+            const nameLabel = document.getElementById('selected-color-name');
+            if (roomBox) roomBox.style.backgroundColor = hex;
+            if (nameLabel) nameLabel.textContent = name;
+        }
+
+        function getRegistrants() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function handleIftarRegistration(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const nationalId = document.getElementById('nationalId').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const glcId = document.getElementById('glcId').value.trim();
+            const errorEl = document.getElementById('form-error-msg');
+
+            if (errorEl) errorEl.classList.add('hidden');
+
+            if (fullName.split(/\s+/).length < 3) {
+                if (errorEl) {
+                    errorEl.textContent = 'يرجى كتابة الاسم الرباعي بالكامل.';
+                    errorEl.classList.remove('hidden');
+                }
+                return;
+            }
+            if (!/^\d{14}$/.test(nationalId)) {
+                if (errorEl) {
+                    errorEl.textContent = 'يجب أن يتكون الرقم القومي من 14 رقماً صحيحاً.';
+                    errorEl.classList.remove('hidden');
+                }
+                return;
+            }
+            if (!/^01[0125]\d{8}$/.test(phoneNumber)) {
+                if (errorEl) {
+                    errorEl.textContent = 'يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقماً.';
+                    errorEl.classList.remove('hidden');
+                }
+                return;
+            }
+            if (!glcId) {
+                if (errorEl) {
+                    errorEl.textContent = 'يرجى إدخال كود ID GLC الخاص بك.';
+                    errorEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const ticketId = 'GLC-2027-' + Math.floor(100000 + Math.random() * 900000);
+            const record = {
+                ticketId,
+                fullName,
+                nationalId,
+                phoneNumber,
+                glcId,
+                registeredAt: new Date().toLocaleString('ar-EG')
+            };
+
+            const records = getRegistrants();
+            records.unshift(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+
+            fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `تسجيل إفطار رمضان 2027 - ${fullName}`,
+                    'رقم_التذكرة': ticketId,
+                    'الاسم_الرباعي': fullName,
+                    'الرقم_القومي': nationalId,
+                    'رقم_الهاتف': phoneNumber,
+                    'ID_GLC': glcId
+                })
+            }).catch(() => {});
+
+            document.getElementById('ticket-id-display').textContent = ticketId;
+            document.getElementById('ticket-name').textContent = fullName;
+            document.getElementById('ticket-nid').textContent = nationalId;
+            document.getElementById('ticket-phone').textContent = phoneNumber;
+            document.getElementById('ticket-glcid').textContent = glcId;
+
+            const qrCanvas = document.getElementById('qr-canvas');
+            const qrPayload = `مدرسة الدهانات والديكورات الحديثة\nتذكرة: ${ticketId}\nالاسم: ${fullName}\nالرقم القومي: ${nationalId}\nالهاتف: ${phoneNumber}\nID GLC: ${glcId}`;
+            if (qrCanvas && typeof QRious !== 'undefined') {
+                new QRious({
+                    element: qrCanvas,
+                    value: unescape(encodeURIComponent(qrPayload)),
+                    size: 240,
+                    level: 'M',
+                    background: '#FFFFFF',
+                    foreground: '#070B14'
+                });
+            }
+
+            document.getElementById('registration-form-card').classList.add('hidden');
+            document.getElementById('ticket-result-card').classList.remove('hidden');
+        }
+
+        function resetIftarForm() {
+            document.getElementById('ticket-result-card').classList.add('hidden');
+            document.getElementById('registration-form-card').classList.remove('hidden');
+        }
+
+        function downloadQRImage() {
+            const canvas = document.getElementById('qr-canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = `${document.getElementById('ticket-id-display').textContent || 'QR-GLC-2027'}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function verifyAdminAccess() {
+            const input = document.getElementById('admin-pass-input');
+            if (input && input.value === ADMIN_PASSCODE) {
+                document.getElementById('admin-lock-screen').classList.add('hidden');
+                document.getElementById('admin-dashboard-content').classList.remove('hidden');
+                renderAdminTable();
+            } else {
+                const err = document.getElementById('admin-pass-error');
+                if (err) err.classList.remove('hidden');
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('admin-table-body');
+            const countEl = document.getElementById('admin-total-count');
+            const records = getRegistrants();
+            if (countEl) countEl.textContent = records.length;
+            if (!tbody) return;
+
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد بيانات مسجلة على هذا الجهاز حالياً.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = records.map(r => `
+                <tr class="border-b border-white/10 hover:bg-white/5 text-xs">
+                    <td class="p-3 font-mono text-gold-400">${r.ticketId}</td>
+                    <td class="p-3 font-bold text-white">${r.fullName}</td>
+                    <td class="p-3 font-mono text-slate-300">${r.nationalId}</td>
+                    <td class="p-3 font-mono text-slate-300">${r.phoneNumber}</td>
+                    <td class="p-3 font-mono text-sky-300">${r.glcId}</td>
+                    <td class="p-3 text-slate-400">${r.registeredAt}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportRegistrantsToCSV() {
+            const records = getRegistrants();
+            if (records.length === 0) return;
+            const headers = ['رقم التذكرة', 'الاسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'تاريخ التسجيل'];
+            const rows = records.map(r => [r.ticketId, r.fullName, `="${r.nationalId}"`, `="${r.phoneNumber}"`, r.glcId, r.registeredAt]);
+            const csv = '\uFEFF' + [headers, ...rows].map(e => e.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'كشف_افطار_رمضان_2027_GLC.csv';
+            a.click();
+        }
+
+        // PWA Manifest & Service Worker Setup
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function triggerAppInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.finally(() => {
+                    deferredPrompt = null;
+                });
+            } else {
+                const modal = document.getElementById('install-guide-modal');
+                if (modal) modal.classList.remove('hidden');
+            }
+        }
+
+        (function setupPWA() {
+            try {
+                const manifest = {
+                    name: "مدرسة الدهانات والديكورات الحديثة",
+                    short_name: "مدرسة الدهانات",
+                    start_url: "./",
+                    display: "standalone",
+                    background_color: "#070B14",
+                    theme_color: "#070B14",
+                    icons: [{
+                        src: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#070B14"/><rect x="44" y="48" width="104" height="36" rx="10" fill="#FACC15"/><path d="M148 66h12v34H96v44" stroke="#FACC15" stroke-width="10" fill="none" stroke-linecap="round"/></svg>'),
+                        sizes: "192x192",
+                        type: "image/svg+xml"
+                    }]
+                };
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+                document.head.appendChild(link);
+            } catch (e) {}
+        })();
+
         document.addEventListener('DOMContentLoaded', () => {
-            renderManagement(managementMembers);
-            calculatePaint();
-            setupPWA();
-            updateAuthUI();
+            const tabLogin = document.getElementById('tab-login-btn');
+            const tabRegister = document.getElementById('tab-register-btn');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            if (tabLogin) tabLogin.addEventListener('click', () => switchAuthTab('login'));
+            if (tabRegister) tabRegister.addEventListener('click', () => switchAuthTab('register'));
+            if (loginForm) loginForm.addEventListener('submit', handleUserLogin);
+            if (registerForm) registerForm.addEventListener('submit', handleUserRegister);
+
+            const authInstallBtn = document.getElementById('auth-install-btn');
+            const navInstallBtn = document.getElementById('install-app-btn');
+            const heroInstallBtn = document.getElementById('hero-install-btn');
+            if (authInstallBtn) authInstallBtn.addEventListener('click', triggerAppInstall);
+            if (navInstallBtn) navInstallBtn.addEventListener('click', triggerAppInstall);
+            if (heroInstallBtn) heroInstallBtn.addEventListener('click', triggerAppInstall);
+
+            const navAuthBtn = document.getElementById('nav-auth-btn');
+            const navAdminBtn = document.getElementById('nav-admin-btn');
+            const mobileMenuBtn = document.getElementById('mobile-menu-toggle-btn');
+            if (navAuthBtn) navAuthBtn.addEventListener('click', openProfileModal);
+            if (navAdminBtn) navAdminBtn.addEventListener('click', openAdminModal);
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            const iftarForm = document.getElementById('iftar-registration-form');
+            if (iftarForm) iftarForm.addEventListener('submit', handleIftarRegistration);
+
+            const searchInput = document.getElementById('management-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => renderManagementMembers(e.target.value));
+            }
+
+            renderManagementMembers();
+            calculatePaintNeeds();
+
+            const savedUser = getCurrentUser();
+            if (savedUser) {
+                enterMainWebsite(savedUser);
+            }
         });
     </script>
 </body>
