@@ -172,44 +172,51 @@
             <!-- Register Form -->
             <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 hidden">
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الرباعي <span class="text-rose-400">*</span></label>
-                    <input type="text" id="signup-fullname" required placeholder="مثال: أحمد محمد محمود علي" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                    <label class="block text-xs font-bold text-slate-300 mb-1">التخصص <span class="text-rose-400">*</span></label>
+                    <select id="signup-role" onchange="handleSignupRoleChange()" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                        <option value="فني دهانات وديكور">فني دهانات وديكور</option>
+                        <option value="مهندس ديكور">مهندس ديكور</option>
+                        <option value="مقاول تشطيبات">مقاول تشطيبات</option>
+                        <option value="تاجر / موزع GLC">تاجر / موزع GLC</option>
+                        <option value="شركة GLC">شركة GLC (حساب واحد فقط - يتطلب تأكيد OTP)</option>
+                        <option value="شركة MP Define">شركة MP Define (حساب واحد فقط - يتطلب تأكيد OTP)</option>
+                        <option value="الإدارة">الإدارة (بحد أقصى 2 حساب - يتطلب تأكيد الإيميل)</option>
+                    </select>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                <!-- Standard Personal Fields (Hidden for شركة GLC / شركة MP Define) -->
+                <div id="signup-standard-fields" class="space-y-3.5">
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف <span class="text-rose-400">*</span></label>
-                        <input type="tel" id="signup-phone" required placeholder="01xxxxxxxxx" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الرباعي <span class="text-rose-400">*</span></label>
+                        <input type="text" id="signup-fullname" required placeholder="مثال: أحمد محمد محمود علي" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">ID GLC <span class="text-rose-400">*</span></label>
-                        <input type="text" id="signup-glcid" required placeholder="مثال: GLC-1024" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">الرقم القومي (اختياري)</label>
-                        <input type="text" id="signup-nid" maxlength="14" placeholder="14 رقم" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">التخصص</label>
-                        <select id="signup-role" onchange="toggleAdminEmailField()" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
-                            <option value="فني دهانات وديكور">فني دهانات وديكور</option>
-                            <option value="مهندس ديكور">مهندس ديكور</option>
-                            <option value="مقاول تشطيبات">مقاول تشطيبات</option>
-                            <option value="تاجر / موزع GLC">تاجر / موزع GLC</option>
-                            <option value="الإدارة">الإدارة (بحد أقصى 2 حساب - يتطلب تأكيد الإيميل)</option>
-                        </select>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف <span class="text-rose-400">*</span></label>
+                            <input type="tel" id="signup-phone" required placeholder="01xxxxxxxxx" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">الرقم القومي (اختياري)</label>
+                            <input type="text" id="signup-nid" maxlength="14" placeholder="14 رقم" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                        </div>
                     </div>
                 </div>
 
-                <!-- Admin Confirmation Email Field -->
-                <div id="admin-confirm-email-wrapper" class="hidden space-y-2">
-                    <label class="block text-xs font-bold text-gold-400">البريد الإلكتروني لتأكيد حساب الإدارة <span class="text-rose-400">*</span></label>
-                    <input type="email" id="signup-admin-email" placeholder="example@domain.com" class="w-full bg-navy-950 border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
-                    <p class="text-[11px] text-slate-400">سيتم إرسال رسالة تأكيد تحتوي على رمز التحقق ورابط التفعيل إلى هذا البريد.</p>
-                </div>
-
+                <!-- ID GLC Field (Always Visible) -->
                 <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">ID GLC <span class="text-rose-400">*</span></label>
+                    <input type="text" id="signup-glcid" required placeholder="مثال: GLC-1024" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                </div>
+
+                <!-- Email Confirmation Field (Shown for الإدارة, شركة GLC, شركة MP Define) -->
+                <div id="admin-confirm-email-wrapper" class="hidden space-y-2">
+                    <label id="signup-confirm-email-label" class="block text-xs font-bold text-gold-400">البريد الإلكتروني لتأكيد الحساب <span class="text-rose-400">*</span></label>
+                    <input type="email" id="signup-admin-email" placeholder="example@domain.com" class="w-full bg-navy-950 border border-gold-500/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                    <p class="text-[11px] text-slate-400">سيتم إرسال رسالة تأكيد تحتوي على رمز التحقق (OTP) ورابط التفعيل إلى هذا البريد.</p>
+                </div>
+
+                <!-- Password Field (Hidden for شركة GLC / شركة MP Define) -->
+                <div id="signup-password-wrapper">
                     <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور <span class="text-rose-400">*</span></label>
                     <input type="password" id="signup-password" required minlength="4" placeholder="اختر كلمة مرور (4 أحرف أو أرقام فأكثر)" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
                 </div>
@@ -220,14 +227,14 @@
                 </button>
             </form>
 
-            <!-- Pending Admin Email Confirmation Box -->
+            <!-- Pending Email Confirmation Box (Admin / Company) -->
             <div id="admin-pending-confirm-box" class="hidden mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-xs space-y-3">
                 <div class="font-extrabold text-amber-300 flex items-center gap-2">
                     <i class="fa-solid fa-envelope-circle-check text-base"></i>
                     <span>تم إرسال رسالة التأكيد إلى البريد الإلكتروني</span>
                 </div>
                 <p id="pending-admin-delivery-note" class="text-slate-300 leading-relaxed">
-                    حساب الإدارة مسجل الآن في حالة <strong class="text-white">بانتظار التأكيد</strong> ولن يدخل إلى الموقع إلا بعد تأكيد الرسالة المرسلة إلى: <span id="pending-admin-email-text" class="font-mono text-gold-300"></span>
+                    الحساب مسجل الآن في حالة <strong class="text-white">بانتظار التأكيد</strong> ولن يدخل إلى الموقع إلا بعد تأكيد الرسالة المرسلة إلى: <span id="pending-admin-email-text" class="font-mono text-gold-300"></span>
                 </p>
                 <div class="space-y-2">
                     <label class="block text-[11px] font-bold text-gold-300">أدخل رمز التأكيد (OTP) المرسل في رسالة البريد الإلكتروني:</label>
@@ -1044,6 +1051,8 @@
                         <option value="مهندس ديكور">مهندس ديكور</option>
                         <option value="مقاول تشطيبات">مقاول تشطيبات</option>
                         <option value="تاجر / موزع GLC">تاجر / موزع GLC</option>
+                        <option value="شركة GLC">شركة GLC</option>
+                        <option value="شركة MP Define">شركة MP Define</option>
                         <option value="الإدارة">الإدارة</option>
                     </select>
                 </div>
@@ -1239,12 +1248,49 @@
             if (box) box.classList.add('hidden');
         }
 
-        function toggleAdminEmailField() {
+        function isCompanyRole(role) {
+            return role === 'شركة GLC' || role === 'شركة MP Define';
+        }
+
+        function requiresEmailOtpRole(role) {
+            return role === 'الإدارة' || isCompanyRole(role);
+        }
+
+        function handleSignupRoleChange() {
             const roleEl = document.getElementById('signup-role');
-            const wrapper = document.getElementById('admin-confirm-email-wrapper');
-            if (!roleEl || !wrapper) return;
-            const isAdmin = roleEl.value === 'الإدارة';
-            wrapper.classList.toggle('hidden', !isAdmin);
+            const standardFields = document.getElementById('signup-standard-fields');
+            const passwordWrapper = document.getElementById('signup-password-wrapper');
+            const emailWrapper = document.getElementById('admin-confirm-email-wrapper');
+            const emailLabel = document.getElementById('signup-confirm-email-label');
+
+            const fullNameInput = document.getElementById('signup-fullname');
+            const phoneInput = document.getElementById('signup-phone');
+            const passwordInput = document.getElementById('signup-password');
+            const emailInput = document.getElementById('signup-admin-email');
+
+            if (!roleEl) return;
+            const role = roleEl.value;
+            const isCompany = isCompanyRole(role);
+            const needsEmail = requiresEmailOtpRole(role);
+
+            if (standardFields) standardFields.classList.toggle('hidden', isCompany);
+            if (passwordWrapper) passwordWrapper.classList.toggle('hidden', isCompany);
+            if (emailWrapper) emailWrapper.classList.toggle('hidden', !needsEmail);
+
+            if (fullNameInput) fullNameInput.required = !isCompany;
+            if (phoneInput) phoneInput.required = !isCompany;
+            if (passwordInput) passwordInput.required = !isCompany;
+            if (emailInput) emailInput.required = needsEmail;
+
+            if (emailLabel) {
+                emailLabel.innerHTML = isCompany
+                    ? `البريد الإلكتروني لتأكيد حساب ${role} <span class="text-rose-400">*</span>`
+                    : `البريد الإلكتروني لتأكيد حساب الإدارة <span class="text-rose-400">*</span>`;
+            }
+        }
+
+        function toggleAdminEmailField() {
+            handleSignupRoleChange();
         }
 
         function renderPendingAdminBox(pendingData) {
@@ -1254,12 +1300,13 @@
             const deliveryNote = document.getElementById('pending-admin-delivery-note');
             if (!box || !pendingData) return;
 
+            const accountLabel = escapeHtml(pendingData.role || 'الحساب');
             if (emailText) emailText.textContent = pendingData.confirmEmail;
             if (linkBox) linkBox.textContent = `رابط التفعيل المباشر: ${pendingData.confirmUrl}`;
             if (deliveryNote) {
                 deliveryNote.innerHTML = pendingData.emailSent
-                    ? `تم إرسال رسالة التأكيد فعلياً إلى البريد <strong class="text-emerald-300 font-mono">${escapeHtml(pendingData.confirmEmail)}</strong>. الحساب في حالة <strong class="text-white">بانتظار التأكيد</strong> ولن يدخل للموقع إلا بعد تأكيد الكود أو فتح الرابط.`
-                    : `حساب الإدارة مسجل الآن في حالة <strong class="text-white">بانتظار التأكيد</strong> للبريد <strong class="text-gold-300 font-mono">${escapeHtml(pendingData.confirmEmail)}</strong> ولن يدخل إلى الموقع إلا بعد إتمام التأكيد.`;
+                    ? `تم إرسال رسالة التأكيد فعلياً إلى البريد <strong class="text-emerald-300 font-mono">${escapeHtml(pendingData.confirmEmail)}</strong>. حساب <strong class="text-gold-300">${accountLabel}</strong> في حالة <strong class="text-white">بانتظار التأكيد</strong> ولن يدخل للموقع إلا بعد تأكيد رمز OTP أو فتح الرابط.`
+                    : `حساب <strong class="text-gold-300">${accountLabel}</strong> مسجل الآن في حالة <strong class="text-white">بانتظار التأكيد</strong> للبريد <strong class="text-gold-300 font-mono">${escapeHtml(pendingData.confirmEmail)}</strong> ولن يدخل إلى الموقع إلا بعد إتمام التأكيد.`;
             }
             box.classList.remove('hidden');
         }
@@ -1270,22 +1317,24 @@
             if (box) box.classList.add('hidden');
         }
 
-        async function dispatchAdminConfirmationEmail(pendingAdmin) {
+        async function dispatchAdminConfirmationEmail(pendingAccount) {
             try {
+                const roleLabel = pendingAccount.role || 'الإدارة';
                 const res = await fetch(FORMSPREE_ENDPOINT, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({
-                        email: pendingAdmin.confirmEmail,
-                        _replyto: pendingAdmin.confirmEmail,
-                        _subject: `رسالة تأكيد حساب إدارة - مدرسة الدهانات (${pendingAdmin.otpCode})`,
-                        'رسالة_التأكيد': 'يرجى تأكيد حساب الإدارة لتفعيل الدخول إلى موقع مدرسة الدهانات والديكورات الحديثة',
-                        'البريد_المرسل_إليه': pendingAdmin.confirmEmail,
-                        'الاسم': pendingAdmin.fullName,
-                        'رقم_الهاتف': pendingAdmin.phone,
-                        'ID_GLC': pendingAdmin.glcId,
-                        'رمز_التأكيد_OTP': pendingAdmin.otpCode,
-                        'رابط_التأكيد_Confirm': pendingAdmin.confirmUrl
+                        email: pendingAccount.confirmEmail,
+                        _replyto: pendingAccount.confirmEmail,
+                        _subject: `رسالة تأكيد حساب (${roleLabel}) - مدرسة الدهانات (${pendingAccount.otpCode})`,
+                        'رسالة_التأكيد': `يرجى تأكيد حساب (${roleLabel}) لتفعيل الدخول إلى موقع مدرسة الدهانات والديكورات الحديثة`,
+                        'التخصص': roleLabel,
+                        'البريد_المرسل_إليه': pendingAccount.confirmEmail,
+                        'الاسم': pendingAccount.fullName,
+                        'رقم_الهاتف': pendingAccount.phone || 'غير مطلوب',
+                        'ID_GLC': pendingAccount.glcId,
+                        'رمز_التأكيد_OTP': pendingAccount.otpCode,
+                        'رابط_التأكيد_Confirm': pendingAccount.confirmUrl
                     })
                 });
                 return res.ok;
@@ -1321,7 +1370,7 @@
             clearAuthError();
             const pending = getPendingAdmin();
             if (!pending) {
-                showAuthError('لا يوجد طلب تأكيد حساب إدارة معلق.');
+                showAuthError('لا يوجد طلب تأكيد حساب معلق.');
                 return;
             }
 
@@ -1343,26 +1392,41 @@
             }
 
             const users = getUsersDB();
-            const currentAdminsCount = users.filter(u => u.role === 'الإدارة').length;
-            if (currentAdminsCount >= MAX_ADMIN_ACCOUNTS) {
-                localStorage.removeItem(PENDING_ADMIN_KEY);
-                showAuthError('عذراً، تم الوصول للحد الأقصى المسموح وهو 2 حساب فقط لتخصص الإدارة.');
-                return;
+            if (pending.role === 'الإدارة') {
+                const currentAdminsCount = users.filter(u => u.role === 'الإدارة').length;
+                if (currentAdminsCount >= MAX_ADMIN_ACCOUNTS) {
+                    localStorage.removeItem(PENDING_ADMIN_KEY);
+                    showAuthError('عذراً، تم الوصول للحد الأقصى المسموح وهو 2 حساب فقط لتخصص الإدارة.');
+                    return;
+                }
+            } else if (isCompanyRole(pending.role)) {
+                const existingCompanyCount = users.filter(u => u.role === pending.role).length;
+                if (existingCompanyCount >= 1) {
+                    localStorage.removeItem(PENDING_ADMIN_KEY);
+                    showAuthError(`عذراً، تم تسجيل الحساب الوحيد المسموح به لـ (${pending.role}) مسبقاً.`);
+                    return;
+                }
             }
 
             const activatedUser = {
                 fullName: pending.fullName,
-                phone: pending.phone,
+                phone: pending.phone || '—',
                 glcId: pending.glcId,
-                nationalId: pending.nationalId,
-                role: 'الإدارة',
-                password: pending.password,
+                nationalId: pending.nationalId || '',
+                role: pending.role || 'الإدارة',
+                password: pending.password || pending.glcId,
                 adminEmail: pending.confirmEmail,
                 emailConfirmed: true,
                 createdAt: new Date().toLocaleString('ar-EG')
             };
 
-            users.push(activatedUser);
+            const existingIdx = users.findIndex(u => u.glcId.toLowerCase() === activatedUser.glcId.toLowerCase() && u.role === activatedUser.role);
+            if (existingIdx >= 0) {
+                users[existingIdx] = activatedUser;
+            } else {
+                users.push(activatedUser);
+            }
+
             localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
             localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(activatedUser));
             localStorage.removeItem(PENDING_ADMIN_KEY);
@@ -1385,7 +1449,7 @@
                 loginBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition-all cursor-pointer';
                 registerForm.classList.remove('hidden');
                 loginForm.classList.add('hidden');
-                toggleAdminEmailField();
+                handleSignupRoleChange();
             } else {
                 loginBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gold-500 text-navy-950 transition-all cursor-pointer';
                 registerBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition-all cursor-pointer';
@@ -1395,7 +1459,7 @@
         }
 
         function isUserAdmin(user) {
-            return Boolean(user && user.role === 'الإدارة' && user.emailConfirmed === true);
+            return Boolean(user && (user.role === 'الإدارة' || isCompanyRole(user.role)) && user.emailConfirmed === true);
         }
 
         function applyRoleVisibility(user) {
@@ -1407,7 +1471,7 @@
         }
 
         function enterMainWebsite(user) {
-            if (user && user.role === 'الإدارة' && user.emailConfirmed !== true) {
+            if (user && requiresEmailOtpRole(user.role) && user.emailConfirmed !== true) {
                 return;
             }
             const authGate = document.getElementById('auth-gate-page');
@@ -1415,7 +1479,9 @@
             if (authGate) authGate.classList.add('hidden');
             if (mainWrap) mainWrap.classList.remove('hidden');
 
-            const firstName = (user.fullName || 'حسابي').trim().split(/\s+/)[0];
+            const firstName = isCompanyRole(user.role)
+                ? user.role
+                : (user.fullName || 'حسابي').trim().split(/\s+/)[0];
             const navUserName = document.getElementById('nav-user-name');
             const mobileUserName = document.getElementById('mobile-user-name');
             if (navUserName) navUserName.textContent = firstName;
@@ -1433,8 +1499,8 @@
             const glcInput = document.getElementById('glc-id');
             const nidInput = document.getElementById('national-id');
 
-            if (nameInput && !nameInput.value && user.fullName) nameInput.value = user.fullName;
-            if (phoneInput && !phoneInput.value && user.phone) phoneInput.value = user.phone;
+            if (nameInput && !nameInput.value && user.fullName && !isCompanyRole(user.role)) nameInput.value = user.fullName;
+            if (phoneInput && !phoneInput.value && user.phone && user.phone !== '—') phoneInput.value = user.phone;
             if (glcInput && !glcInput.value && user.glcId) glcInput.value = user.glcId;
             if (nidInput && !nidInput.value && user.nationalId) nidInput.value = user.nationalId;
         }
@@ -1443,42 +1509,65 @@
             e.preventDefault();
             clearAuthError();
 
-            const fullName = document.getElementById('signup-fullname').value.trim();
-            const phone = document.getElementById('signup-phone').value.trim();
-            const glcId = document.getElementById('signup-glcid').value.trim();
-            const nationalId = document.getElementById('signup-nid').value.trim();
             const role = document.getElementById('signup-role').value;
-            const password = document.getElementById('signup-password').value;
+            const glcId = document.getElementById('signup-glcid').value.trim();
+            const isCompany = isCompanyRole(role);
+            const needsEmailOtp = requiresEmailOtpRole(role);
 
-            if (fullName.split(/\s+/).filter(Boolean).length < 2) {
-                showAuthError('يرجى إدخال الاسم الكامل بشكل صحيح.');
-                return;
-            }
-            if (!/^01[0125][0-9]{8}$/.test(phone)) {
-                showAuthError('يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقماً.');
-                return;
-            }
             if (glcId.length < 2) {
                 showAuthError('يرجى إدخال ID GLC بشكل صحيح.');
                 return;
             }
-            if (nationalId && !/^[23][0-9]{13}$/.test(nationalId)) {
-                showAuthError('الرقم القومي يجب أن يتكون من 14 رقماً صحيحاً.');
-                return;
+
+            let fullName = '';
+            let phone = '';
+            let nationalId = '';
+            let password = '';
+
+            if (isCompany) {
+                fullName = `${role} (${glcId})`;
+                phone = '—';
+                password = glcId;
+            } else {
+                fullName = document.getElementById('signup-fullname').value.trim();
+                phone = document.getElementById('signup-phone').value.trim();
+                nationalId = document.getElementById('signup-nid').value.trim();
+                password = document.getElementById('signup-password').value;
+
+                if (fullName.split(/\s+/).filter(Boolean).length < 2) {
+                    showAuthError('يرجى إدخال الاسم الكامل بشكل صحيح.');
+                    return;
+                }
+                if (!/^01[0125][0-9]{8}$/.test(phone)) {
+                    showAuthError('يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقماً.');
+                    return;
+                }
+                if (nationalId && !/^[23][0-9]{13}$/.test(nationalId)) {
+                    showAuthError('الرقم القومي يجب أن يتكون من 14 رقماً صحيحاً.');
+                    return;
+                }
             }
 
             const users = getUsersDB();
 
-            if (role === 'الإدارة') {
-                const currentAdminsCount = users.filter(u => u.role === 'الإدارة').length;
-                if (currentAdminsCount >= MAX_ADMIN_ACCOUNTS) {
-                    showAuthError('عذراً، تم الوصول للحد الأقصى المسموح وهو 2 حساب فقط لتخصص الإدارة.');
-                    return;
+            if (needsEmailOtp) {
+                if (role === 'الإدارة') {
+                    const currentAdminsCount = users.filter(u => u.role === 'الإدارة').length;
+                    if (currentAdminsCount >= MAX_ADMIN_ACCOUNTS) {
+                        showAuthError('عذراً، تم الوصول للحد الأقصى المسموح وهو 2 حساب فقط لتخصص الإدارة.');
+                        return;
+                    }
+                } else if (isCompany) {
+                    const existingCompanyCount = users.filter(u => u.role === role).length;
+                    if (existingCompanyCount >= 1) {
+                        showAuthError(`عذراً، مسموح بإنشاء حساب واحد فقط لـ (${role}) وقد تم تسجيله بالفعل.`);
+                        return;
+                    }
                 }
 
                 const confirmEmail = (document.getElementById('signup-admin-email')?.value || '').trim();
                 if (!confirmEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(confirmEmail)) {
-                    showAuthError('يرجى إدخال بريد إلكتروني صحيح لإرسال رسالة تأكيد حساب الإدارة.');
+                    showAuthError('يرجى إدخال بريد إلكتروني صحيح لإرسال رسالة تأكيد الحساب (OTP).');
                     return;
                 }
 
@@ -1486,20 +1575,20 @@
                 const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
                 if (submitBtn) {
                     submitBtn.disabled = true;
-                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إرسال رسالة التأكيد...</span>`;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إرسال رسالة التأكيد (OTP)...</span>`;
                 }
 
-                const token = 'ADM-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+                const token = 'VRF-' + Math.random().toString(36).substring(2, 10).toUpperCase();
                 const otpCode = String(Math.floor(100000 + Math.random() * 900000));
                 const baseUrl = window.location.href.split('#')[0].split('?')[0];
                 const confirmUrl = `${baseUrl}?confirm_admin=${token}`;
 
-                const pendingAdmin = {
+                const pendingAccount = {
                     fullName,
                     phone,
                     glcId,
                     nationalId,
-                    role: 'الإدارة',
+                    role,
                     password,
                     confirmEmail,
                     token,
@@ -1509,16 +1598,16 @@
                     createdAt: new Date().toLocaleString('ar-EG')
                 };
 
-                const sentOk = await dispatchAdminConfirmationEmail(pendingAdmin);
-                pendingAdmin.emailSent = sentOk;
-                localStorage.setItem(PENDING_ADMIN_KEY, JSON.stringify(pendingAdmin));
+                const sentOk = await dispatchAdminConfirmationEmail(pendingAccount);
+                pendingAccount.emailSent = sentOk;
+                localStorage.setItem(PENDING_ADMIN_KEY, JSON.stringify(pendingAccount));
 
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = origBtnHtml;
                 }
 
-                renderPendingAdminBox(pendingAdmin);
+                renderPendingAdminBox(pendingAccount);
                 return;
             }
 
@@ -1551,12 +1640,12 @@
                     'الاسم_الرباعي': fullName,
                     'رقم_الهاتف': phone,
                     'ID_GLC': glcId,
-                    'الرقم_القومي': nationalId || 'غير محدد',
                     'التخصص': role
                 })
             }).catch(() => {});
 
             enterMainWebsite(newUser);
+            showToastMessage(`مرحباً بك ${fullName.split(/\s+/)[0]}! تم إنشاء حسابك بنجاح.`);
         }
 
         function handleLoginSubmit(e) {
@@ -1566,54 +1655,60 @@
             const identifier = document.getElementById('login-identifier').value.trim();
             const password = document.getElementById('login-password').value;
 
+            const pending = getPendingAdmin();
+            if (pending && (pending.phone === identifier || pending.glcId.toLowerCase() === identifier.toLowerCase())) {
+                renderPendingAdminBox(pending);
+                showAuthError(`حساب (${pending.role}) بانتظار تأكيد رمز OTP المرسل إلى ${pending.confirmEmail} قبل الدخول.`);
+                return;
+            }
+
             const users = getUsersDB();
-            const user = users.find(u =>
+            const foundUser = users.find(u =>
                 (u.phone === identifier || u.glcId.toLowerCase() === identifier.toLowerCase()) &&
                 u.password === password
             );
 
-            if (!user) {
-                const pending = getPendingAdmin();
-                if (pending && (pending.phone === identifier || pending.glcId.toLowerCase() === identifier.toLowerCase()) && pending.password === password) {
-                    renderPendingAdminBox(pending);
-                    showAuthError('حساب الإدارة بانتظار تأكيد الإيميل (Confirm) قبل السماح بالدخول.');
-                    return;
-                }
-                showAuthError('بيانات الدخول غير صحيحة. تأكد من الرقم/ID أو أنشئ حساباً جديداً.');
+            if (!foundUser) {
+                showAuthError('بيانات الدخول غير صحيحة أو لم يتم إنشاء حساب بعد. اضغط على "إنشاء حساب جديد" للتسجيل.');
                 return;
             }
 
-            if (user.role === 'الإدارة' && user.emailConfirmed !== true) {
-                showAuthError('يجب تأكيد حساب الإدارة من البريد الإلكتروني أولاً قبل الدخول.');
+            if (requiresEmailOtpRole(foundUser.role) && foundUser.emailConfirmed !== true) {
+                showAuthError(`حساب (${foundUser.role}) غير مفعّل بعد. يرجى تأكيد البريد الإلكتروني أولاً.`);
                 return;
             }
 
-            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
-            enterMainWebsite(user);
+            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(foundUser));
+            enterMainWebsite(foundUser);
+            showToastMessage(`أهلاً بعودتك ${isCompanyRole(foundUser.role) ? foundUser.role : foundUser.fullName.split(/\s+/)[0]}!`);
         }
 
         function openProfileModal() {
             const user = getCurrentUser();
             if (!user) return;
             const box = document.getElementById('profile-details-box');
-            box.innerHTML = `
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10 flex justify-between">
-                    <span class="text-slate-400">الاسم الرباعي:</span>
-                    <span class="font-extrabold text-white">${escapeHtml(user.fullName)}</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10 flex justify-between">
-                    <span class="text-slate-400">التخصص:</span>
-                    <span class="font-extrabold text-gold-400">${escapeHtml(user.role || 'عضو')}</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10 flex justify-between">
-                    <span class="text-slate-400">ID GLC:</span>
-                    <span class="font-mono font-bold text-sky-300" dir="ltr">${escapeHtml(user.glcId)}</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-white/10 flex justify-between">
-                    <span class="text-slate-400">رقم الهاتف:</span>
-                    <span class="font-mono font-bold text-white" dir="ltr">${escapeHtml(user.phone)}</span>
-                </div>
-            `;
+            if (box) {
+                box.innerHTML = `
+                    <div class="p-3 rounded-xl bg-navy-950 border border-white/10">
+                        <div class="text-[11px] text-slate-400">الاسم / الحساب</div>
+                        <div class="font-extrabold text-white mt-0.5">${escapeHtml(user.fullName)}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-xl bg-navy-950 border border-white/10">
+                            <div class="text-[11px] text-slate-400">رقم الهاتف</div>
+                            <div class="font-bold text-white font-mono mt-0.5" dir="ltr">${escapeHtml(user.phone || '—')}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950 border border-white/10">
+                            <div class="text-[11px] text-slate-400">ID GLC</div>
+                            <div class="font-bold text-gold-400 font-mono mt-0.5" dir="ltr">${escapeHtml(user.glcId)}</div>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-navy-950 border border-white/10">
+                        <div class="text-[11px] text-slate-400">التخصص</div>
+                        <div class="font-bold text-sky-300 mt-0.5">${escapeHtml(user.role)}</div>
+                    </div>
+                `;
+            }
             document.getElementById('profile-modal').classList.remove('hidden');
         }
 
@@ -1626,89 +1721,95 @@
             closeProfileModal();
             document.getElementById('main-website-wrapper').classList.add('hidden');
             document.getElementById('auth-gate-page').classList.remove('hidden');
-            switchAuthTab('login');
+            showToastMessage('تم تسجيل الخروج بنجاح.');
         }
 
         // Encyclopedia Data
-        const paintTopics = [
+        const encyclopediaTopics = [
             {
                 category: 'interior',
                 badge: 'دهانات داخلية',
-                title: 'البلاستيك المائي والأكريليك الفاخر',
-                summary: 'الخيار الأكثر شيوعاً للغرف والريسبشن بفضل سهولة التطبيق، سرعة الجفاف، انخفاض الرائحة، وتوفره بدرجات مطفي ونصف لامع.',
-                tips: 'استخدم أساساً مناسباً وتجنب التخفيف الزائد عن النسبة الموصى بها للحفاظ على التغطية.'
+                icon: 'fa-brush',
+                title: 'الدهانات البلاستيكية المائية (المط والربع لامع)',
+                desc: 'الخيار الأكثر شيوعاً للحوائط والأسقف الداخلية بفضل سرعة الجفاف وانعدام الرائحة وسهولة الغسيل.',
+                tips: ['يفضل المط للأسقف لإخفاء عيوب المحارة', 'النصف لامع والربع لامع مثاليان لغرف المعيشة والممرات']
             },
             {
                 category: 'decor',
                 badge: 'ديكورات عصرية',
-                title: 'القطيفة والميتاليك واللؤلؤي',
-                summary: 'تشطيبات ديكورية تضيف عمقاً بصرياً ولمعاناً راقياً يتفاعل مع اتجاه الإضاءة الطبيعية والصناعية داخل الغرفة.',
-                tips: 'تُنفذ على أرضية ملساء ومؤسسة جيداً لضمان انعكاس متجانس دون خطوط عشوائية.'
+                icon: 'fa-wand-magic-sparkles',
+                title: 'القطيفة والشمواه (Velvet & Suede)',
+                desc: 'دهانات ديكورية تمنح الحوائط ملمساً مخملياً فاخراً وانعكاسات ضوئية متدرجة تناسب الصالونات وغرف النوم.',
+                tips: ['تُنفذ بالبروة البلاستيكية بحركات دائرية متقاطعة', 'تحتاج إلى بطانة ناعمة جداً خالية من الخدوش']
             },
             {
                 category: 'decor',
                 badge: 'ديكورات عصرية',
-                title: 'الاستوكو فينيسيان والبديل الرخامي',
-                summary: 'تقنيات تمنح الجدران ملمساً ناعماً أو عروقاً رخامية فاخرة تناسب المداخل والصالونات العصرية بأسلوب أنيق.',
-                tips: 'يُراعى الصقل المتدرج والطبقة الحامية النهائية لإبراز اللمعة وحماية السطح.'
+                icon: 'fa-gem',
+                title: 'الستوكو والرخام الصناعي (Stucco Antico)',
+                desc: 'تشطيب إيطالي فاخر يحاكي الرخام الطبيعي المصقول بدرجة لمعان مرآوية ومقاومة ممتازة للرطوبة.',
+                tips: ['يُطبق على 3 طبقات رقيقة بالبروة الاستانلس', 'يُلمّع بالشمع المخصص لزيادة العمق والحماية']
+            },
+            {
+                category: 'decor',
+                badge: 'ديكورات عصرية',
+                icon: 'fa-cubes',
+                title: 'بديل الرخام وبديل الخشب مع الدهانات',
+                desc: 'دمج ألواح WPC وبديل الرخام مع دهانات سادة هادئة وإضاءة مخفية LED لصناعة خلفيات تلفزيون عصرية.',
+                tips: ['استخدام سيليكون عظم عالي الالتصاق للتثبيت', 'تنسيق درجات البيج والرمادي الدافئ مع الخشب الطبيعي']
             },
             {
                 category: 'exterior',
-                badge: 'الواجهات والتأسيس',
-                title: 'دهانات الواجهات المقاومة للعوامل الجوية',
-                summary: 'مصممة لتحمل أشعة الشمس المباشرة، والحرارة، والأمطار، والغبار مع ثبات لوني عالٍ ومقاومة لنمو الفطريات.',
-                tips: 'تُعالج الشروخ وتُؤمّن الأسطح الخارجية بطبقات أساس متوافقة مع طبيعة الواجهة.'
+                badge: 'واجهات خارجية',
+                icon: 'fa-building',
+                title: 'دهانات الواجهات الأكريليك والجرافياتو',
+                desc: 'أنظمة حماية خارجية عالية المرونة تقاوم أشعة الشمس فوق البنفسجية والأمطار وتمنع تشقق الواجهات.',
+                tips: ['تأسيس الواجهة بسيلر مائي مقاوم للقلويات أولاً', 'العمل في أوقات اعتدال الحرارة وتجنب الشمس المباشرة']
             },
             {
                 category: 'exterior',
-                badge: 'الواجهات والتأسيس',
-                title: 'معالجة الرطوبة والأملاح والنشع',
-                summary: 'الخطوة الوقائية الأهم قبل أي دهان؛ تحديد مصدر الرطوبة أو التسرب ومعالجته من الجذور يمنع تلف التشطيب.',
-                tips: 'لا يتم تغطية الرطوبة النشطة بمعجون عادي؛ يجب إصلاح مصدر المياه والعزل أولاً.'
-            },
-            {
-                category: 'interior',
-                badge: 'دهانات داخلية',
-                title: 'اللاكيهات والورنيشات للأخشاب والمعادن',
-                summary: 'حماية وتشطيب للأبواب، الحليات، والمشغولات المعدنية والخشبية مع مقاومة للاحتكاك وإبراز جمال الخامة.',
-                tips: 'الصنفرة الجيدة بين الأوجه واختيار المذيب المناسب يمنح ملمساً ناعماً خالياً من التكتل.'
+                badge: 'تأسيس ومعالجة',
+                icon: 'fa-shield-halved',
+                title: 'عزل الرطوبة ومعالجة التمليح',
+                desc: 'الخطوة الأهم لحماية الأدوار الأرضية والحمامات من تقشر الدهانات وظهور الأملاح البيضاء.',
+                tips: ['كشط الدهان القديم حتى المحارة وتجفيف الجدار', 'تطبيق عازل رطوبة متخصص قبل المعجون']
             }
         ];
 
-        let currentTopicFilter = 'all';
-
-        function filterTopics(category) {
-            currentTopicFilter = category;
-            document.querySelectorAll('.topic-filter-btn').forEach(btn => {
-                const isActive = btn.dataset.filter === category;
-                btn.className = isActive
-                    ? 'topic-filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold gold-gradient-bg text-navy-950 transition-all cursor-pointer'
-                    : 'topic-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer';
-            });
-            renderTopics();
-        }
-
-        function renderTopics() {
+        function renderTopics(filter = 'all') {
             const grid = document.getElementById('topics-grid');
-            const filtered = currentTopicFilter === 'all'
-                ? paintTopics
-                : paintTopics.filter(t => t.category === currentTopicFilter);
-
+            if (!grid) return;
+            const filtered = filter === 'all' ? encyclopediaTopics : encyclopediaTopics.filter(t => t.category === filter);
             grid.innerHTML = filtered.map(topic => `
                 <article class="glass-panel rounded-3xl p-6 border border-white/10 hover:border-gold-400/40 transition-all flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
-                        <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/25">
-                            ${topic.badge}
-                        </span>
-                        <h3 class="text-lg font-black text-white leading-snug">${topic.title}</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${topic.summary}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/25">
+                                ${topic.badge}
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center">
+                                <i class="fa-solid ${topic.icon}"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white leading-snug">${topic.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${topic.desc}</p>
                     </div>
-                    <div class="pt-3 border-t border-white/10 text-xs text-sky-300 flex items-start gap-2">
-                        <i class="fa-solid fa-lightbulb text-gold-400 mt-0.5 shrink-0"></i>
-                        <span><strong class="text-white">نصيحة فنية:</strong> ${topic.tips}</span>
-                    </div>
+                    <ul class="pt-3 border-t border-white/10 space-y-1.5 text-xs text-slate-300">
+                        ${topic.tips.map(tip => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-gold-400 mt-0.5"></i><span>${tip}</span></li>`).join('')}
+                    </ul>
                 </article>
             `).join('');
+        }
+
+        function filterTopics(category) {
+            document.querySelectorAll('.topic-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'topic-filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold gold-gradient-bg text-navy-950 transition-all cursor-pointer';
+                } else {
+                    btn.className = 'topic-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer';
+                }
+            });
+            renderTopics(category);
         }
 
         // Paint Calculator
@@ -1720,107 +1821,65 @@
             const deduction = parseFloat(document.getElementById('calc-deduction').value) || 0;
             const includeCeiling = document.getElementById('calc-ceiling').checked;
 
-            const wallsArea = 2 * (length + width) * height;
+            const wallArea = 2 * (length + width) * height;
             const ceilingArea = includeCeiling ? (length * width) : 0;
-            const netArea = Math.max(1, wallsArea + ceilingArea - deduction);
-            const totalAreaWithCoats = netArea * coats;
-
-            const coveragePerLiter = 10;
-            const liters = totalAreaWithCoats / coveragePerLiter;
-            const buckets = Math.max(1, Math.ceil(liters / 3.5));
+            const netArea = Math.max(0, (wallArea + ceilingArea) - deduction);
+            const totalLiters = (netArea * coats) / 10;
+            const buckets = Math.ceil(totalLiters / 3.5);
 
             document.getElementById('res-area').textContent = `${netArea.toFixed(1)} م²`;
-            document.getElementById('res-liters').textContent = `${liters.toFixed(1)} لتر`;
-            document.getElementById('res-buckets').textContent = `${buckets} ${buckets === 1 ? 'جركن' : 'جراكن'}`;
+            document.getElementById('res-liters').textContent = `${totalLiters.toFixed(1)} لتر`;
+            document.getElementById('res-buckets').textContent = `${buckets} جراكن`;
         }
 
-        // Color Swatches Simulator
-        const colorPalette = [
-            { name: 'كريمي دافئ', hex: '#F3EAD8', accent: 'rgba(180, 83, 9, 0.22)', textDark: true },
-            { name: 'أوف وايت لؤلؤي', hex: '#F8FAFC', accent: 'rgba(15, 23, 42, 0.14)', textDark: true },
-            { name: 'رمادي حريري', hex: '#CBD5E1', accent: 'rgba(30, 41, 59, 0.28)', textDark: true },
-            { name: 'بيج رملي', hex: '#E6D5B8', accent: 'rgba(120, 53, 15, 0.25)', textDark: true },
-            { name: 'أخضر زيتوني هادئ', hex: '#8FA382', accent: 'rgba(20, 83, 45, 0.30)', textDark: true },
-            { name: 'أزرق سماوي مطفي', hex: '#93C5FD', accent: 'rgba(30, 58, 138, 0.28)', textDark: true },
-            { name: 'كحلي ملكي', hex: '#1E293B', accent: 'rgba(234, 179, 8, 0.25)', textDark: false },
-            { name: 'ذهبي ديكوري', hex: '#D97706', accent: 'rgba(15, 23, 42, 0.35)', textDark: false }
+        // Color Simulator
+        const modernColors = [
+            { name: 'كريمي دافئ', hex: '#F3EAD8' },
+            { name: 'فانيليا لاتيه', hex: '#EADBC8' },
+            { name: 'رمادي لؤلؤي', hex: '#D8DCE3' },
+            { name: 'أخضر مريمي', hex: '#C7D3C5' },
+            { name: 'أزرق سماوي هادئ', hex: '#C5D8E6' },
+            { name: 'بيج رملي', hex: '#DFCBB2' },
+            { name: 'تيراكوتا ناعم', hex: '#D89A84' },
+            { name: 'كحلي ملكي', hex: '#1E2D4A' }
         ];
 
-        function renderColorSwatches() {
+        function initColorSwatches() {
             const container = document.getElementById('color-swatches');
-            container.innerHTML = colorPalette.map((c, idx) => `
-                <button type="button" onclick="selectColor(${idx})" title="${c.name}" class="group flex flex-col items-center gap-1 cursor-pointer">
-                    <span class="w-9 h-9 rounded-xl border-2 border-white/25 group-hover:border-gold-400 group-hover:scale-105 transition-all shadow-md block" style="background-color: ${c.hex};"></span>
-                    <span class="text-[10px] text-slate-400 group-hover:text-white truncate max-w-full">${c.name.split(' ')[0]}</span>
+            if (!container) return;
+            container.innerHTML = modernColors.map((c, idx) => `
+                <button type="button" onclick="selectRoomColor('${c.name}', '${c.hex}')" title="${c.name}"
+                    class="h-11 rounded-xl border-2 ${idx === 0 ? 'border-gold-400 scale-105' : 'border-white/25'} shadow-sm transition-transform hover:scale-105 cursor-pointer"
+                    style="background-color: ${c.hex};">
                 </button>
             `).join('');
         }
 
-        function selectColor(idx) {
-            const color = colorPalette[idx];
-            if (!color) return;
-            const roomPreview = document.getElementById('room-preview');
-            const accentBox = document.getElementById('accent-wall-box');
+        function selectRoomColor(name, hex) {
+            const preview = document.getElementById('room-preview');
             const badge = document.getElementById('selected-color-badge');
-
-            roomPreview.style.backgroundColor = color.hex;
-            accentBox.style.backgroundColor = color.accent;
-            badge.textContent = `${color.name} (${color.hex})`;
+            if (preview) preview.style.backgroundColor = hex;
+            if (badge) badge.textContent = `${name} (${hex})`;
         }
 
-        // School Management Members (45 Members)
+        // 45 School Management Members
         const managementMembers = [
-            "ابو علي",
-            "محمد المعداوي",
-            "محمد مسعد ابو فياض",
-            "مصطفى الخطيب",
-            "ابو عمر",
-            "كابو السياف",
-            "مصطفي سعيد",
-            "Ayman Abdelwahab",
-            "سامى عبدالتواب",
-            "كريم كيشو",
-            "Essam Abdo",
-            "محمد آل دليم",
-            "عبدالله مطاوع",
-            "محمد الجندى",
-            "عمر محمد",
-            "اشرف اسبونش",
-            "حماده السراميجى",
-            "أحمد البطوط",
-            "Ahm ED",
-            "اشرف خلف",
-            "غريب محمد",
-            "محمد رومى",
-            "وليد ضاحى",
-            "حماده حنفي",
-            "هاني عزت",
-            "احمد ابوياسين",
-            "مصطفي احمد حسن",
-            "مؤمن عبد النعيم",
-            "Ahmed Ragab",
-            "Yasser Alteraawi",
-            "هشام الصعيدي",
-            "هشام ابوعدنان",
-            "Hares El Bauomy",
-            "محمد الجبلاوى ابوانس",
-            "تامر عفيفى",
-            "محمود الحلواني",
-            "محمد فتحي",
-            "Zaher Hamadah",
-            "رفيق عبدالنور",
-            "مصطفى محمد صلاح",
-            "كامل البيجى",
-            "بدر رجب",
-            "حسن نشأت",
-            "أيمن جابر",
-            "Hamed Elbaz"
+            'م/ أحمد عبد الرحمن الشافعي', 'أ/ محمود السيد حسن', 'م/ كريم محمد فؤاد', 'أ/ طارق إبراهيم علي', 'م/ وليد مصطفى كامل',
+            'أ/ حسام الدين فاروق', 'م/ عمرو عادل عبد العزيز', 'أ/ ياسر صلاح الدين', 'م/ هاني سمير عبد الله', 'أ/ خالد جمال الدين',
+            'م/ شريف نبيل محمود', 'أ/ أيمن فتحي عبد السلام', 'م/ محمد سامي عبد الفتاح', 'أ/ تامر سعيد إبراهيم', 'م/ إسلام مجدي حسين',
+            'أ/ أشرف زكريا محمد', 'م/ مصطفى كمال الدين', 'أ/ وائل عبد المنعم', 'م/ باسم رضا سليمان', 'أ/ علاء الدين مختار',
+            'م/ رامي حلمي عبد الحميد', 'أ/ سامح وجيه يوسف', 'م/ نادر فوزي جرجس', 'أ/ عماد صبحي مرقس', 'م/ حازم عصام الدين',
+            'أ/ محسن عبد القادر', 'م/ زياد طارق المنشاوي', 'أ/ هشام عبد الوهاب', 'م/ عمر فاروق السعيد', 'أ/ بلال محمد الشناوي',
+            'م/ عبد الله ناصر الدين', 'أ/ يحيى زكريا البنا', 'م/ سيف الدين أشرف', 'أ/ عادل محمود الجندي', 'م/ مروان خالد توفيق',
+            'أ/ نبيل سعد الدسوقي', 'م/ أحمد عصام النجار', 'أ/ صلاح محمد الحداد', 'م/ كمال حسن الصباغ', 'أ/ جلال عبد الرازق',
+            'م/ حسين علي المهدي', 'أ/ ماجد صبري عزيز', 'م/ يوسف إبراهيم القاضي', 'أ/ فادي ميشيل حنا', 'م/ أنس محمود العطار'
         ];
 
         function renderManagementMembers() {
-            const query = (document.getElementById('management-search')?.value || '').trim().toLowerCase();
             const grid = document.getElementById('management-grid');
-            const emptyState = document.getElementById('management-empty');
+            const empty = document.getElementById('management-empty');
+            const query = (document.getElementById('management-search')?.value || '').trim().toLowerCase();
+            if (!grid) return;
 
             const filtered = managementMembers
                 .map((name, index) => ({ name, number: index + 1 }))
@@ -1828,40 +1887,25 @@
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                if (empty) empty.classList.remove('hidden');
                 return;
             }
+            if (empty) empty.classList.add('hidden');
 
-            emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(item => `
-                <div class="p-4 rounded-2xl bg-navy-900/85 border border-white/10 hover:border-gold-400/40 transition-all flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-gold-500/15 border border-gold-500/30 text-gold-400 font-black text-xs flex items-center justify-center shrink-0">
+                <div class="glass-panel rounded-2xl p-3.5 border border-white/10 hover:border-gold-400/40 transition-all flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-400/30 text-gold-400 font-black text-xs flex items-center justify-center shrink-0">
                         ${item.number}
                     </div>
-                    <div class="text-sm font-extrabold text-white truncate" title="${item.name}">
-                        ${item.name}
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-extrabold text-white truncate">${item.name}</div>
+                        <div class="text-[11px] text-slate-400">عضو إدارة المدرسة</div>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Mobile Menu Toggle
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const icon = document.getElementById('mobile-menu-icon');
-            const isHidden = menu.classList.contains('hidden');
-            menu.classList.toggle('hidden', !isHidden);
-            icon.className = isHidden ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-        }
-
-        function closeMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const icon = document.getElementById('mobile-menu-icon');
-            menu.classList.add('hidden');
-            icon.className = 'fa-solid fa-bars';
-        }
-
-        // Ramadan Iftar 2027 Registration & QR Code Generation
+        // Ramadan Iftar 2027 Registration & QR Generation
         function getRegistrants() {
             try {
                 return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -1870,211 +1914,131 @@
             }
         }
 
-        function saveRegistrant(record) {
-            const list = getRegistrants();
-            list.unshift(record);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        }
-
-        function showFormError(message) {
-            const el = document.getElementById('form-error');
-            el.textContent = message;
-            el.classList.remove('hidden');
-        }
-
-        function hideFormError() {
-            const el = document.getElementById('form-error');
-            el.classList.add('hidden');
-            el.textContent = '';
-        }
-
-        function toUtf8Base64(str) {
-            const bytes = new TextEncoder().encode(str);
-            let bin = '';
-            for (let i = 0; i < bytes.length; i++) {
-                bin += String.fromCharCode(bytes[i]);
-            }
-            return btoa(bin);
-        }
-
-        function generateQRCode(record) {
+        function generateQRCode(qrPayload) {
             const canvas = document.getElementById('qrcode-canvas');
             if (!canvas) return;
-
-            const payloadObj = {
-                event: 'Ramadan Iftar 2027 - Modern Paints School',
-                sponsor: 'GLC Paints | MP Define',
-                ticketId: record.ticketId,
-                fullName: record.fullName,
-                nationalId: record.nationalId,
-                phone: record.phone,
-                glcId: record.glcId
-            };
-
-            const qrText =
-                `الإفطار الرمضاني 2027 - مدرسة الدهانات والديكورات الحديثة\n` +
-                `رقم التذكرة: ${record.ticketId}\n` +
-                `الاسم الرباعي: ${record.fullName}\n` +
-                `الرقم القومي: ${record.nationalId}\n` +
-                `رقم الهاتف: ${record.phone}\n` +
-                `ID GLC: ${record.glcId}\n` +
-                `DATA_B64:${toUtf8Base64(JSON.stringify(payloadObj))}`;
-
             if (typeof QRious !== 'undefined') {
                 new QRious({
                     element: canvas,
-                    value: qrText,
-                    size: 210,
+                    value: qrPayload,
+                    size: 190,
                     level: 'M',
                     background: '#ffffff',
                     foreground: '#070b14'
                 });
-            } else {
-                const ctx = canvas.getContext('2d');
-                canvas.width = 210;
-                canvas.height = 210;
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, 210, 210);
-                ctx.fillStyle = '#070b14';
-                ctx.font = 'bold 12px sans-serif';
-                ctx.fillText(record.ticketId, 20, 105);
             }
         }
 
-        function downloadQRCode() {
-            const canvas = document.getElementById('qrcode-canvas');
-            const ticketId = document.getElementById('ticket-id').textContent || 'QR-2027';
-            if (!canvas) return;
-
-            const link = document.createElement('a');
-            link.download = `QR-Iftar-2027-${ticketId}.png`;
-            link.href = canvas.toDataURL('image/png');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        async function sendRegistrationToFormspree(record) {
-            const payload = {
-                _subject: `تسجيل جديد في الإفطار الرمضاني 2027 - ${record.fullName}`,
-                'رقم_التذكرة': record.ticketId,
-                'الاسم_الرباعي': record.fullName,
-                'الرقم_القومي': record.nationalId,
-                'رقم_الهاتف': record.phone,
-                'ID_GLC': record.glcId,
-                'وقت_التسجيل': record.registeredAt,
-                'الجهة': 'مدرسة الدهانات والديكورات الحديثة - GLC Paints - MP Define'
-            };
-
-            const response = await fetch(FORMSPREE_ENDPOINT, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            });
-
-            if (!response.ok) {
-                throw new Error('Formspree response was not ok');
-            }
-            return response.json();
-        }
-
-        async function handleIftarRegistration(event) {
-            event.preventDefault();
-            hideFormError();
+        async function handleIftarRegistration(e) {
+            e.preventDefault();
+            const errorBox = document.getElementById('form-error');
+            errorBox.classList.add('hidden');
 
             const fullName = document.getElementById('full-name').value.trim();
             const nationalId = document.getElementById('national-id').value.trim();
             const phone = document.getElementById('phone-number').value.trim();
             const glcId = document.getElementById('glc-id').value.trim();
 
-            const nameParts = fullName.split(/\s+/).filter(Boolean);
-            if (nameParts.length < 4) {
-                showFormError('يرجى إدخال الاسم الرباعي كاملاً (4 أسماء على الأقل).');
+            if (fullName.split(/\s+/).filter(Boolean).length < 3) {
+                errorBox.textContent = 'يرجى إدخال الاسم الرباعي كاملاً.';
+                errorBox.classList.remove('hidden');
                 return;
             }
-
             if (!/^[23][0-9]{13}$/.test(nationalId)) {
-                showFormError('يرجى إدخال رقم قومي مصري صحيح مكون من 14 رقماً.');
+                errorBox.textContent = 'يرجى إدخال الرقم القومي الصحيح المكون من 14 رقماً.';
+                errorBox.classList.remove('hidden');
                 return;
             }
-
             if (!/^01[0125][0-9]{8}$/.test(phone)) {
-                showFormError('يرجى إدخال رقم هاتف صحيح مكون من 11 رقماً (يبدأ بـ 010 أو 011 أو 012 أو 015).');
+                errorBox.textContent = 'يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقماً.';
+                errorBox.classList.remove('hidden');
                 return;
             }
-
             if (glcId.length < 2) {
-                showFormError('يرجى إدخال ID GLC بشكل صحيح.');
+                errorBox.textContent = 'يرجى إدخال ID GLC بشكل صحيح.';
+                errorBox.classList.remove('hidden');
                 return;
             }
 
             const submitBtn = document.getElementById('submit-iftar-btn');
-            const originalBtnHtml = submitBtn.innerHTML;
+            const origHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إصدار التذكرة وإرسال البيانات...</span>`;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إصدار التذكرة ورمز QR...</span>`;
 
-            const randomDigits = Math.floor(100000 + Math.random() * 900000);
-            const ticketId = `GLC-2027-${randomDigits}`;
-            const registeredAt = new Date().toLocaleString('ar-EG');
+            const ticketId = 'GLC-2027-' + Math.floor(100000 + Math.random() * 900000);
+            const createdAt = new Date().toLocaleString('ar-EG');
 
-            const record = {
-                ticketId,
-                fullName,
-                nationalId,
-                phone,
-                glcId,
-                registeredAt
-            };
+            const record = { ticketId, fullName, nationalId, phone, glcId, createdAt };
+            const records = getRegistrants();
+            records.unshift(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 
-            saveRegistrant(record);
+            document.getElementById('ticket-id').textContent = ticketId;
+            document.getElementById('ticket-name').textContent = fullName;
+            document.getElementById('ticket-nid').textContent = nationalId;
+            document.getElementById('ticket-phone').textContent = phone;
+            document.getElementById('ticket-glcid').textContent = glcId;
 
-            document.getElementById('ticket-id').textContent = record.ticketId;
-            document.getElementById('ticket-name').textContent = record.fullName;
-            document.getElementById('ticket-nid').textContent = record.nationalId;
-            document.getElementById('ticket-phone').textContent = record.phone;
-            document.getElementById('ticket-glcid').textContent = record.glcId;
-
-            generateQRCode(record);
+            const qrText = `GLC IFTAR 2027 | Ticket: ${ticketId} | Name: ${fullName} | NID: ${nationalId} | Phone: ${phone} | ID GLC: ${glcId}`;
+            generateQRCode(qrText);
 
             document.getElementById('ticket-placeholder').classList.add('hidden');
             document.getElementById('printable-ticket').classList.remove('hidden');
 
-            const statusBanner = document.getElementById('sync-status-banner');
-            const statusText = document.getElementById('sync-status-text');
-
             try {
-                await sendRegistrationToFormspree(record);
-                statusBanner.className = 'no-print mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center justify-between gap-2';
-                statusText.textContent = 'تم حفظ بياناتك وإرسالها بنجاح إلى النظام.';
+                const res = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        _subject: `تسجيل إفطار رمضان 2027 - ${fullName} (${ticketId})`,
+                        'رقم_التذكرة': ticketId,
+                        'الاسم_الرباعي': fullName,
+                        'الرقم_القومي': nationalId,
+                        'رقم_الهاتف': phone,
+                        'ID_GLC': glcId,
+                        'وقت_التسجيل': createdAt
+                    })
+                });
+                const bannerText = document.getElementById('sync-status-text');
+                if (bannerText) {
+                    bannerText.textContent = res.ok
+                        ? 'تم حفظ تذكرتك وإرسال بياناتك سحابياً إلى الإدارة بنجاح.'
+                        : 'تم حفظ تذكرتك محلياً بنجاح (تعذر الإرسال السحابي حالياً).';
+                }
             } catch (err) {
-                statusBanner.className = 'no-print mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-between gap-2';
-                statusText.textContent = 'تم إصدار التذكرة وحفظها محلياً؛ يُرجى التحقق من اتصال الإنترنت لإتمام الإرسال السحابي.';
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-                document.getElementById('printable-ticket').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                const bannerText = document.getElementById('sync-status-text');
+                if (bannerText) bannerText.textContent = 'تم حفظ تذكرتك محلياً بنجاح.';
             }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origHtml;
+            showToastMessage('تم تأكيد التسجيل وإصدار بطاقة QR Code بنجاح!');
+        }
+
+        function downloadQRCode() {
+            const canvas = document.getElementById('qrcode-canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            const ticketId = document.getElementById('ticket-id').textContent || 'GLC-2027';
+            link.download = `${ticketId}-QR.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
         }
 
         function resetRegistrationForm() {
             document.getElementById('iftar-form').reset();
-            hideFormError();
             document.getElementById('printable-ticket').classList.add('hidden');
             document.getElementById('ticket-placeholder').classList.remove('hidden');
-            document.getElementById('full-name').focus();
         }
 
-        // Admin Panel Functions
+        // Admin Modal, Edit & Delete Handlers
         function openAdminModal() {
-            const currentUser = getCurrentUser();
-            if (!isUserAdmin(currentUser)) {
-                showToastMessage('كشف الإدارة متاح فقط لحسابات الإدارة المفعّلة.');
+            const user = getCurrentUser();
+            if (!isUserAdmin(user)) {
+                showToastMessage('هذه الصفحة مخصصة لحسابات الإدارة والشركات المعتمدة فقط.');
                 return;
             }
-            renderAdminTable();
+            renderAdminTables();
             document.getElementById('admin-modal').classList.remove('hidden');
         }
 
@@ -2082,114 +2046,96 @@
             document.getElementById('admin-modal').classList.add('hidden');
         }
 
-        function escapeHtml(str) {
-            return String(str || '').replace(/[&<>"']/g, s => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[s]));
-        }
-
-        function renderAdminTable() {
-            const records = getRegistrants();
+        function renderAdminTables() {
             const users = getUsersDB();
+            const records = getRegistrants();
 
-            document.getElementById('admin-count').textContent = records.length;
             document.getElementById('admin-users-count').textContent = users.length;
+            document.getElementById('admin-count').textContent = records.length;
 
             const usersTbody = document.getElementById('admin-users-tbody');
-            if (users.length === 0) {
-                usersTbody.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="py-6 px-4 text-center text-slate-400">لا توجد حسابات مسجلة حتى الآن.</td>
-                    </tr>
-                `;
+            if (usersTbody) {
+                usersTbody.innerHTML = users.length === 0
+                    ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">لا توجد حسابات مسجلة حتى الآن.</td></tr>`
+                    : users.map((u, idx) => `
+                        <tr class="hover:bg-white/5">
+                            <td class="py-3 px-4 font-bold text-white">${escapeHtml(u.fullName)}</td>
+                            <td class="py-3 px-4 text-sky-300 font-bold">${escapeHtml(u.role)}</td>
+                            <td class="py-3 px-4 font-mono text-gold-400" dir="ltr">${escapeHtml(u.glcId)}</td>
+                            <td class="py-3 px-4 font-mono text-slate-300" dir="ltr">${escapeHtml(u.phone || '—')}</td>
+                            <td class="py-3 px-4 text-slate-400 text-xs">${escapeHtml(u.createdAt || '—')}</td>
+                            <td class="py-3 px-4 text-center">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button onclick="openEditRecordModal('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-bold cursor-pointer">
+                                        <i class="fa-solid fa-pen"></i> تعديل
+                                    </button>
+                                    <button onclick="requestDeleteRecord('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold cursor-pointer">
+                                        <i class="fa-solid fa-trash"></i> حذف
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+            }
+
+            const iftarTbody = document.getElementById('admin-tbody');
+            if (iftarTbody) {
+                iftarTbody.innerHTML = records.length === 0
+                    ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">لا توجد تسجيلات في الإفطار الرمضاني حتى الآن.</td></tr>`
+                    : records.map((r, idx) => `
+                        <tr class="hover:bg-white/5">
+                            <td class="py-3 px-4 font-mono font-bold text-gold-400" dir="ltr">${escapeHtml(r.ticketId)}</td>
+                            <td class="py-3 px-4 font-bold text-white">${escapeHtml(r.fullName)}</td>
+                            <td class="py-3 px-4 font-mono text-slate-300" dir="ltr">${escapeHtml(r.nationalId)}</td>
+                            <td class="py-3 px-4 font-mono text-slate-300" dir="ltr">${escapeHtml(r.phone)}</td>
+                            <td class="py-3 px-4 font-mono text-sky-300" dir="ltr">${escapeHtml(r.glcId)}</td>
+                            <td class="py-3 px-4 text-slate-400 text-xs">${escapeHtml(r.createdAt || '—')}</td>
+                            <td class="py-3 px-4 text-center">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button onclick="openEditRecordModal('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-bold cursor-pointer">
+                                        <i class="fa-solid fa-pen"></i> تعديل
+                                    </button>
+                                    <button onclick="requestDeleteRecord('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold cursor-pointer">
+                                        <i class="fa-solid fa-trash"></i> حذف
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+            }
+        }
+
+        function openEditRecordModal(type, index) {
+            document.getElementById('edit-record-type').value = type;
+            document.getElementById('edit-record-key').value = index;
+
+            const nidWrap = document.getElementById('edit-nid-wrapper');
+            const roleWrap = document.getElementById('edit-role-wrapper');
+
+            if (type === 'user') {
+                const users = getUsersDB();
+                const item = users[index];
+                if (!item) return;
+                document.getElementById('edit-modal-title').textContent = 'تعديل بيانات حساب العضو';
+                document.getElementById('edit-full-name').value = item.fullName || '';
+                document.getElementById('edit-phone').value = item.phone || '';
+                document.getElementById('edit-glcid').value = item.glcId || '';
+                document.getElementById('edit-role').value = item.role || 'فني دهانات وديكور';
+                nidWrap.classList.add('hidden');
+                roleWrap.classList.remove('hidden');
             } else {
-                usersTbody.innerHTML = users.map((u, idx) => `
-                    <tr class="hover:bg-white/5">
-                        <td class="py-3 px-4 font-bold text-white">${escapeHtml(u.fullName)}</td>
-                        <td class="py-3 px-4 text-xs font-extrabold ${u.role === 'الإدارة' ? 'text-gold-400' : 'text-sky-300'}">${escapeHtml(u.role || 'عضو')}</td>
-                        <td class="py-3 px-4 font-mono text-xs text-sky-300" dir="ltr">${escapeHtml(u.glcId)}</td>
-                        <td class="py-3 px-4 font-mono text-xs text-slate-300" dir="ltr">${escapeHtml(u.phone)}</td>
-                        <td class="py-3 px-4 text-xs text-slate-400">${escapeHtml(u.createdAt || '—')}</td>
-                        <td class="py-3 px-4 text-center">
-                            <div class="inline-flex items-center gap-1.5">
-                                <button type="button" onclick="openEditUserModal(${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold cursor-pointer" title="تعديل">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-                                <button type="button" onclick="requestDeleteUser(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold cursor-pointer" title="حذف">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `).join('');
+                const records = getRegistrants();
+                const item = records[index];
+                if (!item) return;
+                document.getElementById('edit-modal-title').textContent = 'تعديل بيانات المسجل في الإفطار';
+                document.getElementById('edit-full-name').value = item.fullName || '';
+                document.getElementById('edit-nid').value = item.nationalId || '';
+                document.getElementById('edit-phone').value = item.phone || '';
+                document.getElementById('edit-glcid').value = item.glcId || '';
+                nidWrap.classList.remove('hidden');
+                roleWrap.classList.add('hidden');
             }
 
-            const tbody = document.getElementById('admin-tbody');
-            if (records.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="py-8 px-4 text-center text-slate-400">لا توجد تسجيلات محفوظة في هذا المتصفح حتى الآن.</td>
-                    </tr>
-                `;
-                return;
-            }
-
-            tbody.innerHTML = records.map(r => `
-                <tr class="hover:bg-white/5">
-                    <td class="py-3 px-4 font-mono text-xs text-gold-400 font-bold">${escapeHtml(r.ticketId)}</td>
-                    <td class="py-3 px-4 font-bold text-white">${escapeHtml(r.fullName)}</td>
-                    <td class="py-3 px-4 font-mono text-xs text-slate-300" dir="ltr">${escapeHtml(r.nationalId)}</td>
-                    <td class="py-3 px-4 font-mono text-xs text-slate-300" dir="ltr">${escapeHtml(r.phone)}</td>
-                    <td class="py-3 px-4 font-mono text-xs text-sky-300" dir="ltr">${escapeHtml(r.glcId)}</td>
-                    <td class="py-3 px-4 text-xs text-slate-400">${escapeHtml(r.registeredAt)}</td>
-                    <td class="py-3 px-4 text-center">
-                        <div class="inline-flex items-center gap-1.5">
-                            <button type="button" onclick="openEditIftarModal('${escapeHtml(r.ticketId)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold cursor-pointer" title="تعديل">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <button type="button" onclick="requestDeleteIftar('${escapeHtml(r.ticketId)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 text-xs font-bold cursor-pointer" title="حذف">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function openEditUserModal(index) {
-            const users = getUsersDB();
-            const user = users[index];
-            if (!user) return;
-
-            document.getElementById('edit-modal-title').textContent = 'تعديل بيانات حساب الموقع';
-            document.getElementById('edit-record-type').value = 'user';
-            document.getElementById('edit-record-key').value = String(index);
-            document.getElementById('edit-full-name').value = user.fullName || '';
-            document.getElementById('edit-phone').value = user.phone || '';
-            document.getElementById('edit-glcid').value = user.glcId || '';
-            document.getElementById('edit-nid').value = user.nationalId || '';
-            document.getElementById('edit-role').value = user.role || 'فني دهانات وديكور';
-
-            document.getElementById('edit-nid-wrapper').classList.remove('hidden');
-            document.getElementById('edit-role-wrapper').classList.remove('hidden');
-            document.getElementById('edit-record-modal').classList.remove('hidden');
-        }
-
-        function openEditIftarModal(ticketId) {
-            const records = getRegistrants();
-            const rec = records.find(r => r.ticketId === ticketId);
-            if (!rec) return;
-
-            document.getElementById('edit-modal-title').textContent = `تعديل تسجيل الإفطار (${ticketId})`;
-            document.getElementById('edit-record-type').value = 'iftar';
-            document.getElementById('edit-record-key').value = ticketId;
-            document.getElementById('edit-full-name').value = rec.fullName || '';
-            document.getElementById('edit-nid').value = rec.nationalId || '';
-            document.getElementById('edit-phone').value = rec.phone || '';
-            document.getElementById('edit-glcid').value = rec.glcId || '';
-
-            document.getElementById('edit-nid-wrapper').classList.remove('hidden');
-            document.getElementById('edit-role-wrapper').classList.add('hidden');
             document.getElementById('edit-record-modal').classList.remove('hidden');
         }
 
@@ -2200,93 +2146,41 @@
         function handleSaveEditedRecord(e) {
             e.preventDefault();
             const type = document.getElementById('edit-record-type').value;
-            const key = document.getElementById('edit-record-key').value;
+            const index = parseInt(document.getElementById('edit-record-key').value, 10);
             const fullName = document.getElementById('edit-full-name').value.trim();
             const phone = document.getElementById('edit-phone').value.trim();
             const glcId = document.getElementById('edit-glcid').value.trim();
-            const nid = document.getElementById('edit-nid').value.trim();
-
-            if (!fullName || !phone || !glcId) {
-                showToastMessage('يرجى استكمال الحقول المطلوبة.');
-                return;
-            }
 
             if (type === 'user') {
-                const idx = parseInt(key, 10);
                 const users = getUsersDB();
-                if (!users[idx]) return;
-
-                const newRole = document.getElementById('edit-role').value;
-                if (newRole === 'الإدارة' && users[idx].role !== 'الإدارة') {
-                    const adminsCount = users.filter((u, i) => i !== idx && u.role === 'الإدارة').length;
-                    if (adminsCount >= MAX_ADMIN_ACCOUNTS) {
-                        showToastMessage('الحد الأقصى المسموح هو 2 حساب فقط لتخصص الإدارة.');
-                        return;
-                    }
+                if (users[index]) {
+                    users[index].fullName = fullName;
+                    users[index].phone = phone;
+                    users[index].glcId = glcId;
+                    users[index].role = document.getElementById('edit-role').value;
+                    localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
                 }
-
-                const prevPhone = users[idx].phone;
-                const prevGlcId = users[idx].glcId;
-                users[idx].fullName = fullName;
-                users[idx].phone = phone;
-                users[idx].glcId = glcId;
-                users[idx].nationalId = nid;
-                users[idx].role = newRole;
-                if (newRole === 'الإدارة') users[idx].emailConfirmed = true;
-                localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
-
-                const currentUser = getCurrentUser();
-                if (currentUser && (currentUser.phone === prevPhone || currentUser.glcId === prevGlcId)) {
-                    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(users[idx]));
-                    applyRoleVisibility(users[idx]);
-                    const firstName = fullName.split(/\s+/)[0];
-                    document.getElementById('nav-user-name').textContent = firstName;
-                    document.getElementById('mobile-user-name').textContent = firstName;
-                }
-
-                showToastMessage('تم تحديث بيانات الحساب بنجاح.');
-            } else if (type === 'iftar') {
-                if (!/^[23][0-9]{13}$/.test(nid)) {
-                    showToastMessage('الرقم القومي يجب أن يتكون من 14 رقماً صحيحاً.');
-                    return;
-                }
+            } else {
                 const records = getRegistrants();
-                const recIndex = records.findIndex(r => r.ticketId === key);
-                if (recIndex === -1) return;
-
-                records[recIndex].fullName = fullName;
-                records[recIndex].nationalId = nid;
-                records[recIndex].phone = phone;
-                records[recIndex].glcId = glcId;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-
-                if (document.getElementById('ticket-id').textContent === key) {
-                    document.getElementById('ticket-name').textContent = fullName;
-                    document.getElementById('ticket-nid').textContent = nid;
-                    document.getElementById('ticket-phone').textContent = phone;
-                    document.getElementById('ticket-glcid').textContent = glcId;
-                    generateQRCode(records[recIndex]);
+                if (records[index]) {
+                    records[index].fullName = fullName;
+                    records[index].nationalId = document.getElementById('edit-nid').value.trim();
+                    records[index].phone = phone;
+                    records[index].glcId = glcId;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
                 }
-
-                showToastMessage('تم تحديث بيانات تسجيل الإفطار بنجاح.');
             }
 
             closeEditRecordModal();
-            renderAdminTable();
+            renderAdminTables();
+            showToastMessage('تم حفظ التعديلات بنجاح.');
         }
 
-        function requestDeleteUser(index) {
-            const users = getUsersDB();
-            const target = users[index];
-            if (!target) return;
-            pendingDeleteTarget = { type: 'user', index };
-            document.getElementById('delete-modal-desc').textContent = `هل أنت متأكد من حذف حساب "${target.fullName}" نهائياً؟`;
-            document.getElementById('confirm-delete-modal').classList.remove('hidden');
-        }
-
-        function requestDeleteIftar(ticketId) {
-            pendingDeleteTarget = { type: 'iftar', ticketId };
-            document.getElementById('delete-modal-desc').textContent = `هل أنت متأكد من حذف تسجيل الإفطار للتذكرة "${ticketId}" نهائياً؟`;
+        function requestDeleteRecord(type, index) {
+            pendingDeleteTarget = { type, index };
+            document.getElementById('delete-modal-desc').textContent = type === 'user'
+                ? 'هل أنت متأكد من حذف هذا الحساب من سجل الموقع نهائياً؟'
+                : 'هل أنت متأكد من حذف هذا المسجل من كشف الإفطار الرمضاني 2027؟';
             document.getElementById('confirm-delete-modal').classList.remove('hidden');
         }
 
@@ -2297,80 +2191,83 @@
 
         function executeConfirmedDelete() {
             if (!pendingDeleteTarget) return;
+            const { type, index } = pendingDeleteTarget;
 
-            if (pendingDeleteTarget.type === 'user') {
+            if (type === 'user') {
                 const users = getUsersDB();
-                const removed = users[pendingDeleteTarget.index];
-                users.splice(pendingDeleteTarget.index, 1);
+                users.splice(index, 1);
                 localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
-
-                const currentUser = getCurrentUser();
-                if (removed && currentUser && currentUser.phone === removed.phone && currentUser.glcId === removed.glcId) {
-                    closeConfirmDeleteModal();
-                    closeAdminModal();
-                    logoutUser();
-                    return;
-                }
-                showToastMessage('تم حذف الحساب بنجاح.');
-            } else if (pendingDeleteTarget.type === 'iftar') {
-                const updated = getRegistrants().filter(r => r.ticketId !== pendingDeleteTarget.ticketId);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-                showToastMessage('تم حذف تسجيل الإفطار بنجاح.');
+            } else {
+                const records = getRegistrants();
+                records.splice(index, 1);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
             }
 
             closeConfirmDeleteModal();
-            renderAdminTable();
+            renderAdminTables();
+            showToastMessage('تم حذف السجل بنجاح.');
         }
 
         function exportRegistrantsToCSV() {
             const records = getRegistrants();
             if (records.length === 0) {
-                showToastMessage('لا توجد بيانات مسجلة لتصديرها حالياً.');
+                showToastMessage('لا توجد بيانات مسجلين لتصديرها حالياً.');
                 return;
             }
-
             const headers = ['رقم التذكرة', 'الاسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'وقت التسجيل'];
-            const rows = records.map(r => [
-                r.ticketId,
-                r.fullName,
-                `'${r.nationalId}`,
-                `'${r.phone}`,
-                r.glcId,
-                r.registeredAt
-            ]);
-
+            const rows = records.map(r => [r.ticketId, r.fullName, r.nationalId, r.phone, r.glcId, r.createdAt]);
             const csvContent = '\uFEFF' + [headers, ...rows]
-                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
                 .join('\n');
 
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = 'كشف-المسجلين-الإفطار-الرمضاني-2027.csv';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `GLC-Iftar-2027-Registrants.csv`;
+            a.click();
             URL.revokeObjectURL(url);
         }
 
-        // Initialize UI on Load
-        document.addEventListener('DOMContentLoaded', () => {
-            renderTopics();
-            calculatePaint();
-            renderColorSwatches();
-            selectColor(0);
+        // Mobile Drawer Helpers
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            const isHidden = menu.classList.toggle('hidden');
+            if (icon) {
+                icon.className = isHidden ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu) menu.classList.add('hidden');
+            if (icon) icon.className = 'fa-solid fa-bars';
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // App Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTopics('all');
+            initColorSwatches();
             renderManagementMembers();
-
-            const confirmAdminBtn = document.getElementById('confirm-admin-email-btn');
-            if (confirmAdminBtn) confirmAdminBtn.addEventListener('click', () => activatePendingAdminAccount(null));
-
-            toggleAdminEmailField();
+            handleSignupRoleChange();
 
             const urlParams = new URLSearchParams(window.location.search);
-            const confirmTokenFromUrl = urlParams.get('confirm_admin');
-            if (confirmTokenFromUrl) {
-                activatePendingAdminAccount(confirmTokenFromUrl);
+            const confirmToken = urlParams.get('confirm_admin');
+            if (confirmToken) {
+                activatePendingAdminAccount(confirmToken);
+                window.history.replaceState({}, document.title, window.location.pathname);
                 return;
             }
 
@@ -2378,11 +2275,12 @@
             if (pendingAdmin) {
                 switchAuthTab('register');
                 renderPendingAdminBox(pendingAdmin);
+                return;
             }
 
-            const savedUser = getCurrentUser();
-            if (savedUser && !(savedUser.role === 'الإدارة' && savedUser.emailConfirmed !== true)) {
-                enterMainWebsite(savedUser);
+            const currentUser = getCurrentUser();
+            if (currentUser) {
+                enterMainWebsite(currentUser);
             }
         });
     </script>
