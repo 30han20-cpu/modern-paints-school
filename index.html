@@ -235,7 +235,7 @@
                 </div>
                 <div id="pending-confirm-link-box" class="p-2.5 rounded-xl bg-navy-950 border border-white/10 break-all text-[11px] text-sky-300 font-mono"></div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <button type="button" id="confirm-admin-email-btn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-black text-xs cursor-pointer">
+                    <button type="button" id="confirm-admin-email-btn" onclick="activatePendingAdminAccount(null)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-black text-xs cursor-pointer">
                         <i class="fa-solid fa-check ml-1"></i> تأكيد الحساب (Confirm)
                     </button>
                     <button type="button" id="resend-admin-email-btn" onclick="resendAdminConfirmationEmail()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-white/10 text-sky-300 font-bold text-xs cursor-pointer">
@@ -1431,6 +1431,14 @@
             const nameInput = document.getElementById('full-name');
             const phoneInput = document.getElementById('phone-number');
             const glcInput = document.getElementById('glc-id');
+            const nidInput = document.getElementById('national-id');
+
+            if (nameInput && !nameInput.value && user.fullName) nameInput.value = user.fullName;
+            if (phoneInput && !phoneInput.value && user.phone) phoneInput.value = user.phone;
+            if (glcInput && !glcInput.value && user.glcId) glcInput.value = user.glcId;
+            if (nidInput && !nidInput.value && user.nationalId) nidInput.value = user.nationalId;
+        }
+
         async function handleRegisterSubmit(e) {
             e.preventDefault();
             clearAuthError();
