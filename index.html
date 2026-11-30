@@ -697,6 +697,7 @@
                                     <th class="p-3">ID GLC</th>
                                     <th class="p-3">رقم الهاتف</th>
                                     <th class="p-3">تاريخ إنشاء الحساب</th>
+                                    <th class="p-3 text-center">إجراءات</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-users-table-body" class="bg-navy-900/50"></tbody>
@@ -717,12 +718,94 @@
                                     <th class="p-3">رقم الهاتف</th>
                                     <th class="p-3">ID GLC</th>
                                     <th class="p-3">وقت التسجيل</th>
+                                    <th class="p-3 text-center">إجراءات</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-table-body" class="bg-navy-900/50"></tbody>
                         </table>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Record Modal (Account or Iftar Registrant) -->
+    <div id="edit-record-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-gold-500/45 shadow-card">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+                <h3 id="edit-modal-title" class="text-base font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-gold-400"></i> تعديل البيانات
+                </h3>
+                <button type="button" onclick="closeEditRecordModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="edit-record-error" class="hidden mb-3 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold text-center"></div>
+
+            <form id="edit-record-form" class="space-y-3.5">
+                <input type="hidden" id="edit-record-type">
+                <input type="hidden" id="edit-record-index">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الرباعي <span class="text-rose-400">*</span></label>
+                    <input type="text" id="edit-fullName" required class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                </div>
+
+                <div id="edit-role-wrapper" class="hidden">
+                    <label class="block text-xs font-bold text-slate-300 mb-1">التخصص</label>
+                    <select id="edit-role" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                        <option value="فني دهانات وديكور">فني دهانات وديكور</option>
+                        <option value="مهندس ديكور">مهندس ديكور</option>
+                        <option value="مقاول تشطيبات">مقاول تشطيبات</option>
+                        <option value="تاجر / موزع GLC">تاجر / موزع GLC</option>
+                        <option value="الإدارة">الإدارة (بحد أقصى 2 حساب)</option>
+                    </select>
+                </div>
+
+                <div id="edit-nid-wrapper" class="hidden">
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الرقم القومي (14 رقم) <span class="text-rose-400">*</span></label>
+                    <input type="text" id="edit-nationalId" maxlength="14" inputmode="numeric" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف <span class="text-rose-400">*</span></label>
+                        <input type="tel" id="edit-phone" required maxlength="11" class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">ID GLC <span class="text-rose-400">*</span></label>
+                        <input type="text" id="edit-glcId" required class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" dir="ltr">
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-3">
+                    <button type="submit" class="flex-1 py-3 rounded-xl gold-gradient-bg text-navy-950 font-black text-xs cursor-pointer">
+                        حفظ التعديلات
+                    </button>
+                    <button type="button" onclick="closeEditRecordModal()" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirm-delete-modal" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 border border-rose-500/45 shadow-card text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-xl mb-3">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-base font-black text-white mb-1.5">تأكيد الحذف</h3>
+            <p id="delete-confirm-desc" class="text-xs text-slate-300 mb-5">هل أنت متأكد من حذف هذا السجل نهائياً؟</p>
+            <div class="flex gap-3">
+                <button type="button" id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs cursor-pointer">
+                    نعم، احذف
+                </button>
+                <button type="button" onclick="closeConfirmDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer">
+                    تراجع
+                </button>
             </div>
         </div>
     </div>
@@ -1200,15 +1283,25 @@
 
             if (usersTbody) {
                 if (users.length === 0) {
-                    usersTbody.innerHTML = '<tr><td colspan="5" class="p-5 text-center text-slate-400 text-xs">لا توجد حسابات مسجلة على الموقع حالياً.</td></tr>';
+                    usersTbody.innerHTML = '<tr><td colspan="6" class="p-5 text-center text-slate-400 text-xs">لا توجد حسابات مسجلة على الموقع حالياً.</td></tr>';
                 } else {
-                    usersTbody.innerHTML = users.map(u => `
+                    usersTbody.innerHTML = users.map((u, idx) => `
                         <tr class="border-b border-white/10 hover:bg-white/5 text-xs">
                             <td class="p-3 font-bold text-white">${u.fullName}</td>
                             <td class="p-3 font-bold ${u.role === 'الإدارة' ? 'text-gold-400' : 'text-sky-300'}">${u.role || 'عضو'}</td>
                             <td class="p-3 font-mono text-slate-200">${u.glcId}</td>
                             <td class="p-3 font-mono text-slate-300" dir="ltr">${u.phone}</td>
                             <td class="p-3 text-slate-400">${u.createdAt || '-'}</td>
+                            <td class="p-3 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button type="button" onclick="openEditRecordModal('user', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 font-bold text-[11px] cursor-pointer" title="تعديل">
+                                        <i class="fa-solid fa-pen-to-square"></i> تعديل
+                                    </button>
+                                    <button type="button" onclick="openConfirmDeleteModal('user', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-500/40 font-bold text-[11px] cursor-pointer" title="حذف">
+                                        <i class="fa-solid fa-trash"></i> حذف
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     `).join('');
                 }
@@ -1217,11 +1310,11 @@
             if (!tbody) return;
 
             if (records.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد بيانات مسجلة على هذا الجهاز حالياً.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">لا توجد بيانات مسجلة على هذا الجهاز حالياً.</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = records.map(r => `
+            tbody.innerHTML = records.map((r, idx) => `
                 <tr class="border-b border-white/10 hover:bg-white/5 text-xs">
                     <td class="p-3 font-mono text-gold-400">${r.ticketId}</td>
                     <td class="p-3 font-bold text-white">${r.fullName}</td>
@@ -1229,8 +1322,194 @@
                     <td class="p-3 font-mono text-slate-300">${r.phoneNumber}</td>
                     <td class="p-3 font-mono text-sky-300">${r.glcId}</td>
                     <td class="p-3 text-slate-400">${r.registeredAt}</td>
+                    <td class="p-3 text-center whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button type="button" onclick="openEditRecordModal('iftar', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 font-bold text-[11px] cursor-pointer" title="تعديل">
+                                <i class="fa-solid fa-pen-to-square"></i> تعديل
+                            </button>
+                            <button type="button" onclick="openConfirmDeleteModal('iftar', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-500/40 font-bold text-[11px] cursor-pointer" title="حذف">
+                                <i class="fa-solid fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </td>
                 </tr>
             `).join('');
+        }
+
+        function openEditRecordModal(type, index) {
+            const currentUser = getCurrentUser();
+            if (!isAdminAccount(currentUser)) return;
+
+            const errorBox = document.getElementById('edit-record-error');
+            if (errorBox) errorBox.classList.add('hidden');
+
+            document.getElementById('edit-record-type').value = type;
+            document.getElementById('edit-record-index').value = index;
+
+            const roleWrapper = document.getElementById('edit-role-wrapper');
+            const nidWrapper = document.getElementById('edit-nid-wrapper');
+            const titleEl = document.getElementById('edit-modal-title');
+
+            if (type === 'user') {
+                const users = getUsersDB();
+                const user = users[index];
+                if (!user) return;
+                if (titleEl) titleEl.innerHTML = '<i class="fa-solid fa-pen-to-square text-gold-400"></i> تعديل بيانات حساب الموقع';
+                roleWrapper.classList.remove('hidden');
+                nidWrapper.classList.add('hidden');
+                document.getElementById('edit-fullName').value = user.fullName || '';
+                document.getElementById('edit-role').value = user.role || 'فني دهانات وديكور';
+                document.getElementById('edit-phone').value = user.phone || '';
+                document.getElementById('edit-glcId').value = user.glcId || '';
+            } else {
+                const records = getRegistrants();
+                const rec = records[index];
+                if (!rec) return;
+                if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-gold-400"></i> تعديل تذكرة (${rec.ticketId})`;
+                roleWrapper.classList.add('hidden');
+                nidWrapper.classList.remove('hidden');
+                document.getElementById('edit-fullName').value = rec.fullName || '';
+                document.getElementById('edit-nationalId').value = rec.nationalId || '';
+                document.getElementById('edit-phone').value = rec.phoneNumber || '';
+                document.getElementById('edit-glcId').value = rec.glcId || '';
+            }
+
+            document.getElementById('edit-record-modal').classList.remove('hidden');
+        }
+
+        function closeEditRecordModal() {
+            const modal = document.getElementById('edit-record-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function handleEditRecordSubmit(e) {
+            e.preventDefault();
+            const currentUser = getCurrentUser();
+            if (!isAdminAccount(currentUser)) return;
+
+            const type = document.getElementById('edit-record-type').value;
+            const index = parseInt(document.getElementById('edit-record-index').value, 10);
+            const fullName = document.getElementById('edit-fullName').value.trim();
+            const phone = document.getElementById('edit-phone').value.trim();
+            const glcId = document.getElementById('edit-glcId').value.trim();
+            const errorBox = document.getElementById('edit-record-error');
+
+            if (errorBox) errorBox.classList.add('hidden');
+
+            if (!fullName || !phone || !glcId) {
+                if (errorBox) {
+                    errorBox.textContent = 'يرجى استكمال جميع الحقول المطلوبة.';
+                    errorBox.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (type === 'user') {
+                const users = getUsersDB();
+                const targetUser = users[index];
+                if (!targetUser) return;
+                const newRole = document.getElementById('edit-role').value;
+
+                if (newRole === 'الإدارة' && targetUser.role !== 'الإدارة') {
+                    const adminsCount = users.filter(u => u.role === 'الإدارة').length;
+                    if (adminsCount >= MAX_ADMIN_ACCOUNTS) {
+                        if (errorBox) {
+                            errorBox.textContent = 'الحد الأقصى لتخصص الإدارة هو 2 حساب فقط.';
+                            errorBox.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                }
+
+                const oldPhone = targetUser.phone;
+                const oldGlcId = targetUser.glcId;
+                targetUser.fullName = fullName;
+                targetUser.role = newRole;
+                targetUser.phone = phone;
+                targetUser.glcId = glcId;
+
+                localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+
+                if (currentUser.phone === oldPhone || currentUser.glcId === oldGlcId) {
+                    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(targetUser));
+                    syncAdminButtonVisibility(targetUser);
+                    const firstName = (targetUser.fullName || 'عضو').split(' ')[0];
+                    const navLabel = document.getElementById('nav-auth-label');
+                    const mobileLabel = document.getElementById('mobile-auth-label');
+                    if (navLabel) navLabel.textContent = firstName;
+                    if (mobileLabel) mobileLabel.textContent = `حسابي (${firstName})`;
+                }
+            } else {
+                const nationalId = document.getElementById('edit-nationalId').value.trim();
+                if (!/^\d{14}$/.test(nationalId)) {
+                    if (errorBox) {
+                        errorBox.textContent = 'يجب أن يتكون الرقم القومي من 14 رقماً صحيحاً.';
+                        errorBox.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                const records = getRegistrants();
+                if (!records[index]) return;
+                records[index].fullName = fullName;
+                records[index].nationalId = nationalId;
+                records[index].phoneNumber = phone;
+                records[index].glcId = glcId;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            }
+
+            renderAdminTable();
+            closeEditRecordModal();
+        }
+
+        let pendingDeleteTarget = null;
+
+        function openConfirmDeleteModal(type, index) {
+            const currentUser = getCurrentUser();
+            if (!isAdminAccount(currentUser)) return;
+
+            pendingDeleteTarget = { type, index };
+            const descEl = document.getElementById('delete-confirm-desc');
+            if (descEl) {
+                descEl.textContent = type === 'user'
+                    ? 'هل أنت متأكد من حذف هذا الحساب من سجل الموقع؟'
+                    : 'هل أنت متأكد من حذف تذكرة التسجيل هذه من كشف الإفطار الرمضاني؟';
+            }
+            document.getElementById('confirm-delete-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmDeleteModal() {
+            pendingDeleteTarget = null;
+            const modal = document.getElementById('confirm-delete-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function executeConfirmedDelete() {
+            const currentUser = getCurrentUser();
+            if (!isAdminAccount(currentUser) || !pendingDeleteTarget) return;
+
+            const { type, index } = pendingDeleteTarget;
+
+            if (type === 'user') {
+                const users = getUsersDB();
+                const deletedUser = users[index];
+                users.splice(index, 1);
+                localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+
+                if (deletedUser && (currentUser.phone === deletedUser.phone || currentUser.glcId === deletedUser.glcId)) {
+                    closeConfirmDeleteModal();
+                    closeAdminModal();
+                    logoutUser();
+                    return;
+                }
+            } else {
+                const records = getRegistrants();
+                records.splice(index, 1);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            }
+
+            renderAdminTable();
+            closeConfirmDeleteModal();
         }
 
         function exportRegistrantsToCSV() {
@@ -1315,6 +1594,12 @@
 
             const iftarForm = document.getElementById('iftar-registration-form');
             if (iftarForm) iftarForm.addEventListener('submit', handleIftarRegistration);
+
+            const editRecordForm = document.getElementById('edit-record-form');
+            if (editRecordForm) editRecordForm.addEventListener('submit', handleEditRecordSubmit);
+
+            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+            if (confirmDeleteBtn) confirmDeleteBtn.addEventListener('click', executeConfirmedDelete);
 
             const searchInput = document.getElementById('management-search');
             if (searchInput) {
