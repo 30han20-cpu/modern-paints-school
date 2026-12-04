@@ -758,6 +758,55 @@
                                 </div>
                             </div>
 
+                            <!-- سياسة التسجيل وشروط حضور الملتقى الرمضاني 2027 -->
+                            <div class="rounded-2xl bg-navy-950/90 border border-gold-500/30 p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-gold-300">
+                                        <i class="fa-solid fa-file-contract text-gold-400"></i>
+                                        <span>سياسة التسجيل وشروط حضور الملتقى الرمضاني 2027</span>
+                                    </div>
+                                    <button type="button" onclick="toggleIftarTermsDetails()" class="px-3 py-1.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/30 text-gold-300 text-[11px] font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shrink-0">
+                                        <span id="iftar-terms-toggle-text">عرض التفاصيل</span>
+                                        <i id="iftar-terms-toggle-icon" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                                    </button>
+                                </div>
+
+                                <!-- تفاصيل الشروط والأحكام الكاملة -->
+                                <div id="iftar-terms-details" class="hidden pt-3 border-t border-white/10 space-y-2.5 text-xs text-slate-300 leading-relaxed max-h-64 overflow-y-auto pl-1">
+                                    <div class="font-black text-white text-sm">
+                                        شروط وأحكام التسجيل والحضور<br>
+                                        <span class="text-gold-400 text-xs font-extrabold">إفطار رمضان 2027 – Modern Paints School</span>
+                                    </div>
+                                    <p class="text-slate-400">
+                                        حرصًا على تنظيم فعالية الإفطار الرمضاني وضمان توفير تجربة مميزة لجميع الحضور، يرجى قراءة الشروط التالية والموافقة عليها قبل إتمام التسجيل:
+                                    </p>
+                                    <ol class="list-decimal pr-5 space-y-1.5 text-slate-200">
+                                        <li>يجب إتمام التسجيل الإلكتروني وإدخال جميع البيانات المطلوبة بصورة صحيحة.</li>
+                                        <li>التسجيل شخصي، ولا يجوز التنازل عن الدعوة أو تحويلها إلى شخص آخر دون موافقة الإدارة.</li>
+                                        <li>يحق للإدارة التحقق من هوية المسجل ومطابقة بياناته عند الدخول.</li>
+                                        <li>يُمنع اصطحاب الأطفال دون سن 17 عامًا للمشاركة في فعاليات الإفطار. وفي حالة حضور ولي الأمر بصحبة طفل دون هذا السن، يُسمح لولي الأمر بالدخول، مع عدم أحقية الطفل في استلام الهدية المخصصة للحضور أو المشاركة في أي تجمعات أو فعاليات أخرى خاصة بالإفطار المدرسي.</li>
+                                        <li>يجب الالتزام بمواعيد الحضور المحددة من اللجنة المنظمة.</li>
+                                        <li>الهدايا المخصصة للحضور تُسلّم وفقًا لقواعد الاستحقاق التي تحددها الإدارة، ولا يجوز المطالبة بها نيابة عن شخص آخر.</li>
+                                        <li>يلتزم جميع الحضور بالتعليمات التنظيمية والآداب العامة واحترام اللجنة المنظمة وجميع المشاركين.</li>
+                                        <li>لا يُعد التسجيل الإلكتروني قبولًا نهائيًا، إلا بعد مراجعة البيانات واعتمادها من الإدارة المنظمة.</li>
+                                        <li>تحتفظ الإدارة بحق اتخاذ الإجراءات التنظيمية اللازمة في حالة مخالفة شروط الحضور.</li>
+                                        <li>تخضع الفعالية للتعليمات النهائية الصادرة عن اللجنة المنظمة.</li>
+                                    </ol>
+                                    <div class="p-2.5 rounded-xl bg-gold-500/10 border border-gold-400/25 text-gold-200 font-bold">
+                                        بإتمام التسجيل، أقر بأنني قرأت جميع الشروط والأحكام السابقة، وأوافق عليها وأتعهد بالالتزام بها.<br>
+                                        <span class="text-slate-300 font-normal">شكرًا لتعاونكم، ونتمنى لكم إفطارًا رمضانيًا مميزًا.</span>
+                                    </div>
+                                </div>
+
+                                <!-- موافقة إلزامية واحدة على الشروط كاملة -->
+                                <label for="iftar-terms-agree" class="flex items-start gap-2.5 pt-2 border-t border-white/10 cursor-pointer select-none">
+                                    <input type="checkbox" id="iftar-terms-agree" required class="mt-0.5 w-4 h-4 accent-gold-500 rounded cursor-pointer shrink-0">
+                                    <span class="text-xs font-bold text-slate-200 leading-relaxed">
+                                        بإتمام التسجيل، أقر بأنني قرأت جميع الشروط والأحكام السابقة، وأوافق عليها وأتعهد بالالتزام بها. <span class="text-rose-400">*</span>
+                                    </span>
+                                </label>
+                            </div>
+
                             <div id="form-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold"></div>
 
                             <button type="submit" id="submit-iftar-btn" class="w-full gold-gradient-bg text-navy-950 font-black py-4 rounded-2xl text-sm sm:text-base shadow-gold hover:brightness-110 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
@@ -1898,14 +1947,13 @@
                         ${item.number}
                     </div>
                     <div class="min-w-0">
-                        <div class="text-xs sm:text-sm font-extrabold text-white truncate">${item.name}</div>
-                        <div class="text-[11px] text-slate-400">عضو إدارة المدرسة</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(item.name)}</div>
+                        <div class="text-[11px] text-slate-400 font-semibold">عضو إدارة المدرسة</div>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Ramadan Iftar 2027 Registration & QR Generation
         function getRegistrants() {
             try {
                 return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -1914,19 +1962,29 @@
             }
         }
 
-        function generateQRCode(qrPayload) {
+        function generateQRCode(text) {
             const canvas = document.getElementById('qrcode-canvas');
             if (!canvas) return;
             if (typeof QRious !== 'undefined') {
                 new QRious({
                     element: canvas,
-                    value: qrPayload,
-                    size: 190,
-                    level: 'M',
+                    value: text,
+                    size: 180,
                     background: '#ffffff',
-                    foreground: '#070b14'
+                    foreground: '#070b14',
+                    level: 'M'
                 });
             }
+        }
+
+        function toggleIftarTermsDetails() {
+            const details = document.getElementById('iftar-terms-details');
+            const textEl = document.getElementById('iftar-terms-toggle-text');
+            const iconEl = document.getElementById('iftar-terms-toggle-icon');
+            if (!details) return;
+            const isHidden = details.classList.toggle('hidden');
+            if (textEl) textEl.textContent = isHidden ? 'عرض التفاصيل' : 'إخفاء التفاصيل';
+            if (iconEl) iconEl.classList.toggle('rotate-180', !isHidden);
         }
 
         async function handleIftarRegistration(e) {
@@ -1938,6 +1996,7 @@
             const nationalId = document.getElementById('national-id').value.trim();
             const phone = document.getElementById('phone-number').value.trim();
             const glcId = document.getElementById('glc-id').value.trim();
+            const termsAgreed = document.getElementById('iftar-terms-agree')?.checked;
 
             if (fullName.split(/\s+/).filter(Boolean).length < 3) {
                 errorBox.textContent = 'يرجى إدخال الاسم الرباعي كاملاً.';
@@ -1956,6 +2015,11 @@
             }
             if (glcId.length < 2) {
                 errorBox.textContent = 'يرجى إدخال ID GLC بشكل صحيح.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            if (!termsAgreed) {
+                errorBox.textContent = 'يجب الموافقة على سياسة التسجيل وشروط حضور الملتقى الرمضاني 2027 قبل إتمام التسجيل.';
                 errorBox.classList.remove('hidden');
                 return;
             }
@@ -1996,6 +2060,7 @@
                         'الرقم_القومي': nationalId,
                         'رقم_الهاتف': phone,
                         'ID_GLC': glcId,
+                        'الموافقة_على_الشروط': 'نعم - تم الإقرار والموافقة على جميع البنود (1-10)',
                         'وقت_التسجيل': createdAt
                     })
                 });
