@@ -824,88 +824,207 @@
                             </div>
                             <h3 class="text-xl font-extrabold text-white">بطاقة الدعوة ورمز QR ستظهر هنا</h3>
                             <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
-                                بمجرد إرسال استمارة التسجيل، سيتم توليد رمز <strong class="text-gold-400">QR Code</strong> يحتوي على بياناتك (الاسم الرباعي، الرقم القومي، رقم الهاتف، و ID GLC) مع إمكانية تحميله أو طباعته.
+                                بمجرد إرسال استمارة التسجيل، سيتم توليد بطاقة الدعوة الرمضانية الفاخرة المزودة برمز <strong class="text-gold-400">QR Code</strong> وكود الحجز التسلسلي الخاص بك مع إمكانية تحميلها أو طباعتها.
                             </p>
                         </div>
 
-                        <div id="printable-ticket" class="hidden bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-card border-2 border-gold-500 relative overflow-hidden">
-                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-dashed border-slate-200">
-                                <div>
-                                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">
-                                        دعوة رسمية • الإفطار الرمضاني 2027
-                                    </span>
-                                    <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1.5">
+                        <!-- Luxury Ramadan Iftar 2027 Ticket Design -->
+                        <div id="printable-ticket" class="hidden rounded-[28px] overflow-hidden shadow-2xl border-[3px] border-[#d4af37] bg-[#071329] text-slate-900 relative">
+                            <!-- Top Night Sky Ramadan Header -->
+                            <div class="relative px-5 pt-5 pb-6 text-white overflow-hidden" style="background: radial-gradient(circle at 75% 20%, rgba(250, 204, 21, 0.25) 0%, transparent 45%), linear-gradient(180deg, #07142b 0%, #0d2347 100%);">
+                                <!-- Decorative Corner Lanterns & Stars -->
+                                <div class="flex items-start justify-between gap-3 relative z-10">
+                                    <!-- Right Side: Ramadan Kareem + Crescent -->
+                                    <div class="text-right">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-2xl sm:text-3xl font-black tracking-tight" style="background: linear-gradient(180deg, #fef08a 0%, #eab308 60%, #b45309 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                                رمضان كريم
+                                            </span>
+                                            <i class="fa-solid fa-moon text-amber-300 text-xl sm:text-2xl drop-shadow"></i>
+                                        </div>
+                                        <div class="text-amber-300 font-extrabold italic text-sm sm:text-base tracking-wide -mt-0.5" dir="ltr">
+                                            Ramadan Iftar 2027
+                                        </div>
+                                    </div>
+
+                                    <!-- Left Side: Modern Paints School Emblem -->
+                                    <div class="flex items-center gap-2.5 bg-white/10 backdrop-blur-sm px-3 py-2 rounded-2xl border border-amber-300/30">
+                                        <div class="text-left leading-tight" dir="ltr">
+                                            <div class="text-[11px] sm:text-xs font-black text-white">Modern</div>
+                                            <div class="text-[11px] sm:text-xs font-black text-amber-300">Paints</div>
+                                            <div class="text-[11px] sm:text-xs font-black text-white">School</div>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl gold-gradient-bg text-[#07142b] flex items-center justify-center text-base font-black shadow">
+                                            <i class="fa-solid fa-book-open-reader"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hanging Lanterns Accents -->
+                                <div class="flex items-center justify-between px-4 mt-2 text-amber-300/90 text-sm">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-mosque text-amber-400/80 text-lg"></i>
+                                        <span class="text-[11px] text-amber-200/80 font-bold">✦ ✦ ✦</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-[11px] text-amber-200/80 font-bold">✦ ✦</span>
+                                        <i class="fa-solid fa-kaaba text-amber-400/70 text-base"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Center Royal Nameplate Banner -->
+                                <div class="mt-3 mx-auto max-w-md rounded-2xl bg-[#071329]/95 border-2 border-[#d4af37] px-4 py-2 text-center shadow-lg relative z-10">
+                                    <div class="text-sm sm:text-base font-black text-white leading-snug">
                                         مدرسة الدهانات والديكورات الحديثة
-                                    </h3>
-                                    <p class="text-xs text-slate-600 font-bold">
-                                        برعاية GLC Paints • الوكيل الإعلاني MP Define
-                                    </p>
-                                </div>
-                                <div class="text-left">
-                                    <div class="text-[11px] text-slate-500 font-bold">رقم التذكرة</div>
-                                    <div id="ticket-id" class="text-sm font-black text-amber-700 font-mono">GLC-2027-0000</div>
+                                    </div>
+                                    <div class="text-[11px] sm:text-xs font-extrabold text-amber-300 tracking-wide" dir="ltr">
+                                        Modern Paints School
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="grid sm:grid-cols-12 gap-6 items-center py-6">
-                                <div class="sm:col-span-7 space-y-3 text-sm">
-                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                                        <div class="text-[11px] text-slate-500 font-bold">الاسم الرباعي</div>
-                                        <div id="ticket-name" class="font-black text-slate-900 text-base mt-0.5">—</div>
-                                    </div>
-                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                                        <div class="text-[11px] text-slate-500 font-bold">الرقم القومي</div>
-                                        <div id="ticket-nid" class="font-extrabold text-slate-900 font-mono mt-0.5" dir="ltr">—</div>
-                                    </div>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                                            <div class="text-[11px] text-slate-500 font-bold">رقم الهاتف</div>
-                                            <div id="ticket-phone" class="font-extrabold text-slate-900 font-mono mt-0.5" dir="ltr">—</div>
+                            <!-- Cream & Gold Main Body -->
+                            <div class="px-4 sm:px-6 py-5 space-y-4 relative" style="background: linear-gradient(180deg, #fdf8ec 0%, #f7eed8 100%);">
+                                <span id="ticket-id" class="hidden">1000</span>
+
+                                <div class="grid sm:grid-cols-12 gap-4 items-stretch">
+                                    <!-- Right Column (7 cols): Personal & GLC Data Cards -->
+                                    <div class="sm:col-span-7 flex flex-col justify-between gap-2.5">
+                                        <!-- Full Name Card -->
+                                        <div class="rounded-2xl bg-[#fbf6ea] border border-[#d4af37]/70 px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-sm">
+                                            <div class="min-w-0 flex-1">
+                                                <div class="text-[11px] font-extrabold text-[#9a7316]">الإسم الرباعي</div>
+                                                <div id="ticket-name" class="text-sm sm:text-base font-black text-[#091834] truncate mt-0.5">—</div>
+                                            </div>
+                                            <div class="w-10 h-10 rounded-full bg-[#091834] border-2 border-[#d4af37] text-amber-300 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-user text-sm"></i>
+                                            </div>
                                         </div>
-                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                                            <div class="text-[11px] text-slate-500 font-bold">ID GLC</div>
-                                            <div id="ticket-glcid" class="font-extrabold text-slate-900 font-mono mt-0.5 truncate" dir="ltr">—</div>
+
+                                        <!-- National ID Card -->
+                                        <div class="rounded-2xl bg-[#fbf6ea] border border-[#d4af37]/70 px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-sm">
+                                            <div class="min-w-0 flex-1">
+                                                <div class="text-[11px] font-extrabold text-[#9a7316]">الرقم القومي</div>
+                                                <div id="ticket-nid" class="text-sm sm:text-base font-black text-[#091834] font-mono tracking-wider mt-0.5" dir="ltr">—</div>
+                                            </div>
+                                            <div class="w-10 h-10 rounded-full bg-[#091834] border-2 border-[#d4af37] text-amber-300 flex items-center justify-center shrink-0">
+                                                <i class="fa-solid fa-id-card text-sm"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- Bottom Sub-row: GLC Sponsor ID & Phone Number -->
+                                        <div class="grid grid-cols-2 gap-2.5">
+                                            <!-- Phone Card -->
+                                            <div class="rounded-2xl bg-[#fbf6ea] border border-[#d4af37]/70 px-3 py-2.5 flex flex-col justify-between shadow-sm">
+                                                <div class="flex items-center justify-between gap-1">
+                                                    <span class="text-[11px] font-extrabold text-[#9a7316]">رقم الهاتف</span>
+                                                    <span class="w-7 h-7 rounded-full bg-[#091834] border border-[#d4af37] text-amber-300 flex items-center justify-center text-xs shrink-0">
+                                                        <i class="fa-solid fa-phone"></i>
+                                                    </span>
+                                                </div>
+                                                <div id="ticket-phone" class="text-xs sm:text-sm font-black text-[#091834] font-mono mt-1.5" dir="ltr">—</div>
+                                            </div>
+
+                                            <!-- GLC Official Sponsor + ID GLC Card -->
+                                            <div class="rounded-2xl bg-[#fbf6ea] border border-[#d4af37]/70 px-3 py-2.5 flex flex-col justify-between shadow-sm">
+                                                <div class="flex items-center justify-between gap-1">
+                                                    <div>
+                                                        <div class="text-[10px] font-extrabold text-[#9a7316]">الراعي الرسمي</div>
+                                                        <div class="text-xs font-black text-rose-600 leading-none mt-0.5" dir="ltr">GLC</div>
+                                                    </div>
+                                                    <span class="w-7 h-7 rounded-full bg-[#091834] border border-[#d4af37] text-white font-black text-[9px] flex items-center justify-center shrink-0" dir="ltr">
+                                                        GLC
+                                                    </span>
+                                                </div>
+                                                <div id="ticket-glcid" class="text-xs sm:text-sm font-black text-[#091834] font-mono mt-1.5 truncate" dir="ltr">—</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Left Column (5 cols): QR Entry Pass Box -->
+                                    <div class="sm:col-span-5 rounded-2xl bg-white border-2 border-[#d4af37] overflow-hidden shadow-md flex flex-col justify-between">
+                                        <!-- Top Navy Header -->
+                                        <div class="bg-[#091834] text-white py-2 px-3 text-center text-xs font-black flex items-center justify-center gap-1.5 border-b border-[#d4af37]">
+                                            <i class="fa-solid fa-qrcode text-amber-300"></i>
+                                            <span>رمز الدخول الخاص بك</span>
+                                        </div>
+
+                                        <!-- QR Code with Corner Frame Brackets -->
+                                        <div class="p-3 flex flex-col items-center justify-center flex-1">
+                                            <div id="qrcode-container" class="relative p-2 bg-white rounded-xl">
+                                                <span class="absolute top-0 right-0 w-3.5 h-3.5 border-t-[3px] border-r-[3px] border-[#d4af37] rounded-tr"></span>
+                                                <span class="absolute top-0 left-0 w-3.5 h-3.5 border-t-[3px] border-l-[3px] border-[#d4af37] rounded-tl"></span>
+                                                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-[3px] border-r-[3px] border-[#d4af37] rounded-br"></span>
+                                                <span class="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-[3px] border-l-[3px] border-[#d4af37] rounded-bl"></span>
+                                                <canvas id="qrcode-canvas"></canvas>
+                                            </div>
+
+                                            <!-- Name Pill & Booking Code Pill Below QR -->
+                                            <div class="w-full mt-2.5 space-y-1.5 text-center">
+                                                <div class="w-full py-1 px-2.5 rounded-full gold-gradient-bg border border-[#b45309]/40 text-[#091834] text-[11px] font-black flex items-center justify-center gap-1.5 shadow-sm">
+                                                    <i class="fa-solid fa-user text-[10px]"></i>
+                                                    <span id="qr-caption-name" class="truncate">—</span>
+                                                </div>
+                                                <div class="w-full py-1 px-2.5 rounded-full bg-[#091834] border border-[#d4af37] text-amber-300 text-xs font-black font-mono shadow-sm">
+                                                    كود الحجز : <span id="qr-caption-serial" class="text-white">1000</span>
+                                                </div>
+                                                <div class="text-[10px] text-slate-600 font-bold flex items-center justify-center gap-1 pt-0.5">
+                                                    <i class="fa-solid fa-circle-info text-[#091834]"></i>
+                                                    <span>امسح الرمز للتحقق من بيانات الحضور</span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="sm:col-span-5 flex flex-col items-center justify-center bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                                    <div id="qrcode-container" class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-center">
-                                        <canvas id="qrcode-canvas"></canvas>
+                                <!-- Green Approval Banner -->
+                                <div id="sync-status-banner" class="rounded-2xl px-4 py-3 text-white flex items-center gap-3 shadow-md border border-amber-300/60" style="background: linear-gradient(90deg, #0d4a1e 0%, #156b2c 50%, #0d4a1e 100%);">
+                                    <div class="w-9 h-9 rounded-full bg-emerald-400 border-2 border-amber-300 text-[#072910] flex items-center justify-center text-base font-black shrink-0 shadow">
+                                        <i class="fa-solid fa-check"></i>
                                     </div>
-                                    <div class="mt-2.5 text-center space-y-0.5 w-full">
-                                        <div id="qr-caption-name" class="text-xs font-black text-slate-900 truncate">—</div>
-                                        <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-black text-amber-900 font-mono">
-                                            كود الحجز: <span id="qr-caption-serial">1000</span>
-                                        </div>
+                                    <div class="text-xs sm:text-sm font-extrabold leading-snug">
+                                        <div id="sync-status-text">تم اعتماد حجزك برقم (1000) وتأكيده على الحضور بنجاح</div>
+                                        <div class="text-[11px] text-amber-200 font-bold">نشكركم على تسجيلكم في إفطار رمضان 2027</div>
                                     </div>
-                                    <span class="text-[10px] text-slate-500 font-bold mt-2 text-center">
-                                        امسح الرمز للتحقق من بيانات الحضور
-                                    </span>
                                 </div>
-                            </div>
 
-                            <!-- Cloud Delivery Status Banner -->
-                            <div id="sync-status-banner" class="no-print mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center justify-between gap-2">
-                                <span id="sync-status-text">تم حفظ بياناتك وإرسالها إلى النظام بنجاح.</span>
-                                <i class="fa-solid fa-cloud-check text-emerald-600 text-base shrink-0"></i>
-                            </div>
+                                <!-- Bottom Sponsors & Ramadan Slogan Footer -->
+                                <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-center">
+                                    <!-- Right: GLC Sponsor -->
+                                    <div class="px-3 py-1.5 rounded-xl bg-white/80 border border-[#d4af37]/50">
+                                        <div class="text-[10px] font-extrabold text-slate-600">برعاية</div>
+                                        <div class="text-sm sm:text-base font-black text-rose-600 tracking-tight leading-none" dir="ltr">GLC</div>
+                                    </div>
 
-                            <div class="no-print flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-slate-200">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <button onclick="downloadQRCode()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer">
-                                        <i class="fa-solid fa-download"></i>
-                                        <span>تحميل QR</span>
+                                    <!-- Center Slogan Pill -->
+                                    <div class="px-4 py-2 rounded-full bg-[#091834] border-2 border-[#d4af37] text-amber-300 text-xs sm:text-sm font-black shadow">
+                                        معاً .. نصنع أجمل لحظات رمضان
+                                    </div>
+
+                                    <!-- Left: MP Define Agency -->
+                                    <div class="px-3 py-1.5 rounded-xl bg-white/80 border border-[#d4af37]/50">
+                                        <div class="text-[10px] font-extrabold text-slate-600">الوكيل الإعلاني</div>
+                                        <div class="text-xs sm:text-sm font-black text-[#091834] italic leading-none" dir="ltr">MP Define</div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons (No-Print) -->
+                                <div class="no-print flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-[#d4af37]/40">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button onclick="downloadQRCode()" class="px-4 py-2.5 rounded-xl gold-gradient-bg text-[#091834] text-xs font-black flex items-center gap-1.5 shadow hover:brightness-105 transition-all cursor-pointer">
+                                            <i class="fa-solid fa-download"></i>
+                                            <span>تحميل QR</span>
+                                        </button>
+                                        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-[#091834] hover:bg-[#11264d] text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+                                            <i class="fa-solid fa-print text-amber-300"></i>
+                                            <span>طباعة التذكرة</span>
+                                        </button>
+                                    </div>
+                                    <button onclick="resetRegistrationForm()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-user-plus"></i>
+                                        <span>تسجيل شخص آخر</span>
                                     </button>
-                                    <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
-                                        <i class="fa-solid fa-print"></i>
-                                        <span>طباعة التذكرة</span>
-                                    </button>
                                 </div>
-                                <button onclick="resetRegistrationForm()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
-                                    <i class="fa-solid fa-user-plus"></i>
-                                    <span>تسجيل شخص آخر</span>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -2186,8 +2305,8 @@
                 const bannerText = document.getElementById('sync-status-text');
                 if (bannerText) {
                     bannerText.textContent = serverCheck.serverOk
-                        ? `تم اعتماد حجزك برقم (${confirmedCode}) وتأكيده على الخادم بنجاح.`
-                        : `تم اعتماد حجزك برقم (${confirmedCode}) وحفظ تذكرتك بنجاح.`;
+                        ? `تم اعتماد حجزك برقم (${confirmedCode}) وتأكيده على الحضور بنجاح`
+                        : `تم اعتماد حجزك برقم (${confirmedCode}) وحفظ تذكرتك بنجاح`;
                 }
 
                 showToastMessage(`تم اعتماد تسجيلك بنجاح! كود الحجز الخاص بك: ${confirmedCode}`);
