@@ -133,6 +133,7 @@
                         <option value="مهندس ديكور">مهندس ديكور</option>
                         <option value="مقاول تشطيبات">مقاول تشطيبات</option>
                         <option value="تاجر / موزع معتمد">تاجر / موزع معتمد</option>
+                        <option value="الإدارة">الإدارة (حد أقصى 2 حساب)</option>
                         <option value="شركة GLC">شركة GLC (إدارة - حساب واحد فقط)</option>
                         <option value="شركة MP Define">شركة MP Define (إدارة - حساب واحد فقط)</option>
                     </select>
@@ -797,6 +798,7 @@
         const IFTAR_REG_KEY = 'modern_paints_iftar_2027_v3';
         const MAX_IFTAR_CAPACITY = 200;
         const STARTING_BOOKING_CODE = 1000;
+        const MAX_GENERAL_ADMIN_ACCOUNTS = 2;
 
         let generatedCompanyOTP = null;
         let otpTargetEmail = '';
@@ -865,11 +867,11 @@
             }
         }
 
-        // Toggle Fields Based on Role Selection (GLC / MP Define vs Standard Members)
+        // Toggle Fields Based on Role Selection (GLC / MP Define / الإدارة vs Standard Members)
         function handleRoleChange() {
             hideAuthAlert();
             const role = document.getElementById('signup_role').value;
-            const isCompanyAdmin = (role === 'شركة GLC' || role === 'شركة MP Define');
+            const isAdminRole = (role === 'شركة GLC' || role === 'شركة MP Define' || role === 'الإدارة');
 
             const stdFields = document.getElementById('standard-signup-fields');
             const stdPass = document.getElementById('standard-password-field');
@@ -881,7 +883,7 @@
             const passInput = document.getElementById('signup_password');
             const emailInput = document.getElementById('signup_company_email');
 
-            if (isCompanyAdmin) {
+            if (isAdminRole) {
                 stdFields.classList.add('hidden');
                 stdPass.classList.add('hidden');
                 companyOtp.classList.remove('hidden');
@@ -929,7 +931,7 @@
             localStorage.setItem(IFTAR_REG_KEY, JSON.stringify(list));
         }
 
-        // Send Real OTP Email for GLC or MP Define Admin Account
+        // Send Real OTP Email for GLC, MP Define, or الإدارة Admin Account
         async function sendCompanyOTP() {
             const role = document.getElementById('signup_role').value;
             const glcId = document.getElementById('signup_glcid').value.trim();
@@ -944,12 +946,20 @@
                 return;
             }
 
-            // Enforce single account limit per company
+            // Enforce account limits per role
             const users = getUsersDB();
-            const alreadyRegistered = users.some(u => u.role === role);
-            if (alreadyRegistered) {
-                showAuthAlert(`عذراً، تم إنشاء حساب (${role}) مسبقاً. مسموح بحساب واحد فقط لكل شركة.`);
-                return;
+            if (role === 'الإدارة') {
+                const adminCount = users.filter(u => u.role === 'الإدارة').length;
+                if (adminCount >= MAX_GENERAL_ADMIN_ACCOUNTS) {
+                    showAuthAlert(`عذراً، تم الوصول للحد الأقصى لتسجيل حسابات (${role}) وهو ${MAX_GENERAL_ADMIN_ACCOUNTS} حسابات فقط.`);
+                    return;
+                }
+            } else {
+                const alreadyRegistered = users.some(u => u.role === role);
+                if (alreadyRegistered) {
+                    showAuthAlert(`عذراً، تم إنشاء حساب (${role}) مسبقاً. مسموح بحساب واحد فقط لكل شركة.`);
+                    return;
+                }
             }
 
             const btn = document.getElementById('send-otp-btn');
@@ -989,7 +999,7 @@
 
             const role = document.getElementById('signup_role').value;
             const glcId = document.getElementById('signup_glcid').value.trim();
-            const isCompanyAdmin = (role === 'شركة GLC' || role === 'شركة MP Define');
+            const isAdminRole = (role === 'شركة GLC' || role === 'شركة MP Define' || role === 'الإدارة');
             const users = getUsersDB();
 
             if (!glcId) {
@@ -997,9 +1007,14 @@
                 return;
             }
 
-            if (isCompanyAdmin) {
-                // Only 1 account allowed for GLC and 1 for MP Define
-                if (users.some(u => u.role === role)) {
+            if (isAdminRole) {
+                if (role === 'الإدارة') {
+                    const adminCount = users.filter(u => u.role === 'الإدارة').length;
+                    if (adminCount >= MAX_GENERAL_ADMIN_ACCOUNTS) {
+                        showAuthAlert(`عذراً، مسموح بتسجيل ${MAX_GENERAL_ADMIN_ACCOUNTS} حسابات فقط لتخصص (${role}).`);
+                        return;
+                    }
+                } else if (users.some(u => u.role === role)) {
                     showAuthAlert(`عذراً، مسموح بإنشاء حساب واحد فقط لـ (${role}) وقد تم تسجيله بالفعل.`);
                     return;
                 }
@@ -1016,8 +1031,12 @@
                     return;
                 }
 
+                const adminSerial = role === 'الإدارة'
+                    ? `الإدارة (${users.filter(u => u.role === 'الإدارة').length + 1})`
+                    : role;
+
                 const adminUser = {
-                    name: role,
+                    name: adminSerial,
                     role: role,
                     glcId: glcId,
                     email: email,
@@ -1030,7 +1049,7 @@
                 users.push(adminUser);
                 saveUsersDB(users);
                 enterMainApp(adminUser);
-                showToastMessage(`تم تفعيل حساب الإدارة (${role}) بنجاح!`);
+                showToastMessage(`تم تفعيل حساب (${role}) بنجاح!`);
                 return;
             }
 
@@ -1116,9 +1135,9 @@
             document.getElementById('profile-modal-role').textContent = user.role;
             document.getElementById('profile-modal-glc').textContent = `ID GLC: ${user.glcId}`;
 
-            // Show Admin Roster Button ONLY for GLC or MP Define
+            // Show Admin Roster Button ONLY for الإدارة, GLC, or MP Define
             const adminBtn = document.getElementById('nav-admin-roster-btn');
-            if (user.isAdmin || user.role === 'شركة GLC' || user.role === 'شركة MP Define') {
+            if (user.isAdmin || user.role === 'الإدارة' || user.role === 'شركة GLC' || user.role === 'شركة MP Define') {
                 adminBtn.classList.remove('hidden');
                 adminBtn.classList.add('flex');
             } else {
