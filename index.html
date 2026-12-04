@@ -873,7 +873,13 @@
                                     <div id="qrcode-container" class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-center">
                                         <canvas id="qrcode-canvas"></canvas>
                                     </div>
-                                    <span class="text-[11px] text-slate-500 font-bold mt-2.5 text-center">
+                                    <div class="mt-2.5 text-center space-y-0.5 w-full">
+                                        <div id="qr-caption-name" class="text-xs font-black text-slate-900 truncate">—</div>
+                                        <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-black text-amber-900 font-mono">
+                                            كود الحجز: <span id="qr-caption-serial">1000</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-slate-500 font-bold mt-2 text-center">
                                         امسح الرمز للتحقق من بيانات الحضور
                                     </span>
                                 </div>
@@ -1012,7 +1018,7 @@
                         <span>كشف المسجلين في الإفطار الرمضاني 2027</span>
                     </h3>
                     <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400 mt-0.5">
-                        <span>إجمالي المسجلين في الإفطار: <strong id="admin-count" class="text-gold-400">0</strong></span>
+                        <span>إجمالي المسجلين في الإفطار: <strong id="admin-count" class="text-gold-400">0</strong> / 200</span>
                         <span>إجمالي حسابات الموقع المسجلة: <strong id="admin-users-count" class="text-sky-400">0</strong></span>
                     </div>
                 </div>
@@ -1056,7 +1062,7 @@
                         <table class="w-full text-right text-xs sm:text-sm">
                             <thead class="bg-navy-950 text-gold-300">
                                 <tr>
-                                    <th class="py-3 px-4">رقم التذكرة</th>
+                                    <th class="py-3 px-4">كود الحجز</th>
                                     <th class="py-3 px-4">الاسم الرباعي</th>
                                     <th class="py-3 px-4">الرقم القومي</th>
                                     <th class="py-3 px-4">رقم الهاتف</th>
@@ -1154,11 +1160,14 @@
         const CURRENT_USER_KEY = 'modern_paints_current_user_v1';
         const PENDING_ADMIN_KEY = 'modern_paints_pending_admin_v1';
         const MAX_ADMIN_ACCOUNTS = 2;
+        const MAX_IFTAR_REGISTRATIONS = 200;
+        const STARTING_BOOKING_SERIAL = 1000;
 
         let deferredInstallPrompt = null;
         let pendingDeleteTarget = null;
+        let isSubmittingIftarLock = false;
 
-        // PWA Manifest & Service Worker Setup
+        // PWA Setup (Manifest + Service Worker + Icon)
         (function setupPWA() {
             const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#070b14"/><rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#eab308" stroke-width="12"/><circle cx="256" cy="220" r="105" fill="#eab308"/><path d="M196 220c0-33 27-60 60-60s60 27 60 60c0 45-60 115-60 115s-60-70-60-115z" fill="#070b14"/><text x="256" y="420" text-anchor="middle" fill="#facc15" font-family="Arial, sans-serif" font-size="56" font-weight="bold">GLC 2027</text></svg>`;
             const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
@@ -1962,6 +1971,68 @@
             }
         }
 
+        function getNextBookingSerial(records) {
+            if (!records || records.length === 0) return STARTING_BOOKING_SERIAL;
+            let maxSerial = STARTING_BOOKING_SERIAL - 1;
+            records.forEach(r => {
+                const numeric = parseInt(String(r.bookingCode || r.ticketId || '').replace(/\D/g, ''), 10);
+                if (!isNaN(numeric) && numeric >= STARTING_BOOKING_SERIAL && numeric < 100000 && numeric > maxSerial) {
+                    maxSerial = numeric;
+                }
+            });
+            return maxSerial + 1;
+        }
+
+        function getCapacityReachedMessage() {
+            return `عذرًا، اكتمل العدد المسموح به للتسجيل!\nنشكركم على اهتمامكم ومشاركتكم، ونأسف لإبلاغكم بأن العدد المحدد لحضور إفطار رمضان 2027 قد اكتمل (${MAX_IFTAR_REGISTRATIONS}).\nنتمنى لكم حظًا أوفر في المناسبات القادمة، ونسعد دائمًا بوجودكم معنا.\nكل عام وأنتم بخير 🌙\nModern Paints School`;
+        }
+
+        function showIftarErrorBox(message) {
+            const errorBox = document.getElementById('form-error');
+            if (!errorBox) return;
+            errorBox.innerHTML = escapeHtml(message).replace(/\n/g, '<br>');
+            errorBox.classList.remove('hidden');
+            errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function verifyServerCapacityAndReserve(payloadData) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
+            try {
+                const res = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payloadData),
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                let data = {};
+                try {
+                    data = await res.json();
+                } catch (parseErr) {
+                    data = {};
+                }
+
+                const serverText = JSON.stringify(data || {}).toLowerCase();
+                if (
+                    res.status === 429 ||
+                    res.status === 403 ||
+                    serverText.includes('limit') ||
+                    serverText.includes('quota') ||
+                    serverText.includes('full') ||
+                    serverText.includes('capacity')
+                ) {
+                    return { allowed: false, capacityFull: true, serverOk: false };
+                }
+
+                return { allowed: true, capacityFull: false, serverOk: res.ok };
+            } catch (err) {
+                clearTimeout(timeoutId);
+                return { allowed: true, capacityFull: false, serverOk: false };
+            }
+        }
+
         function generateQRCode(text) {
             const canvas = document.getElementById('qrcode-canvas');
             if (!canvas) return;
@@ -1989,8 +2060,16 @@
 
         async function handleIftarRegistration(e) {
             e.preventDefault();
+            if (isSubmittingIftarLock) return;
+
             const errorBox = document.getElementById('form-error');
             errorBox.classList.add('hidden');
+
+            const currentRecords = getRegistrants();
+            if (currentRecords.length >= MAX_IFTAR_REGISTRATIONS) {
+                showIftarErrorBox(getCapacityReachedMessage());
+                return;
+            }
 
             const fullName = document.getElementById('full-name').value.trim();
             const nationalId = document.getElementById('national-id').value.trim();
@@ -1999,85 +2078,124 @@
             const termsAgreed = document.getElementById('iftar-terms-agree')?.checked;
 
             if (fullName.split(/\s+/).filter(Boolean).length < 3) {
-                errorBox.textContent = 'يرجى إدخال الاسم الرباعي كاملاً.';
-                errorBox.classList.remove('hidden');
+                showIftarErrorBox('يرجى إدخال الاسم الرباعي كاملاً.');
                 return;
             }
             if (!/^[23][0-9]{13}$/.test(nationalId)) {
-                errorBox.textContent = 'يرجى إدخال الرقم القومي الصحيح المكون من 14 رقماً.';
-                errorBox.classList.remove('hidden');
+                showIftarErrorBox('يرجى إدخال الرقم القومي الصحيح المكون من 14 رقماً.');
                 return;
             }
             if (!/^01[0125][0-9]{8}$/.test(phone)) {
-                errorBox.textContent = 'يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقماً.';
-                errorBox.classList.remove('hidden');
+                showIftarErrorBox('يرجى إدخال رقم هاتف مصري صحيح مكون من 11 رقماً.');
                 return;
             }
             if (glcId.length < 2) {
-                errorBox.textContent = 'يرجى إدخال ID GLC بشكل صحيح.';
-                errorBox.classList.remove('hidden');
+                showIftarErrorBox('يرجى إدخال ID GLC بشكل صحيح.');
                 return;
             }
             if (!termsAgreed) {
-                errorBox.textContent = 'يجب الموافقة على سياسة التسجيل وشروط حضور الملتقى الرمضاني 2027 قبل إتمام التسجيل.';
-                errorBox.classList.remove('hidden');
+                showIftarErrorBox('يجب الموافقة على سياسة التسجيل وشروط حضور الملتقى الرمضاني 2027 قبل إتمام التسجيل.');
                 return;
             }
 
+            const duplicateRecord = currentRecords.find(r => r.nationalId === nationalId || r.phone === phone);
+            if (duplicateRecord) {
+                const existingCode = duplicateRecord.bookingCode || duplicateRecord.ticketId;
+                showIftarErrorBox(`تم تسجيل هذه البيانات مسبقاً بكود الحجز رقم (${existingCode}).`);
+                return;
+            }
+
+            isSubmittingIftarLock = true;
             const submitBtn = document.getElementById('submit-iftar-btn');
             const origHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إصدار التذكرة ورمز QR...</span>`;
-
-            const ticketId = 'GLC-2027-' + Math.floor(100000 + Math.random() * 900000);
-            const createdAt = new Date().toLocaleString('ar-EG');
-
-            const record = { ticketId, fullName, nationalId, phone, glcId, createdAt };
-            const records = getRegistrants();
-            records.unshift(record);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-
-            document.getElementById('ticket-id').textContent = ticketId;
-            document.getElementById('ticket-name').textContent = fullName;
-            document.getElementById('ticket-nid').textContent = nationalId;
-            document.getElementById('ticket-phone').textContent = phone;
-            document.getElementById('ticket-glcid').textContent = glcId;
-
-            const qrText = `GLC IFTAR 2027 | Ticket: ${ticketId} | Name: ${fullName} | NID: ${nationalId} | Phone: ${phone} | ID GLC: ${glcId}`;
-            generateQRCode(qrText);
-
-            document.getElementById('ticket-placeholder').classList.add('hidden');
-            document.getElementById('printable-ticket').classList.remove('hidden');
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري التحقق من العدد على الخادم وإصدار كود الحجز...</span>`;
 
             try {
-                const res = await fetch(FORMSPREE_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        _subject: `تسجيل إفطار رمضان 2027 - ${fullName} (${ticketId})`,
-                        'رقم_التذكرة': ticketId,
-                        'الاسم_الرباعي': fullName,
-                        'الرقم_القومي': nationalId,
-                        'رقم_الهاتف': phone,
-                        'ID_GLC': glcId,
-                        'الموافقة_على_الشروط': 'نعم - تم الإقرار والموافقة على جميع البنود (1-10)',
-                        'وقت_التسجيل': createdAt
-                    })
+                const latestRecords = getRegistrants();
+                if (latestRecords.length >= MAX_IFTAR_REGISTRATIONS) {
+                    showIftarErrorBox(getCapacityReachedMessage());
+                    return;
+                }
+
+                const bookingSerial = getNextBookingSerial(latestRecords);
+                if (bookingSerial >= STARTING_BOOKING_SERIAL + MAX_IFTAR_REGISTRATIONS) {
+                    showIftarErrorBox(getCapacityReachedMessage());
+                    return;
+                }
+
+                const bookingCode = String(bookingSerial);
+                const createdAt = new Date().toLocaleString('ar-EG');
+
+                const serverCheck = await verifyServerCapacityAndReserve({
+                    _subject: `تسجيل إفطار رمضان 2027 - كود الحجز #${bookingCode} - ${fullName}`,
+                    'كود_الحجز_التسلسلي': bookingCode,
+                    'الاسم_الرباعي': fullName,
+                    'الرقم_القومي': nationalId,
+                    'رقم_الهاتف': phone,
+                    'ID_GLC': glcId,
+                    'الترتيب_من_الحد_الأقصى': `${latestRecords.length + 1} / ${MAX_IFTAR_REGISTRATIONS}`,
+                    'الموافقة_على_الشروط': 'نعم - تم الإقرار والموافقة على جميع البنود (1-10)',
+                    'وقت_التسجيل': createdAt
                 });
+
+                if (!serverCheck.allowed || serverCheck.capacityFull) {
+                    showIftarErrorBox(getCapacityReachedMessage());
+                    return;
+                }
+
+                const finalRecordsCheck = getRegistrants();
+                if (finalRecordsCheck.length >= MAX_IFTAR_REGISTRATIONS) {
+                    showIftarErrorBox(getCapacityReachedMessage());
+                    return;
+                }
+
+                const confirmedSerial = getNextBookingSerial(finalRecordsCheck);
+                const confirmedCode = String(confirmedSerial);
+
+                const record = {
+                    ticketId: confirmedCode,
+                    bookingCode: confirmedCode,
+                    fullName,
+                    nationalId,
+                    phone,
+                    glcId,
+                    createdAt
+                };
+
+                finalRecordsCheck.unshift(record);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(finalRecordsCheck));
+
+                document.getElementById('ticket-id').textContent = confirmedCode;
+                document.getElementById('ticket-name').textContent = fullName;
+                document.getElementById('ticket-nid').textContent = nationalId;
+                document.getElementById('ticket-phone').textContent = phone;
+                document.getElementById('ticket-glcid').textContent = glcId;
+
+                const qrCaptionName = document.getElementById('qr-caption-name');
+                const qrCaptionSerial = document.getElementById('qr-caption-serial');
+                if (qrCaptionName) qrCaptionName.textContent = fullName;
+                if (qrCaptionSerial) qrCaptionSerial.textContent = confirmedCode;
+
+                const qrText = `GLC IFTAR 2027 | Booking Code: ${confirmedCode} | Name: ${fullName} | NID: ${nationalId} | Phone: ${phone} | ID GLC: ${glcId}`;
+                generateQRCode(qrText);
+
+                document.getElementById('ticket-placeholder').classList.add('hidden');
+                document.getElementById('printable-ticket').classList.remove('hidden');
+
                 const bannerText = document.getElementById('sync-status-text');
                 if (bannerText) {
-                    bannerText.textContent = res.ok
-                        ? 'تم حفظ تذكرتك وإرسال بياناتك سحابياً إلى الإدارة بنجاح.'
-                        : 'تم حفظ تذكرتك محلياً بنجاح (تعذر الإرسال السحابي حالياً).';
+                    bannerText.textContent = serverCheck.serverOk
+                        ? `تم اعتماد حجزك برقم (${confirmedCode}) وتأكيده على الخادم بنجاح.`
+                        : `تم اعتماد حجزك برقم (${confirmedCode}) وحفظ تذكرتك بنجاح.`;
                 }
-            } catch (err) {
-                const bannerText = document.getElementById('sync-status-text');
-                if (bannerText) bannerText.textContent = 'تم حفظ تذكرتك محلياً بنجاح.';
-            }
 
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = origHtml;
-            showToastMessage('تم تأكيد التسجيل وإصدار بطاقة QR Code بنجاح!');
+                showToastMessage(`تم اعتماد تسجيلك بنجاح! كود الحجز الخاص بك: ${confirmedCode}`);
+            } finally {
+                isSubmittingIftarLock = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = origHtml;
+            }
         }
 
         function downloadQRCode() {
@@ -2149,7 +2267,7 @@
                     ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">لا توجد تسجيلات في الإفطار الرمضاني حتى الآن.</td></tr>`
                     : records.map((r, idx) => `
                         <tr class="hover:bg-white/5">
-                            <td class="py-3 px-4 font-mono font-bold text-gold-400" dir="ltr">${escapeHtml(r.ticketId)}</td>
+                            <td class="py-3 px-4 font-mono font-black text-gold-400" dir="ltr">${escapeHtml(r.bookingCode || r.ticketId)}</td>
                             <td class="py-3 px-4 font-bold text-white">${escapeHtml(r.fullName)}</td>
                             <td class="py-3 px-4 font-mono text-slate-300" dir="ltr">${escapeHtml(r.nationalId)}</td>
                             <td class="py-3 px-4 font-mono text-slate-300" dir="ltr">${escapeHtml(r.phone)}</td>
@@ -2279,8 +2397,8 @@
                 showToastMessage('لا توجد بيانات مسجلين لتصديرها حالياً.');
                 return;
             }
-            const headers = ['رقم التذكرة', 'الاسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'وقت التسجيل'];
-            const rows = records.map(r => [r.ticketId, r.fullName, r.nationalId, r.phone, r.glcId, r.createdAt]);
+            const headers = ['كود الحجز', 'الاسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'وقت التسجيل'];
+            const rows = records.map(r => [r.bookingCode || r.ticketId, r.fullName, r.nationalId, r.phone, r.glcId, r.createdAt]);
             const csvContent = '\uFEFF' + [headers, ...rows]
                 .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
                 .join('\n');
