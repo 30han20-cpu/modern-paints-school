@@ -23,6 +23,9 @@
     <!-- html2canvas Library for Full Ticket Image Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
+    <!-- Supabase JS (قاعدة البيانات المشتركة) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
     <style>
         body {
             font-family: 'Cairo', sans-serif;
@@ -116,7 +119,7 @@
                     <input id="login_identifier" type="text" required placeholder="أدخل رقم الهاتف أو ID GLC" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور (أو كود ID GLC للشركات)</label>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
                     <input id="login_password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
                 </div>
                 <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient-bg text-slate-950 font-black text-sm shadow-lg hover:brightness-105 transition-all cursor-pointer">
@@ -133,9 +136,9 @@
                         <option value="مهندس ديكور">مهندس ديكور</option>
                         <option value="مقاول تشطيبات">مقاول تشطيبات</option>
                         <option value="تاجر / موزع معتمد">تاجر / موزع معتمد</option>
-                        <option value="الإدارة">الإدارة (حد أقصى 2 حساب)</option>
-                        <option value="شركة GLC">شركة GLC (إدارة - حساب واحد فقط)</option>
-                        <option value="شركة MP Define">شركة MP Define (إدارة - حساب واحد فقط)</option>
+                        
+                        
+                        
                     </select>
                 </div>
 
@@ -791,7 +794,25 @@
          JAVASCRIPT LOGIC (CLEAN & SELF-CONTAINED)
     ========================================================== -->
     <script>
-        // Cloud Endpoint & Storage Constants
+        /* =========================================================
+           1) إعدادات قاعدة البيانات المشتركة (Supabase)
+           ---------------------------------------------------------
+           ضع القيمتين دول من لوحة تحكم Supabase:
+           Project Settings → API → Project URL   و   anon public key
+           الخطوات كاملة بالصور النصية في ملف SETUP.md
+
+           ⚠️ مهم: المفتاح اللي يتحط هنا هو anon public فقط.
+              مفتاح service_role لا يوضع في الملف أبدًا لأنه يفتح كل الجداول.
+
+           طالما القيمتين فاضيتين "" الموقع يرجع يشتغل على localStorage
+           (كل متصفح لوحده) بالظبط زي قبل التعديل، والتحذير في الكونسول فقط.
+        ========================================================= */
+        const SUPABASE_URL = 'https://rdayrbnpeoariyogdynz.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkYXlyYm5wZW9hcml5b2dkeW56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTk4NDksImV4cCI6MjExMzA3NTg0OX0.l9iX2MdjEUNN8ckff1oxCL1tFGKJ8CJq5DQUNNX4F7U';
+
+        /* =========================================================
+           2) ثوابت الموقع (كما هي)
+        ========================================================= */
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnpdgaye';
         const USERS_DB_KEY = 'modern_paints_users_v3';
         const CURRENT_USER_KEY = 'modern_paints_active_user_v3';
@@ -800,11 +821,114 @@
         const STARTING_BOOKING_CODE = 1000;
         const MAX_GENERAL_ADMIN_ACCOUNTS = 2;
 
+        // ربط أسماء التخصصات العربية بمفاتيح الأدوار في قاعدة البيانات
+        const COMPANY_ROLES = { 'الإدارة': 'admin', 'شركة GLC': 'glc', 'شركة MP Define': 'mp' };
+        const ADMIN_ROLES = ['admin', 'glc', 'mp'];
+
+        /* =========================================================
+           3) تهيئة الاتصال بقاعدة البيانات
+        ========================================================= */
+        const USE_CLOUD = !!(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
+        let sbClient = null;
+        let cloudReady = false;
+
+        (function initCloudConnection() {
+            if (!USE_CLOUD) {
+                console.warn(
+                    '[Modern Paints] لم يتم ضبط SUPABASE_URL / SUPABASE_ANON_KEY، الموقع يعمل الآن على localStorage فقط: ' +
+                    'كل متصفح له بيانات منفصلة، وحساب الإدارة لا يرى تسجيلات الآخرين. راجع SETUP.md لتفعيل قاعدة البيانات المشتركة.'
+                );
+                return;
+            }
+            if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+                console.error(
+                    '[Modern Paints] مكتبة Supabase لم تُحمَّل من الـ CDN. ' +
+                    'تأكد من وجود سطر <script src=".../@supabase/supabase-js@2"> في رأس الصفحة ومن اتصال الإنترنت.'
+                );
+                return;
+            }
+            try {
+                sbClient = window.supabase.createClient(SUPABASE_URL.trim(), SUPABASE_ANON_KEY.trim());
+                cloudReady = true;
+                console.info('[Modern Paints] متصل بقاعدة البيانات المشتركة (Supabase).');
+            } catch (err) {
+                console.error('[Modern Paints] فشل إنشاء اتصال Supabase:', err);
+            }
+        })();
+
+        /* =========================================================
+           4) حالة التطبيق
+        ========================================================= */
         let generatedCompanyOTP = null;
         let otpTargetEmail = '';
         let registrationLock = false;
+        let loginLock = false;
+        let signupLock = false;
+        let currentAccount = null;                                  // الحساب المسجّل دخوله حاليًا
+        let adminCache = { bookings: [], accounts: [] };            // آخر قراءة لكشف الإدارة
 
-        // Toast Helper
+        /* =========================================================
+           5) أدوات مساعدة
+        ========================================================= */
+        // ملاحظة أمنية (v2): لا يوجد أي تشفير لكلمة المرور في المتصفح.
+        // الكلمة تُرسل عبر HTTPS إلى دالة السيرفر، وتُشفَّر هناك بـ bcrypt (pgcrypto).
+        // لا تُخزَّن ولا تُحسب لها أي hash في الصفحة.
+
+        function roleKeyFromSpecialty(specialty) {
+            return COMPANY_ROLES[specialty] || 'member';
+        }
+
+        function formatStamp(value) {
+            if (!value) return '';
+            try {
+                const d = new Date(value);
+                if (isNaN(d.getTime())) return String(value);
+                return d.toLocaleString('ar-EG');
+            } catch (e) {
+                return String(value);
+            }
+        }
+
+        // تأمين أي نص يتحط جوه جدول الإدارة (أسماء المستخدمين تُكتب بواسطة الزوار)
+        function esc(value) {
+            return String(value === null || value === undefined ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* =========================================================
+           6) التخزين المحلي (وضع الاحتياطي / الوضع القديم)
+        ========================================================= */
+        function getUsersDB() {
+            try {
+                return JSON.parse(localStorage.getItem(USERS_DB_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveUsersDB(list) {
+            localStorage.setItem(USERS_DB_KEY, JSON.stringify(list));
+        }
+
+        function getRegistrants() {
+            try {
+                return JSON.parse(localStorage.getItem(IFTAR_REG_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRegistrants(list) {
+            localStorage.setItem(IFTAR_REG_KEY, JSON.stringify(list));
+        }
+
+        /* =========================================================
+           7) رسائل الواجهة (كما هي)
+        ========================================================= */
         function showToastMessage(msg, isError = false) {
             const box = document.getElementById('toast-box');
             const text = document.getElementById('toast-text');
@@ -823,7 +947,6 @@
             }, 4500);
         }
 
-        // Auth Alert Helper
         function showAuthAlert(msg, type = 'error') {
             const el = document.getElementById('auth-alert');
             if (!el) return;
@@ -841,7 +964,9 @@
             if (el) el.classList.add('hidden');
         }
 
-        // Switch Between Login & Sign Up Tabs
+        /* =========================================================
+           8) تبويبات الدخول / إنشاء الحساب (كما هي)
+        ========================================================= */
         function switchAuthTab(tab) {
             hideAuthAlert();
             const loginForm = document.getElementById('login-form');
@@ -867,71 +992,448 @@
             }
         }
 
-        // Toggle Fields Based on Role Selection (GLC / MP Define / الإدارة vs Standard Members)
         function handleRoleChange() {
+            // التخصص حقل عرض فقط. الدور يُحدَّد على السيرفر (member عند التسجيل)
+            // ولا يمنح اختيار «الإدارة» أو «شركة» أي صلاحية من المتصفح.
             hideAuthAlert();
-            const role = document.getElementById('signup_role').value;
-            const isAdminRole = (role === 'شركة GLC' || role === 'شركة MP Define' || role === 'الإدارة');
 
             const stdFields = document.getElementById('standard-signup-fields');
             const stdPass = document.getElementById('standard-password-field');
             const companyOtp = document.getElementById('company-otp-fields');
 
-            const nameInput = document.getElementById('signup_name');
-            const nidInput = document.getElementById('signup_nid');
-            const phoneInput = document.getElementById('signup_phone');
-            const passInput = document.getElementById('signup_password');
+            if (stdFields) stdFields.classList.remove('hidden');
+            if (stdPass) stdPass.classList.remove('hidden');
+            if (companyOtp) companyOtp.classList.add('hidden');
+
+            ['signup_name', 'signup_nid', 'signup_phone', 'signup_password'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.required = true;
+            });
             const emailInput = document.getElementById('signup_company_email');
-
-            if (isAdminRole) {
-                stdFields.classList.add('hidden');
-                stdPass.classList.add('hidden');
-                companyOtp.classList.remove('hidden');
-
-                nameInput.required = false;
-                nidInput.required = false;
-                phoneInput.required = false;
-                passInput.required = false;
-                emailInput.required = true;
-            } else {
-                stdFields.classList.remove('hidden');
-                stdPass.classList.remove('hidden');
-                companyOtp.classList.add('hidden');
-
-                nameInput.required = true;
-                nidInput.required = true;
-                phoneInput.required = true;
-                passInput.required = true;
-                emailInput.required = false;
-            }
+            if (emailInput) emailInput.required = false;
         }
 
-        // Storage Helpers
-        function getUsersDB() {
+        /* =========================================================
+           9) طبقة البيانات الموحّدة
+           ---------------------------------------------------------
+           كل الصفحة تتعامل مع Store فقط، وهو بيشتغل بوضعين:
+             • cloud : Supabase (جداول accounts / bookings + دوال RPC آمنة)
+             • local : localStorage (نفس السلوك القديم، وضع احتياطي)
+        ========================================================= */
+        function accountFromCloudRow(row, token) {
+            if (!row) return null;
+            const roleKey = row.role || 'member';
+            return {
+                id: row.id,
+                name: row.full_name || row.specialty || 'حساب',
+                role: row.specialty || '',
+                roleKey: roleKey,
+                isAdmin: ADMIN_ROLES.includes(roleKey),
+                nationalId: row.national_id || '',
+                phone: row.phone || '',
+                glcId: row.glc_id || '',
+                email: row.email || '',
+                createdAt: formatStamp(row.created_at),
+                token: token || null
+            };
+        }
+
+        function accountFromLocalRow(row, idx) {
+            if (!row) return null;
+            const roleKey = row.roleKey || roleKeyFromSpecialty(row.role || row.specialty);
+            return {
+                id: row.id || ('local-user-' + idx),
+                name: row.name || row.full_name || 'حساب',
+                role: row.role || row.specialty || '',
+                roleKey: roleKey,
+                isAdmin: ADMIN_ROLES.includes(roleKey),
+                nationalId: row.nationalId || row.national_id || '',
+                phone: row.phone || '',
+                glcId: row.glcId || row.glc_id || '',
+                email: row.email || '',
+                createdAt: row.createdAt || row.created_at || '',
+                token: null
+            };
+        }
+
+        function bookingFromCloudRow(row) {
+            if (!row) return null;
+            return {
+                id: row.id,
+                bookingCode: String(row.code),
+                fullName: row.name || '',
+                nationalId: row.national_id || '',
+                phone: row.phone || '',
+                glcId: row.glc_id || '',
+                timestamp: formatStamp(row.created_at)
+            };
+        }
+
+        function bookingFromLocalRow(row, idx) {
+            if (!row) return null;
+            return {
+                id: row.id || ('local-booking-' + idx),
+                bookingCode: String(row.bookingCode !== undefined ? row.bookingCode : row.code),
+                fullName: row.fullName || row.name || '',
+                nationalId: row.nationalId || row.national_id || '',
+                phone: row.phone || '',
+                glcId: row.glcId || row.glc_id || '',
+                timestamp: row.timestamp || formatStamp(row.created_at)
+            };
+        }
+
+        const Store = {
+            isCloud() {
+                return USE_CLOUD;
+            },
+
+            // نداء دالة RPC في Supabase
+            async _rpc(name, params) {
+                if (!cloudReady || !sbClient) {
+                    throw new Error('تعذّر الاتصال بقاعدة البيانات المشتركة. راجع إعدادات Supabase في أول الملف (SETUP.md).');
+                }
+                const res = await sbClient.rpc(name, params);
+                if (res.error) {
+                    console.error('[Supabase] ' + name + ':', res.error);
+                    throw new Error('تعذّر تنفيذ العملية على قاعدة البيانات: ' + (res.error.message || 'خطأ غير معروف'));
+                }
+                return res.data;
+            },
+
+            // عدد المسجلين في الإفطار (للجميع، بدون بيانات شخصية)
+            async stats() {
+                if (!this.isCloud()) {
+                    return { booked: getRegistrants().length, capacity: MAX_IFTAR_CAPACITY };
+                }
+                const data = await this._rpc('app_public_stats', {});
+                return {
+                    booked: Number((data && data.booked) || 0),
+                    capacity: Number((data && data.capacity) || MAX_IFTAR_CAPACITY)
+                };
+            },
+
+            // هل ما زال في مكان لحساب شركة / إدارة؟
+            async companySlot(specialty) {
+                const roleKey = roleKeyFromSpecialty(specialty);
+                const max = roleKey === 'admin' ? MAX_GENERAL_ADMIN_ACCOUNTS : 1;
+                const takenMsg = roleKey === 'admin'
+                    ? `عذراً، تم الوصول للحد الأقصى لتسجيل حسابات (${specialty}) وهو ${MAX_GENERAL_ADMIN_ACCOUNTS} حسابات فقط.`
+                    : `عذراً، تم إنشاء حساب (${specialty}) مسبقاً. مسموح بحساب واحد فقط لكل شركة.`;
+
+                if (!this.isCloud()) {
+                    const users = getUsersDB();
+                    const count = users.filter(u => roleKeyFromSpecialty(u.role || u.specialty) === roleKey).length;
+                    return { allowed: count < max, count: count, max: max, message: takenMsg };
+                }
+
+                const data = await this._rpc('app_company_slot', { p_specialty: specialty });
+                return {
+                    allowed: !!(data && data.allowed),
+                    count: Number((data && data.count) || 0),
+                    max: Number((data && data.max) || max),
+                    message: (data && data.message) || takenMsg
+                };
+            },
+
+            // إنشاء حساب جديد (ويرجع توكن جلسة جاهز)
+            async register(payload) {
+                if (!this.isCloud()) {
+                    return this._registerLocal(payload);
+                }
+                const data = await this._rpc('app_register_account', {
+                    p_specialty: payload.specialty,
+                    p_full_name: payload.fullName || null,
+                    p_national_id: payload.nationalId || null,
+                    p_phone: payload.phone || null,
+                    p_glc_id: payload.glcId,
+                    p_email: payload.email || null,
+                    p_password: payload.password
+                });
+                if (!data) throw new Error('لم يصل رد من قاعدة البيانات.');
+                if (data.status !== 'ok') {
+                    return {
+                        ok: false,
+                        status: data.status,
+                        message: data.message || 'تعذّر إنشاء الحساب.',
+                        booking: data.booking ? bookingFromCloudRow(data.booking) : null
+                    };
+                }
+                return { ok: true, account: accountFromCloudRow(data.account, data.token), token: data.token };
+            },
+
+            _registerLocal(payload) {
+                const users = getUsersDB();
+                const roleKey = roleKeyFromSpecialty(payload.specialty);
+                const max = roleKey === 'admin' ? MAX_GENERAL_ADMIN_ACCOUNTS : 1;
+
+                if (roleKey !== 'member') {
+                    const count = users.filter(u => roleKeyFromSpecialty(u.role || u.specialty) === roleKey).length;
+                    if (count >= max) {
+                        return {
+                            ok: false,
+                            status: 'slot_taken',
+                            message: roleKey === 'admin'
+                                ? `عذراً، تم الوصول للحد الأقصى لتسجيل حسابات (${payload.specialty}) وهو ${MAX_GENERAL_ADMIN_ACCOUNTS} حسابات فقط.`
+                                : `عذراً، تم إنشاء حساب (${payload.specialty}) مسبقاً. مسموح بحساب واحد فقط لكل شركة.`
+                        };
+                    }
+                }
+
+                if (payload.nationalId) {
+                    const dup = users.find(u => (u.nationalId || u.national_id) === payload.nationalId);
+                    if (dup) {
+                        const list = getRegistrants();
+                        const existing = list.find(r => (r.nationalId || r.national_id) === payload.nationalId);
+                        return {
+                            ok: false,
+                            status: 'duplicate_nid',
+                            message: existing
+                                ? `هذا الرقم القومي مسجل بالفعل بكود حجز (${existing.bookingCode || existing.code}).`
+                                : 'هذا الرقم القومي مسجل بالفعل على الموقع. يمكنك تسجيل الدخول مباشرة.',
+                            booking: existing ? bookingFromLocalRow(existing, list.indexOf(existing)) : null
+                        };
+                    }
+                }
+
+                if (users.some(u => (payload.phone && u.phone === payload.phone) || (payload.glcId && u.glcId === payload.glcId))) {
+                    return { ok: false, status: 'duplicate', message: 'رقم الهاتف أو ID GLC مسجل مسبقاً. يمكنك تسجيل الدخول مباشرة.' };
+                }
+
+                const record = {
+                    id: 'local-user-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                    name: payload.fullName || payload.specialty,
+                    role: payload.specialty,
+                    nationalId: payload.nationalId || '',
+                    phone: payload.phone || payload.email || '',
+                    glcId: payload.glcId,
+                    email: payload.email || '',
+                    password: payload.password || payload.glcId,
+                    isAdmin: roleKey !== 'member',
+                    createdAt: new Date().toLocaleString('ar-EG')
+                };
+                users.push(record);
+                saveUsersDB(users);
+                return { ok: true, account: accountFromLocalRow(record, users.length - 1), token: null };
+            },
+
+            // تسجيل الدخول
+            async login(identifier, password) {
+                const idValue = String(identifier || '').trim().toLowerCase();
+                const passValue = String(password || '').trim();
+
+                if (!this.isCloud()) {
+                    const users = getUsersDB();
+                    const idx = users.findIndex(u =>
+                        (u.phone && String(u.phone).toLowerCase() === idValue) ||
+                        (u.glcId && String(u.glcId).toLowerCase() === idValue) ||
+                        (u.email && String(u.email).toLowerCase() === idValue)
+                    );
+                    if (idx === -1) {
+                        return { ok: false, status: 'not_found', message: 'الحساب غير موجود. يرجى الضغط على "إنشاء حساب جديد" أولاً.' };
+                    }
+                    const found = users[idx];
+                    const roleKey = roleKeyFromSpecialty(found.role || found.specialty);
+                    const passOk = found.password === passValue || (ADMIN_ROLES.includes(roleKey) && found.glcId === passValue);
+                    if (!passOk) {
+                        return { ok: false, status: 'bad_password', message: 'كلمة المرور غير صحيحة.' };
+                    }
+                    return { ok: true, account: accountFromLocalRow(found, idx), token: null };
+                }
+
+                const data = await this._rpc('app_login', { p_identifier: idValue, p_password: passValue });
+                if (!data || data.status !== 'ok') {
+                    return {
+                        ok: false,
+                        status: (data && data.status) || 'error',
+                        message: (data && data.message) || 'تعذّر تسجيل الدخول.'
+                    };
+                }
+                return { ok: true, account: accountFromCloudRow(data.account, data.token), token: data.token };
+            },
+
+            // استرجاع الجلسة عند إعادة تحميل الصفحة
+            async restore() {
+                let saved = null;
+                try {
+                    saved = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+                } catch (e) {
+                    saved = null;
+                }
+                if (!saved) return null;
+
+                if (!this.isCloud()) {
+                    return accountFromLocalRow(saved, 0);
+                }
+                if (!saved.token) {
+                    localStorage.removeItem(CURRENT_USER_KEY);
+                    return null;
+                }
+                const data = await this._rpc('app_session', { p_token: saved.token });
+                if (!data || data.status !== 'ok') {
+                    localStorage.removeItem(CURRENT_USER_KEY);
+                    return null;
+                }
+                return accountFromCloudRow(data.account, saved.token);
+            },
+
+            // إنهاء الجلسة
+            async logout() {
+                const token = currentAccount && currentAccount.token;
+                if (this.isCloud() && token) {
+                    try {
+                        await this._rpc('app_logout', { p_token: token });
+                    } catch (err) {
+                        console.warn('[Modern Paints] تعذّر إنهاء الجلسة على السيرفر:', err);
+                    }
+                }
+                localStorage.removeItem(CURRENT_USER_KEY);
+            },
+
+            // كشف الإدارة: كل التسجيلات + كل الحسابات (للمدير فقط)
+            async adminData() {
+                if (!this.isCloud()) {
+                    const bookings = getRegistrants().map((r, idx) => Object.assign(bookingFromLocalRow(r, idx), { _idx: idx }));
+                    const accounts = getUsersDB().map((u, idx) => Object.assign(accountFromLocalRow(u, idx), { _idx: idx }));
+                    return { bookings: bookings, accounts: accounts };
+                }
+                const token = currentAccount && currentAccount.token;
+                if (!token) throw new Error('انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى.');
+                const data = await this._rpc('app_admin_data', { p_token: token });
+                if (!data || data.status !== 'ok') {
+                    throw new Error((data && data.message) || 'هذا الحساب غير مصرح له بعرض كشف الإدارة.');
+                }
+                return {
+                    bookings: (data.bookings || []).map(bookingFromCloudRow),
+                    accounts: (data.accounts || []).map(row => accountFromCloudRow(row, null))
+                };
+            },
+
+            async adminUpdateBooking(record, patch) {
+                if (!this.isCloud()) {
+                    const list = getRegistrants();
+                    if (record._idx === undefined || !list[record._idx]) throw new Error('السجل غير موجود.');
+                    const item = list[record._idx];
+                    item.fullName = patch.fullName;
+                    item.nationalId = patch.nationalId;
+                    item.phone = patch.phone;
+                    item.glcId = patch.glcId;
+                    saveRegistrants(list);
+                    return true;
+                }
+                const token = currentAccount && currentAccount.token;
+                const data = await this._rpc('app_admin_update_booking', {
+                    p_token: token, p_id: record.id, p_name: patch.fullName,
+                    p_national_id: patch.nationalId, p_phone: patch.phone, p_glc_id: patch.glcId
+                });
+                if (!data || data.status !== 'ok') throw new Error((data && data.message) || 'تعذّر حفظ التعديل.');
+                return true;
+            },
+
+            async adminDeleteBooking(record) {
+                if (!this.isCloud()) {
+                    const list = getRegistrants();
+                    if (record._idx === undefined || !list[record._idx]) throw new Error('السجل غير موجود.');
+                    list.splice(record._idx, 1);
+                    saveRegistrants(list);
+                    return true;
+                }
+                const token = currentAccount && currentAccount.token;
+                const data = await this._rpc('app_admin_delete_booking', { p_token: token, p_id: record.id });
+                if (!data || data.status !== 'ok') throw new Error((data && data.message) || 'تعذّر حذف السجل.');
+                return true;
+            },
+
+            async adminUpdateAccount(record, patch) {
+                if (!this.isCloud()) {
+                    const users = getUsersDB();
+                    if (record._idx === undefined || !users[record._idx]) throw new Error('الحساب غير موجود.');
+                    const user = users[record._idx];
+                    user.name = patch.fullName;
+                    if (user.email) user.email = patch.contact;
+                    else user.phone = patch.contact;
+                    user.glcId = patch.glcId;
+                    saveUsersDB(users);
+                    return true;
+                }
+                const token = currentAccount && currentAccount.token;
+                const data = await this._rpc('app_admin_update_account', {
+                    p_token: token, p_id: record.id, p_full_name: patch.fullName,
+                    p_contact: patch.contact, p_glc_id: patch.glcId
+                });
+                if (!data || data.status !== 'ok') throw new Error((data && data.message) || 'تعذّر حفظ التعديل.');
+                return true;
+            },
+
+            async adminDeleteAccount(record) {
+                if (!this.isCloud()) {
+                    const users = getUsersDB();
+                    if (record._idx === undefined || !users[record._idx]) throw new Error('الحساب غير موجود.');
+                    users.splice(record._idx, 1);
+                    saveUsersDB(users);
+                    return true;
+                }
+                const token = currentAccount && currentAccount.token;
+                const data = await this._rpc('app_admin_delete_account', { p_token: token, p_id: record.id });
+                if (!data || data.status !== 'ok') throw new Error((data && data.message) || 'تعذّر حذف الحساب.');
+                return true;
+            },
+
+            // حجز الإفطار: السعة وتوليد الكود والتحقق من تكرار الرقم القومي على السيرفر
+            async bookIftar(payload) {
+                if (!this.isCloud()) {
+                    const list = getRegistrants();
+                    const existing = list.find(r => (r.nationalId || r.national_id) === payload.nationalId);
+                    if (existing) {
+                        return { status: 'existing', booking: bookingFromLocalRow(existing, list.indexOf(existing)) };
+                    }
+                    if (list.length >= MAX_IFTAR_CAPACITY) {
+                        return { status: 'full' };
+                    }
+                    const record = {
+                        bookingCode: String(getNextBookingCode(list)),
+                        fullName: payload.fullName,
+                        nationalId: payload.nationalId,
+                        phone: payload.phone,
+                        glcId: payload.glcId,
+                        termsAccepted: true,
+                        timestamp: new Date().toLocaleString('ar-EG')
+                    };
+                    list.push(record);
+                    saveRegistrants(list);
+                    return { status: 'created', booking: bookingFromLocalRow(record, list.length - 1) };
+                }
+
+                const data = await this._rpc('app_book_iftar', {
+                    p_name: payload.fullName,
+                    p_national_id: payload.nationalId,
+                    p_phone: payload.phone,
+                    p_glc_id: payload.glcId || null,
+                    p_token: (currentAccount && currentAccount.token) || null
+                });
+                if (!data) throw new Error('لم يصل رد من قاعدة البيانات.');
+                if (data.status === 'full') return { status: 'full' };
+                if (data.status === 'existing') return { status: 'existing', booking: bookingFromCloudRow(data.booking) };
+                if (data.status === 'created') return { status: 'created', booking: bookingFromCloudRow(data.booking) };
+                throw new Error(data.message || 'تعذّر إتمام الحجز، حاول مرة أخرى.');
+            }
+        };
+
+        // إرسال نسخة للبريد (Formspree)، لا يعطّل الحجز لو الشبكة وقعت
+        async function notifyByEmail(subject, payload) {
             try {
-                return JSON.parse(localStorage.getItem(USERS_DB_KEY) || '[]');
-            } catch (e) {
-                return [];
+                await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(Object.assign({ _subject: subject }, payload))
+                });
+            } catch (netErr) {
+                console.warn('[Modern Paints] تعذّر إرسال نسخة البريد (Formspree):', netErr);
             }
         }
 
-        function saveUsersDB(list) {
-            localStorage.setItem(USERS_DB_KEY, JSON.stringify(list));
-        }
-
-        function getRegistrants() {
-            try {
-                return JSON.parse(localStorage.getItem(IFTAR_REG_KEY) || '[]');
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveRegistrants(list) {
-            localStorage.setItem(IFTAR_REG_KEY, JSON.stringify(list));
-        }
-
-        // Send Real OTP Email for GLC, MP Define, or الإدارة Admin Account
+        /* =========================================================
+           10) إرسال OTP لحسابات الشركات والإدارة (كما هو عبر Formspree)
+        ========================================================= */
         async function sendCompanyOTP() {
             const role = document.getElementById('signup_role').value;
             const glcId = document.getElementById('signup_glcid').value.trim();
@@ -946,225 +1448,220 @@
                 return;
             }
 
-            // Enforce account limits per role
-            const users = getUsersDB();
-            if (role === 'الإدارة') {
-                const adminCount = users.filter(u => u.role === 'الإدارة').length;
-                if (adminCount >= MAX_GENERAL_ADMIN_ACCOUNTS) {
-                    showAuthAlert(`عذراً، تم الوصول للحد الأقصى لتسجيل حسابات (${role}) وهو ${MAX_GENERAL_ADMIN_ACCOUNTS} حسابات فقط.`);
-                    return;
-                }
-            } else {
-                const alreadyRegistered = users.some(u => u.role === role);
-                if (alreadyRegistered) {
-                    showAuthAlert(`عذراً، تم إنشاء حساب (${role}) مسبقاً. مسموح بحساب واحد فقط لكل شركة.`);
-                    return;
-                }
-            }
-
             const btn = document.getElementById('send-otp-btn');
+            const origText = btn.textContent;
             btn.disabled = true;
             btn.textContent = 'جاري الإرسال...';
 
-            generatedCompanyOTP = String(Math.floor(100000 + Math.random() * 900000));
-            otpTargetEmail = email;
-
             try {
-                await fetch(FORMSPREE_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        _subject: `رمز تأكيد حساب الإدارة (${role}) - OTP: ${generatedCompanyOTP}`,
+                // التأكد من حدود الحسابات لكل دور قبل إرسال الرمز
+                const slot = await Store.companySlot(role);
+                if (!slot.allowed) {
+                    showAuthAlert(slot.message);
+                    return;
+                }
+
+                generatedCompanyOTP = String(Math.floor(100000 + Math.random() * 900000));
+                otpTargetEmail = email;
+
+                await notifyByEmail(
+                    `رمز تأكيد حساب الإدارة (${role}) - OTP: ${generatedCompanyOTP}`,
+                    {
                         role: role,
                         glc_id: glcId,
                         admin_email: email,
                         otp_code: generatedCompanyOTP,
                         message: `رمز التحقق (OTP) لتفعيل حساب الإدارة الخاص بـ ${role} هو: ${generatedCompanyOTP}`
-                    })
-                });
-            } catch (err) {
-                // Continue even if offline so flow never breaks
-            }
+                    }
+                );
 
-            document.getElementById('otp-input-container').classList.remove('hidden');
-            showAuthAlert(`تم إرسال رسالة تأكيد برمز OTP إلى البريد (${email}). أدخل الرمز لإتمام تفعيل الحساب.`, 'success');
-            btn.disabled = false;
-            btn.textContent = 'إعادة إرسال OTP';
+                document.getElementById('otp-input-container').classList.remove('hidden');
+                showAuthAlert(`تم إرسال رسالة تأكيد برمز OTP إلى البريد (${email}). أدخل الرمز لإتمام تفعيل الحساب.`, 'success');
+                btn.textContent = 'إعادة إرسال OTP';
+            } catch (err) {
+                showAuthAlert(err.message || 'تعذّر إرسال رمز التحقق، حاول مرة أخرى.');
+                btn.textContent = origText;
+            } finally {
+                btn.disabled = false;
+            }
         }
 
-        // Handle Sign Up Form Submit
-        function handleSignupSubmit(e) {
+        /* =========================================================
+           11) إنشاء حساب جديد
+        ========================================================= */
+        async function handleSignupSubmit(e) {
             e.preventDefault();
             hideAuthAlert();
+            if (signupLock) return;
 
             const role = document.getElementById('signup_role').value;
             const glcId = document.getElementById('signup_glcid').value.trim();
-            const isAdminRole = (role === 'شركة GLC' || role === 'شركة MP Define' || role === 'الإدارة');
-            const users = getUsersDB();
+            const isAdminRole = !!COMPANY_ROLES[role];
 
             if (!glcId) {
                 showAuthAlert('يرجى إدخال رقم ID GLC.');
                 return;
             }
 
-            if (isAdminRole) {
-                if (role === 'الإدارة') {
-                    const adminCount = users.filter(u => u.role === 'الإدارة').length;
-                    if (adminCount >= MAX_GENERAL_ADMIN_ACCOUNTS) {
-                        showAuthAlert(`عذراً، مسموح بتسجيل ${MAX_GENERAL_ADMIN_ACCOUNTS} حسابات فقط لتخصص (${role}).`);
-                        return;
-                    }
-                } else if (users.some(u => u.role === role)) {
-                    showAuthAlert(`عذراً، مسموح بإنشاء حساب واحد فقط لـ (${role}) وقد تم تسجيله بالفعل.`);
+            const submitBtn = document.getElementById('signup-submit-btn');
+            const origBtnHtml = submitBtn.innerHTML;
+            signupLock = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إنشاء الحساب...</span>`;
+
+            try {
+                // كل التسجيلات تُنشأ بدور member على السيرفر؛ الترقية تتم من لوحة الإدارة أو بسطر SQL.
+
+                // حساب عضو عادي
+                const fullName = document.getElementById('signup_name').value.trim();
+                const nationalId = document.getElementById('signup_nid').value.trim();
+                const phone = document.getElementById('signup_phone').value.trim();
+                const password = document.getElementById('signup_password').value.trim();
+
+                if (fullName.split(/\s+/).length < 3) {
+                    showAuthAlert('يرجى إدخال الإسم الرباعي بالكامل.');
+                    return;
+                }
+                if (!/^\d{14}$/.test(nationalId)) {
+                    showAuthAlert('الرقم القومي يجب أن يتكون من 14 رقماً صحيحاً.');
+                    return;
+                }
+                if (!/^01\d{9}$/.test(phone)) {
+                    showAuthAlert('رقم الهاتف يجب أن يتكون من 11 رقماً ويبدأ بـ 01.');
+                    return;
+                }
+                if (password.length < 8) {
+                    showAuthAlert('كلمة المرور يجب أن تكون 8 أحرف على الأقل.');
                     return;
                 }
 
-                const email = document.getElementById('signup_company_email').value.trim().toLowerCase();
-                const enteredOtp = document.getElementById('signup_otp_code').value.trim();
-
-                if (!generatedCompanyOTP || otpTargetEmail !== email) {
-                    showAuthAlert('يرجى الضغط على زر "إرسال OTP" أولاً لتأكيد البريد الإلكتروني.');
-                    return;
-                }
-                if (enteredOtp !== generatedCompanyOTP) {
-                    showAuthAlert('رمز التحقق (OTP) غير صحيح. يرجى مراجعة الرسالة وإعادة المحاولة.');
-                    return;
-                }
-
-                const adminSerial = role === 'الإدارة'
-                    ? `الإدارة (${users.filter(u => u.role === 'الإدارة').length + 1})`
-                    : role;
-
-                const adminUser = {
-                    name: adminSerial,
-                    role: role,
+                const res = await Store.register({
+                    specialty: role,
+                    fullName: fullName,
+                    nationalId: nationalId,
+                    phone: phone,
                     glcId: glcId,
-                    email: email,
-                    phone: email,
-                    password: glcId,
-                    isAdmin: true,
-                    createdAt: new Date().toLocaleString('ar-EG')
-                };
+                    password: password,
+                    email: ''
+                });
 
-                users.push(adminUser);
-                saveUsersDB(users);
-                enterMainApp(adminUser);
-                showToastMessage(`تم تفعيل حساب (${role}) بنجاح!`);
-                return;
-            }
+                if (!res.ok) {
+                    // لو الرقم القومي مسجل قبل كده، السيرفر بيرجّع نفس كود الحجز بدل حجز جديد
+                    if (res.status === 'duplicate_nid' && res.booking) {
+                        showAuthAlert(`هذا الرقم القومي مسجل بالفعل بكود حجز (${res.booking.bookingCode}). سجّل الدخول بحسابك لعرض الكارت.`);
+                    } else {
+                        showAuthAlert(res.message);
+                    }
+                    return;
+                }
 
-            // Standard Member Sign Up
-            const fullName = document.getElementById('signup_name').value.trim();
-            const nationalId = document.getElementById('signup_nid').value.trim();
-            const phone = document.getElementById('signup_phone').value.trim();
-            const password = document.getElementById('signup_password').value.trim();
-
-            if (fullName.split(/\s+/).length < 3) {
-                showAuthAlert('يرجى إدخال الإسم الرباعي بالكامل.');
-                return;
+                enterMainApp(res.account);
+                showToastMessage(`مرحباً بك يا ${fullName} في مدرسة الدهانات والديكورات الحديثة!`);
+            } catch (err) {
+                showAuthAlert(err.message || 'تعذّر إنشاء الحساب، حاول مرة أخرى.');
+            } finally {
+                signupLock = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = origBtnHtml;
             }
-            if (!/^\d{14}$/.test(nationalId)) {
-                showAuthAlert('الرقم القومي يجب أن يتكون من 14 رقماً صحيحاً.');
-                return;
-            }
-            if (!/^01\d{9}$/.test(phone)) {
-                showAuthAlert('رقم الهاتف يجب أن يتكون من 11 رقماً ويبدأ بـ 01.');
-                return;
-            }
-            if (users.some(u => u.phone === phone || u.glcId === glcId)) {
-                showAuthAlert('رقم الهاتف أو ID GLC مسجل مسبقاً. يمكنك تسجيل الدخول مباشرة.');
-                return;
-            }
-
-            const newUser = {
-                name: fullName,
-                role: role,
-                nationalId: nationalId,
-                phone: phone,
-                glcId: glcId,
-                password: password,
-                isAdmin: false,
-                createdAt: new Date().toLocaleString('ar-EG')
-            };
-
-            users.push(newUser);
-            saveUsersDB(users);
-            enterMainApp(newUser);
-            showToastMessage(`مرحباً بك يا ${fullName} في مدرسة الدهانات والديكورات الحديثة!`);
         }
 
-        // Handle Login Form Submit
-        function handleLoginSubmit(e) {
+        /* =========================================================
+           12) تسجيل الدخول
+        ========================================================= */
+        async function handleLoginSubmit(e) {
             e.preventDefault();
             hideAuthAlert();
+            if (loginLock) return;
 
-            const idVal = document.getElementById('login_identifier').value.trim().toLowerCase();
+            const idVal = document.getElementById('login_identifier').value.trim();
             const passVal = document.getElementById('login_password').value.trim();
-            const users = getUsersDB();
 
-            const found = users.find(u =>
-                (u.phone && u.phone.toLowerCase() === idVal) ||
-                (u.glcId && u.glcId.toLowerCase() === idVal) ||
-                (u.email && u.email.toLowerCase() === idVal)
-            );
-
-            if (!found) {
-                showAuthAlert('الحساب غير موجود. يرجى الضغط على "إنشاء حساب جديد" أولاً.');
-                return;
-            }
-            if (found.password !== passVal && found.glcId !== passVal) {
-                showAuthAlert('كلمة المرور غير صحيحة.');
-                return;
+            const submitBtn = document.querySelector('#login-form button[type="submit"]');
+            const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+            loginLock = true;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري التحقق...</span>`;
             }
 
-            enterMainApp(found);
-            showToastMessage(`تم تسجيل الدخول بنجاح! أهلاً بك ${found.name}`);
+            try {
+                const res = await Store.login(idVal, passVal);
+                if (!res.ok) {
+                    showAuthAlert(res.message);
+                    return;
+                }
+                enterMainApp(res.account);
+                showToastMessage(`تم تسجيل الدخول بنجاح! أهلاً بك ${res.account.name}`);
+            } catch (err) {
+                showAuthAlert(err.message || 'تعذّر تسجيل الدخول، حاول مرة أخرى.');
+            } finally {
+                loginLock = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origBtnHtml;
+                }
+            }
         }
 
-        // Transition From Gateway to Main Site
+        /* =========================================================
+           13) الدخول للموقع / الخروج
+        ========================================================= */
         function enterMainApp(user) {
-            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+            if (user) {
+                currentAccount = user;
+                try {
+                    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+                } catch (e) {
+                    console.warn('[Modern Paints] تعذّر حفظ الجلسة محليًا:', e);
+                }
+            }
 
             document.getElementById('auth-gateway').classList.add('hidden');
             document.getElementById('main-app-shell').classList.remove('hidden');
 
-            // Update Navbar & Profile Info
-            const firstName = user.name.split(' ')[0];
-            document.getElementById('nav-user-name').textContent = firstName;
-            document.getElementById('profile-modal-name').textContent = user.name;
-            document.getElementById('profile-modal-role').textContent = user.role;
-            document.getElementById('profile-modal-glc').textContent = `ID GLC: ${user.glcId}`;
+            if (user) {
+                // بيانات الشريط والبروفايل
+                const firstName = String(user.name || '').split(' ')[0];
+                document.getElementById('nav-user-name').textContent = firstName;
+                document.getElementById('profile-modal-name').textContent = user.name;
+                document.getElementById('profile-modal-role').textContent = user.role;
+                document.getElementById('profile-modal-glc').textContent = `ID GLC: ${user.glcId}`;
 
-            // Show Admin Roster Button ONLY for الإدارة, GLC, or MP Define
-            const adminBtn = document.getElementById('nav-admin-roster-btn');
-            if (user.isAdmin || user.role === 'الإدارة' || user.role === 'شركة GLC' || user.role === 'شركة MP Define') {
-                adminBtn.classList.remove('hidden');
-                adminBtn.classList.add('flex');
-            } else {
-                adminBtn.classList.add('hidden');
-                adminBtn.classList.remove('flex');
-            }
+                // زرار كشف الإدارة للمدير فقط
+                const adminBtn = document.getElementById('nav-admin-roster-btn');
+                if (user.isAdmin) {
+                    adminBtn.classList.remove('hidden');
+                    adminBtn.classList.add('flex');
+                } else {
+                    adminBtn.classList.add('hidden');
+                    adminBtn.classList.remove('flex');
+                }
 
-            // Autofill Iftar Registration Form for Standard Members
-            if (!user.isAdmin) {
-                if (user.name) document.getElementById('reg_fullname').value = user.name;
-                if (user.nationalId) document.getElementById('reg_national_id').value = user.nationalId;
-                if (user.phone) document.getElementById('reg_phone').value = user.phone;
-                if (user.glcId) document.getElementById('reg_glc_id').value = user.glcId;
+                // تعبئة نموذج الإفطار للأعضاء
+                if (!user.isAdmin) {
+                    if (user.name) document.getElementById('reg_fullname').value = user.name;
+                    if (user.nationalId) document.getElementById('reg_national_id').value = user.nationalId;
+                    if (user.phone) document.getElementById('reg_phone').value = user.phone;
+                    if (user.glcId) document.getElementById('reg_glc_id').value = user.glcId;
+                }
             }
 
             updateIftarCapacityUI();
         }
 
-        function logoutCurrentUser() {
-            localStorage.removeItem(CURRENT_USER_KEY);
+        async function logoutCurrentUser() {
+            await Store.logout();
+            currentAccount = null;
             closeUserProfileModal();
             document.getElementById('main-app-shell').classList.add('hidden');
             document.getElementById('auth-gateway').classList.remove('hidden');
             showToastMessage('تم تسجيل الخروج بنجاح.');
         }
 
-        // Toggle Terms & Conditions Accordion
+        /* =========================================================
+           14) شروط التسجيل (كما هي)
+        ========================================================= */
         function toggleTermsDetails() {
             const box = document.getElementById('terms-details-box');
             const icon = document.getElementById('terms-toggle-icon');
@@ -1182,11 +1679,23 @@
             }
         }
 
-        // Check & Update Iftar Capacity (Max 200 Approved Registrations)
-        function updateIftarCapacityUI() {
-            const list = getRegistrants();
-            const count = list.length;
-            const remaining = Math.max(0, MAX_IFTAR_CAPACITY - count);
+        /* =========================================================
+           15) السعة المتبقية للإفطار (تقرأ العدد الحقيقي من قاعدة البيانات)
+        ========================================================= */
+        async function updateIftarCapacityUI() {
+            let count = 0;
+            let capacity = MAX_IFTAR_CAPACITY;
+
+            try {
+                const stats = await Store.stats();
+                count = stats.booked;
+                capacity = stats.capacity || MAX_IFTAR_CAPACITY;
+            } catch (err) {
+                console.warn('[Modern Paints] تعذّر قراءة عدد المسجلين:', err);
+                return;
+            }
+
+            const remaining = Math.max(0, capacity - count);
 
             const badge = document.getElementById('remaining-seats-badge');
             const fullBox = document.getElementById('capacity-full-box');
@@ -1196,7 +1705,7 @@
             if (badge) badge.textContent = `${remaining} مقعد`;
             if (capCountDisplay) capCountDisplay.textContent = count;
 
-            if (count >= MAX_IFTAR_CAPACITY) {
+            if (count >= capacity) {
                 fullBox.classList.remove('hidden');
                 formBox.classList.add('hidden');
             } else {
@@ -1205,7 +1714,7 @@
             }
         }
 
-        // Compute Next Sequential Booking Code Starting at 1000
+        // توليد كود الحجز المتسلسل (يُستخدم في الوضع المحلي فقط، السيرفر يولّده في وضع Supabase)
         function getNextBookingCode(list) {
             if (!list || list.length === 0) return STARTING_BOOKING_CODE;
             let maxCode = STARTING_BOOKING_CODE - 1;
@@ -1216,23 +1725,9 @@
             return maxCode + 1;
         }
 
-        // Render High-Res QR Code
-        function renderQRCode(payloadText) {
-            const canvas = document.getElementById('qrcode-canvas');
-            if (!canvas) return;
-            if (typeof QRious !== 'undefined') {
-                new QRious({
-                    element: canvas,
-                    value: payloadText,
-                    size: 180,
-                    level: 'H',
-                    foreground: '#091834',
-                    background: '#ffffff'
-                });
-            }
-        }
-
-        // Handle Ramadan Iftar 2027 Registration with Server Concurrency Check
+        /* =========================================================
+           16) تسجيل الإفطار الرمضاني 2027
+        ========================================================= */
         async function handleIftarRegistration(e) {
             e.preventDefault();
 
@@ -1264,68 +1759,40 @@
                     return;
                 }
 
-                // Re-verify latest capacity right before committing to prevent race conditions
-                const currentList = getRegistrants();
-                if (currentList.length >= MAX_IFTAR_CAPACITY) {
-                    updateIftarCapacityUI();
+                // فحص السعة + تكرار الرقم القومي + توليد الكود (على السيرفر في وضع Supabase)
+                const result = await Store.bookIftar({ fullName, nationalId, phone, glcId });
+
+                if (result.status === 'full') {
+                    await updateIftarCapacityUI();
                     showToastMessage('عذراً، اكتمل العدد المسموح به للتسجيل (200) للتو!', true);
                     return;
                 }
 
-                // Prevent duplicate National ID registration
-                const existing = currentList.find(r => r.nationalId === nationalId);
-                if (existing) {
-                    displayIssuedTicket(existing);
-                    showToastMessage(`هذا الرقم القومي مسجل بالفعل بكود حجز (${existing.bookingCode}).`);
+                if (result.status === 'existing') {
+                    displayIssuedTicket(result.booking);
+                    showToastMessage(`هذا الرقم القومي مسجل بالفعل بكود حجز (${result.booking.bookingCode}).`);
                     return;
                 }
 
-                const bookingCode = String(getNextBookingCode(currentList));
-                const timestamp = new Date().toLocaleString('ar-EG');
+                await updateIftarCapacityUI();
+                displayIssuedTicket(result.booking);
+                showToastMessage(`تم اعتماد حجزك برقم (${result.booking.bookingCode}) بنجاح!`);
 
-                const record = {
-                    bookingCode: bookingCode,
-                    fullName: fullName,
-                    nationalId: nationalId,
-                    phone: phone,
-                    glcId: glcId,
-                    termsAccepted: true,
-                    timestamp: timestamp
-                };
-
-                // Send to Formspree Cloud Server & verify response
-                try {
-                    await fetch(FORMSPREE_ENDPOINT, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify({
-                            _subject: `حجز إفطار رمضان 2027 معتمد - كود ${bookingCode} - ${fullName}`,
-                            booking_code: bookingCode,
-                            full_name: fullName,
-                            national_id: nationalId,
-                            phone: phone,
-                            glc_id: glcId,
-                            terms_accepted: 'نعم - موافق على الشروط العشرة',
-                            registered_at: timestamp
-                        })
-                    });
-                } catch (netErr) {
-                    // Proceed locally if network temporarily drops
-                }
-
-                // Final capacity check after network roundtrip before saving
-                const latestList = getRegistrants();
-                if (latestList.length >= MAX_IFTAR_CAPACITY) {
-                    updateIftarCapacityUI();
-                    showToastMessage('عذراً، اكتمل العدد المسموح به للتسجيل (200)!', true);
-                    return;
-                }
-
-                latestList.push(record);
-                saveRegistrants(latestList);
-                updateIftarCapacityUI();
-                displayIssuedTicket(record);
-                showToastMessage(`تم اعتماد حجزك برقم (${bookingCode}) بنجاح!`);
+                // نسخة بريدية للتوثيق (لا تؤثر على الحجز)
+                notifyByEmail(
+                    `حجز إفطار رمضان 2027 معتمد - كود ${result.booking.bookingCode} - ${fullName}`,
+                    {
+                        booking_code: result.booking.bookingCode,
+                        full_name: fullName,
+                        national_id: nationalId,
+                        phone: phone,
+                        glc_id: glcId,
+                        terms_accepted: 'نعم - موافق على الشروط العشرة',
+                        registered_at: result.booking.timestamp
+                    }
+                );
+            } catch (err) {
+                showToastMessage(err.message || 'تعذّر إتمام الحجز، حاول مرة أخرى.', true);
             } finally {
                 registrationLock = false;
                 submitBtn.disabled = false;
@@ -1333,7 +1800,24 @@
             }
         }
 
-        // Populate & Show Luxury Ramadan Ticket Card
+        /* =========================================================
+           17) كارت الدعوة والـ QR (كما هو)
+        ========================================================= */
+        function renderQRCode(payloadText) {
+            const canvas = document.getElementById('qrcode-canvas');
+            if (!canvas) return;
+            if (typeof QRious !== 'undefined') {
+                new QRious({
+                    element: canvas,
+                    value: payloadText,
+                    size: 180,
+                    level: 'H',
+                    foreground: '#091834',
+                    background: '#ffffff'
+                });
+            }
+        }
+
         function displayIssuedTicket(record) {
             document.getElementById('ticket-name').textContent = record.fullName;
             document.getElementById('ticket-nid').textContent = record.nationalId;
@@ -1357,6 +1841,241 @@
             document.getElementById('iftar-form-container').scrollIntoView({ behavior: 'smooth' });
         }
 
+        /* =========================================================
+           18) كشف الإدارة: كل التسجيلات + كل الحسابات (للمدير فقط)
+           البيانات تُقرأ من قاعدة البيانات المشتركة عبر دالة آمنة،
+           وأي كتابة تمر بنفس التحقق من الدور على السيرفر.
+        ========================================================= */
+        async function openAdminRosterModal() {
+            document.getElementById('admin-roster-modal').classList.remove('hidden');
+            await renderAdminTables();
+        }
+
+        function closeAdminRosterModal() {
+            document.getElementById('admin-roster-modal').classList.add('hidden');
+        }
+
+        function loadingRow(cols, text) {
+            return `<tr><td colspan="${cols}" class="p-4 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin ml-1"></i> ${text || 'جاري تحميل البيانات...'}
+            </td></tr>`;
+        }
+
+        async function renderAdminTables() {
+            const iftarTbody = document.getElementById('admin-iftar-tbody');
+            const usersTbody = document.getElementById('admin-users-tbody');
+            if (!iftarTbody || !usersTbody) return;
+
+            iftarTbody.innerHTML = loadingRow(7);
+            usersTbody.innerHTML = loadingRow(6);
+
+            let data;
+            try {
+                data = await Store.adminData();
+            } catch (err) {
+                const msg = esc(err.message || 'تعذّر تحميل كشف الإدارة.');
+                iftarTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-red-300">${msg}</td></tr>`;
+                usersTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-red-300">${msg}</td></tr>`;
+                showToastMessage(err.message || 'تعذّر تحميل كشف الإدارة.', true);
+                return;
+            }
+
+            adminCache = data;
+            const registrants = data.bookings || [];
+            const users = data.accounts || [];
+
+            document.getElementById('admin-iftar-count').textContent = registrants.length;
+            document.getElementById('admin-users-count').textContent = users.length;
+
+            if (registrants.length === 0) {
+                iftarTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">لا يوجد مسجلون في الإفطار الرمضاني بعد.</td></tr>`;
+            } else {
+                iftarTbody.innerHTML = registrants.map((r, idx) => `
+                    <tr class="hover:bg-slate-900/60">
+                        <td class="p-3 font-black text-yellow-400">${esc(r.bookingCode)}</td>
+                        <td class="p-3 font-bold text-white">${esc(r.fullName)}</td>
+                        <td class="p-3 font-mono">${esc(r.nationalId)}</td>
+                        <td class="p-3 font-mono">${esc(r.phone)}</td>
+                        <td class="p-3 font-bold text-sky-400">${esc(r.glcId)}</td>
+                        <td class="p-3 text-slate-400">${esc(r.timestamp || '-')}</td>
+                        <td class="p-3 text-center whitespace-nowrap">
+                            <button type="button" onclick="openEditModal('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-bold ml-1 cursor-pointer">تعديل</button>
+                            <button type="button" onclick="deleteRecord('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold cursor-pointer">حذف</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            if (users.length === 0) {
+                usersTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">لا يوجد حسابات مسجلة بعد.</td></tr>`;
+            } else {
+                usersTbody.innerHTML = users.map((u, idx) => `
+                    <tr class="hover:bg-slate-900/60">
+                        <td class="p-3 font-bold text-white">${esc(u.name)}</td>
+                        <td class="p-3 font-bold ${u.isAdmin ? 'text-yellow-400' : 'text-sky-300'}">${esc(u.role)}</td>
+                        <td class="p-3 font-mono">${esc(u.glcId)}</td>
+                        <td class="p-3 font-mono">${esc(u.email || u.phone || '-')}</td>
+                        <td class="p-3 text-slate-400">${esc(u.createdAt || '-')}</td>
+                        <td class="p-3 text-center whitespace-nowrap">
+                            <button type="button" onclick="openEditModal('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-bold ml-1 cursor-pointer">تعديل</button>
+                            <button type="button" onclick="deleteRecord('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold cursor-pointer">حذف</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function openEditModal(type, idx) {
+            document.getElementById('edit-type').value = type;
+            document.getElementById('edit-index').value = idx;
+
+            if (type === 'iftar') {
+                const item = adminCache.bookings[idx];
+                if (!item) return;
+                document.getElementById('edit-modal-title').textContent = `تعديل بيانات الحجز (${item.bookingCode})`;
+                document.getElementById('edit-nid-wrapper').classList.remove('hidden');
+                document.getElementById('edit-name').value = item.fullName;
+                document.getElementById('edit-nid').value = item.nationalId;
+                document.getElementById('edit-contact').value = item.phone;
+                document.getElementById('edit-glcid').value = item.glcId;
+            } else {
+                const user = adminCache.accounts[idx];
+                if (!user) return;
+                document.getElementById('edit-modal-title').textContent = `تعديل بيانات الحساب`;
+                document.getElementById('edit-nid-wrapper').classList.add('hidden');
+                document.getElementById('edit-name').value = user.name;
+                document.getElementById('edit-contact').value = user.email || user.phone || '';
+                document.getElementById('edit-glcid').value = user.glcId;
+            }
+
+            document.getElementById('edit-record-modal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-record-modal').classList.add('hidden');
+        }
+
+        async function saveEditedRecord(e) {
+            e.preventDefault();
+
+            const type = document.getElementById('edit-type').value;
+            const idx = parseInt(document.getElementById('edit-index').value, 10);
+            const nameVal = document.getElementById('edit-name').value.trim();
+            const contactVal = document.getElementById('edit-contact').value.trim();
+            const glcVal = document.getElementById('edit-glcid').value.trim();
+            const nidVal = document.getElementById('edit-nid').value.trim();
+
+            const record = type === 'iftar' ? adminCache.bookings[idx] : adminCache.accounts[idx];
+            if (!record) {
+                closeEditModal();
+                showToastMessage('السجل غير موجود، أعد تحميل الكشف.', true);
+                return;
+            }
+
+            const btn = document.querySelector('#edit-record-form button[type="submit"]');
+            const origBtnHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الحفظ...</span>`;
+            }
+
+            try {
+                if (type === 'iftar') {
+                    await Store.adminUpdateBooking(record, {
+                        fullName: nameVal,
+                        nationalId: nidVal,
+                        phone: contactVal,
+                        glcId: glcVal
+                    });
+                } else {
+                    await Store.adminUpdateAccount(record, {
+                        fullName: nameVal,
+                        contact: contactVal,
+                        glcId: glcVal
+                    });
+                }
+
+                closeEditModal();
+                await renderAdminTables();
+                showToastMessage('تم حفظ التعديلات بنجاح.');
+            } catch (err) {
+                showToastMessage(err.message || 'تعذّر حفظ التعديلات.', true);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origBtnHtml;
+                }
+            }
+        }
+
+        async function deleteRecord(type, idx) {
+            const record = type === 'iftar' ? adminCache.bookings[idx] : adminCache.accounts[idx];
+            if (!record) {
+                showToastMessage('السجل غير موجود، أعد تحميل الكشف.', true);
+                return;
+            }
+
+            try {
+                if (type === 'iftar') {
+                    await Store.adminDeleteBooking(record);
+                } else {
+                    await Store.adminDeleteAccount(record);
+                }
+                await renderAdminTables();
+                if (type === 'iftar') await updateIftarCapacityUI();
+                showToastMessage('تم حذف السجل بنجاح.');
+            } catch (err) {
+                showToastMessage(err.message || 'تعذّر حذف السجل.', true);
+            }
+        }
+
+        async function exportIftarCSV() {
+            const csvCell = (value) => {
+                const s = String(value === null || value === undefined ? '' : value);
+                return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+            };
+            const headers = ['كود الحجز', 'الإسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'وقت التسجيل'];
+            let rows = [];
+
+            if (Store.isCloud()) {
+                // التصدير يمر بدالة محمية على السيرفر (admin/glc/mp فقط) وتُسجَّل في سجل التدقيق
+                let data;
+                try {
+                    data = await Store._rpc('app_admin_export_rows', { p_token: (currentAccount && currentAccount.token) || null });
+                } catch (err) {
+                    showToastMessage(err.message || 'تعذّر تحميل البيانات للتصدير.', true);
+                    return;
+                }
+                if (!data || data.status !== 'ok') {
+                    showToastMessage((data && data.message) || 'غير مصرح لك بالتصدير.', true);
+                    return;
+                }
+                rows = (data.rows || []).map(r => [r[0], r[1], `'${r[2]}`, `'${r[3]}`, r[4], formatStamp(r[5])]);
+            } else {
+                let list = adminCache.bookings || [];
+                if (list.length === 0) {
+                    try {
+                        list = (await Store.adminData()).bookings || [];
+                    } catch (err) {
+                        showToastMessage(err.message || 'تعذّر تحميل البيانات للتصدير.', true);
+                        return;
+                    }
+                }
+                rows = list.map(r => [r.bookingCode, r.fullName, `'${r.nationalId}`, `'${r.phone}`, r.glcId, r.timestamp]);
+            }
+
+            if (rows.length === 0) {
+                showToastMessage('لا توجد بيانات للتصدير حالياً.', true);
+                return;
+            }
+
+            const csvContent = '\uFEFF' + [headers, ...rows].map(row => row.map(csvCell).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Ramadan-Iftar-2027-Registrants.csv';
+            link.click();
+        }
         // Export Full Invitation Card Image (Entire Card, Not Just QR)
         async function downloadFullTicketCard() {
             const ticketEl = document.getElementById('printable-ticket');
@@ -1460,159 +2179,6 @@
             }
         }
 
-        // =========================================================
-        // ADMIN ROSTER MODAL (VIEW, EDIT, DELETE, EXPORT CSV)
-        // =========================================================
-        function openAdminRosterModal() {
-            renderAdminTables();
-            document.getElementById('admin-roster-modal').classList.remove('hidden');
-        }
-
-        function closeAdminRosterModal() {
-            document.getElementById('admin-roster-modal').classList.add('hidden');
-        }
-
-        function renderAdminTables() {
-            const registrants = getRegistrants();
-            const users = getUsersDB();
-
-            document.getElementById('admin-iftar-count').textContent = registrants.length;
-            document.getElementById('admin-users-count').textContent = users.length;
-
-            const iftarTbody = document.getElementById('admin-iftar-tbody');
-            if (registrants.length === 0) {
-                iftarTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">لا يوجد مسجلون في الإفطار الرمضاني بعد.</td></tr>`;
-            } else {
-                iftarTbody.innerHTML = registrants.map((r, idx) => `
-                    <tr class="hover:bg-slate-900/60">
-                        <td class="p-3 font-black text-yellow-400">${r.bookingCode}</td>
-                        <td class="p-3 font-bold text-white">${r.fullName}</td>
-                        <td class="p-3 font-mono">${r.nationalId}</td>
-                        <td class="p-3 font-mono">${r.phone}</td>
-                        <td class="p-3 font-bold text-sky-400">${r.glcId}</td>
-                        <td class="p-3 text-slate-400">${r.timestamp || '-'}</td>
-                        <td class="p-3 text-center whitespace-nowrap">
-                            <button type="button" onclick="openEditModal('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-bold ml-1 cursor-pointer">تعديل</button>
-                            <button type="button" onclick="deleteRecord('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold cursor-pointer">حذف</button>
-                        </td>
-                    </tr>
-                `).join('');
-            }
-
-            const usersTbody = document.getElementById('admin-users-tbody');
-            if (users.length === 0) {
-                usersTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">لا يوجد حسابات مسجلة بعد.</td></tr>`;
-            } else {
-                usersTbody.innerHTML = users.map((u, idx) => `
-                    <tr class="hover:bg-slate-900/60">
-                        <td class="p-3 font-bold text-white">${u.name}</td>
-                        <td class="p-3 font-bold ${u.isAdmin ? 'text-yellow-400' : 'text-sky-300'}">${u.role}</td>
-                        <td class="p-3 font-mono">${u.glcId}</td>
-                        <td class="p-3 font-mono">${u.email || u.phone || '-'}</td>
-                        <td class="p-3 text-slate-400">${u.createdAt || '-'}</td>
-                        <td class="p-3 text-center whitespace-nowrap">
-                            <button type="button" onclick="openEditModal('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-bold ml-1 cursor-pointer">تعديل</button>
-                            <button type="button" onclick="deleteRecord('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold cursor-pointer">حذف</button>
-                        </td>
-                    </tr>
-                `).join('');
-            }
-        }
-
-        function openEditModal(type, idx) {
-            document.getElementById('edit-type').value = type;
-            document.getElementById('edit-index').value = idx;
-
-            if (type === 'iftar') {
-                const item = getRegistrants()[idx];
-                if (!item) return;
-                document.getElementById('edit-modal-title').textContent = `تعديل بيانات الحجز (${item.bookingCode})`;
-                document.getElementById('edit-nid-wrapper').classList.remove('hidden');
-                document.getElementById('edit-name').value = item.fullName;
-                document.getElementById('edit-nid').value = item.nationalId;
-                document.getElementById('edit-contact').value = item.phone;
-                document.getElementById('edit-glcid').value = item.glcId;
-            } else {
-                const user = getUsersDB()[idx];
-                if (!user) return;
-                document.getElementById('edit-modal-title').textContent = `تعديل بيانات الحساب`;
-                document.getElementById('edit-nid-wrapper').classList.add('hidden');
-                document.getElementById('edit-name').value = user.name;
-                document.getElementById('edit-contact').value = user.email || user.phone || '';
-                document.getElementById('edit-glcid').value = user.glcId;
-            }
-
-            document.getElementById('edit-record-modal').classList.remove('hidden');
-        }
-
-        function closeEditModal() {
-            document.getElementById('edit-record-modal').classList.add('hidden');
-        }
-
-        function saveEditedRecord(e) {
-            e.preventDefault();
-            const type = document.getElementById('edit-type').value;
-            const idx = parseInt(document.getElementById('edit-index').value, 10);
-            const nameVal = document.getElementById('edit-name').value.trim();
-            const contactVal = document.getElementById('edit-contact').value.trim();
-            const glcVal = document.getElementById('edit-glcid').value.trim();
-
-            if (type === 'iftar') {
-                const list = getRegistrants();
-                if (list[idx]) {
-                    list[idx].fullName = nameVal;
-                    list[idx].nationalId = document.getElementById('edit-nid').value.trim();
-                    list[idx].phone = contactVal;
-                    list[idx].glcId = glcVal;
-                    saveRegistrants(list);
-                }
-            } else {
-                const users = getUsersDB();
-                if (users[idx]) {
-                    users[idx].name = nameVal;
-                    if (users[idx].email) users[idx].email = contactVal;
-                    else users[idx].phone = contactVal;
-                    users[idx].glcId = glcVal;
-                    saveUsersDB(users);
-                }
-            }
-
-            closeEditModal();
-            renderAdminTables();
-            showToastMessage('تم حفظ التعديلات بنجاح.');
-        }
-
-        function deleteRecord(type, idx) {
-            if (type === 'iftar') {
-                const list = getRegistrants();
-                list.splice(idx, 1);
-                saveRegistrants(list);
-                updateIftarCapacityUI();
-            } else {
-                const users = getUsersDB();
-                users.splice(idx, 1);
-                saveUsersDB(users);
-            }
-            renderAdminTables();
-            showToastMessage('تم حذف السجل بنجاح.');
-        }
-
-        function exportIftarCSV() {
-            const list = getRegistrants();
-            if (list.length === 0) {
-                showToastMessage('لا توجد بيانات للتصدير حالياً.', true);
-                return;
-            }
-            const headers = ['كود الحجز', 'الإسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'وقت التسجيل'];
-            const rows = list.map(r => [r.bookingCode, r.fullName, `'${r.nationalId}`, `'${r.phone}`, r.glcId, r.timestamp]);
-            const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.join(',')).join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = 'Ramadan-Iftar-2027-Registrants.csv';
-            link.click();
-        }
-
         // Profile Modal Controls
         function openUserProfileModal() {
             document.getElementById('user-profile-modal').classList.remove('hidden');
@@ -1656,19 +2222,21 @@
             grid.innerHTML = html;
         }
 
-        // Initialize App on Load
-        window.addEventListener('DOMContentLoaded', () => {
+        /* =========================================================
+           19) تشغيل الموقع
+        ========================================================= */
+        window.addEventListener('DOMContentLoaded', async () => {
             renderManagementMembers();
             calculatePaint();
             updateIftarCapacityUI();
 
             try {
-                const savedUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
-                if (savedUser && savedUser.name) {
-                    enterMainApp(savedUser);
+                const account = await Store.restore();
+                if (account && account.name) {
+                    enterMainApp(account);
                 }
-            } catch (e) {
-                // Stay on Auth Gateway
+            } catch (err) {
+                console.warn('[Modern Paints] تعذّر استرجاع الجلسة السابقة:', err);
             }
         });
     </script>
