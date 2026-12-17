@@ -242,8 +242,8 @@
             <!-- LOGIN FORM -->
             <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف أو ID GLC أو البريد الإلكتروني</label>
-                    <input id="login_identifier" type="text" required placeholder="أدخل رقم الهاتف أو ID GLC" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف أو البريد الإلكتروني</label>
+                    <input id="login_identifier" type="text" required placeholder="أدخل رقم الهاتف أو البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
@@ -285,12 +285,6 @@
                             <input id="signup_phone" type="tel" maxlength="11" inputmode="numeric" placeholder="01012345678" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
                         </div>
                     </div>
-                </div>
-
-                <!-- ID GLC Field (Always Visible) -->
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">رقم ID GLC *</label>
-                    <input id="signup_glcid" type="text" required placeholder="أدخل رقم ID GLC الخاص بك" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
                 </div>
 
                 <!-- Password for Standard Members -->
@@ -903,10 +897,6 @@
                                 <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف (واتساب) *</label>
                                 <input id="reg_phone" type="tel" maxlength="11" inputmode="numeric" required placeholder="01xxxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
                             </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم ID GLC *</label>
-                                <input id="reg_glc_id" type="text" required placeholder="أدخل رقم ID GLC" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-yellow-400 outline-none text-sm text-white" />
-                            </div>
                         </div>
 
                         <!-- Registration Policy & Terms Section (Directly Before Submit Button) -->
@@ -1017,8 +1007,8 @@
                                         </div>
                                     </div>
 
-                                    <!-- Phone & Official Sponsor GLC -->
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <!-- Phone -->
+                                    <div class="grid grid-cols-1 gap-3">
                                         <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/90 border border-[#d4af37]/70 shadow-sm">
                                             <div class="w-9 h-9 rounded-full bg-[#091834] text-yellow-400 flex items-center justify-center shrink-0 text-sm">
                                                 <i class="fa-solid fa-phone"></i>
@@ -1026,16 +1016,6 @@
                                             <div>
                                                 <div class="text-[10px] font-bold text-amber-700">رقم الهاتف</div>
                                                 <div id="ticket-phone" class="text-xs sm:text-sm font-black text-[#091834]" dir="ltr">—</div>
-                                            </div>
-                                        </div>
-
-                                        <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/90 border border-[#d4af37]/70 shadow-sm">
-                                            <div class="w-9 h-9 rounded-full bg-[#091834] text-white font-black text-[10px] flex items-center justify-center shrink-0">
-                                                GLC
-                                            </div>
-                                            <div>
-                                                <div class="text-[10px] font-bold text-amber-700">الراعي الرسمي <span class="text-red-600 font-black">GLC</span></div>
-                                                <div id="ticket-glcid" class="text-xs sm:text-sm font-black text-[#091834]" dir="ltr">—</div>
                                             </div>
                                         </div>
                                     </div>
@@ -1194,7 +1174,7 @@
             <div class="mt-5 flex flex-wrap items-center gap-2">
                 <div class="relative flex items-center w-full sm:w-80">
                     <i class="fa-solid fa-magnifying-glass absolute right-3 text-slate-400 text-xs pointer-events-none"></i>
-                    <input id="dash-search" type="search" oninput="renderDashTable()" placeholder="ابحث بالاسم أو الكود أو التليفون أو GLC أو الرقم القومي" class="w-full pr-9 pl-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white placeholder:text-slate-500" />
+                    <input id="dash-search" type="search" oninput="renderDashTable()" placeholder="ابحث بالاسم أو الكود أو التليفون أو الرقم القومي" class="w-full pr-9 pl-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white placeholder:text-slate-500" />
                 </div>
                 <input id="dash-date" type="date" onchange="renderDashTable()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white" />
                 <button type="button" onclick="clearDashFilters()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">مسح الفلاتر</button>
@@ -1212,7 +1192,6 @@
                             <th class="p-3">الإسم الرباعي</th>
                             <th class="p-3">الرقم القومي</th>
                             <th class="p-3">التليفون</th>
-                            <th class="p-3">ID GLC</th>
                             <th class="p-3">وقت التسجيل</th>
                             <th class="p-3">الصلاحية</th>
                             <th class="p-3 text-center">إجراءات</th>
@@ -1349,7 +1328,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">رقم ID GLC</label>
-                    <input id="edit-glcid" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
+                    <input id="edit-glcid" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-3">
                     <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">إلغاء</button>
@@ -2096,13 +2075,7 @@
         ========================================================= */
         async function sendCompanyOTP() {
             const role = document.getElementById('signup_role').value;
-            const glcId = document.getElementById('signup_glcid').value.trim();
             const email = document.getElementById('signup_company_email').value.trim().toLowerCase();
-
-            if (!glcId) {
-                showAuthAlert('يرجى إدخال رقم ID GLC أولاً قبل إرسال رمز التحقق.');
-                return;
-            }
             if (!email || !email.includes('@')) {
                 showAuthAlert('يرجى إدخال بريد إلكتروني صحيح لاستلام رسالة OTP.');
                 return;
@@ -2128,7 +2101,6 @@
                     `رمز تأكيد حساب الإدارة (${role}) - OTP: ${generatedCompanyOTP}`,
                     {
                         role: role,
-                        glc_id: glcId,
                         admin_email: email,
                         otp_code: generatedCompanyOTP,
                         message: `رمز التحقق (OTP) لتفعيل حساب الإدارة الخاص بـ ${role} هو: ${generatedCompanyOTP}`
@@ -2155,13 +2127,7 @@
             if (signupLock) return;
 
             const role = document.getElementById('signup_role').value;
-            const glcId = document.getElementById('signup_glcid').value.trim();
             const isAdminRole = !!COMPANY_ROLES[role];
-
-            if (!glcId) {
-                showAuthAlert('يرجى إدخال رقم ID GLC.');
-                return;
-            }
 
             const submitBtn = document.getElementById('signup-submit-btn');
             const origBtnHtml = submitBtn.innerHTML;
@@ -2200,7 +2166,6 @@
                     fullName: fullName,
                     nationalId: nationalId,
                     phone: phone,
-                    glcId: glcId,
                     password: password,
                     email: ''
                 });
@@ -2306,7 +2271,6 @@
                     if (user.name) document.getElementById('reg_fullname').value = user.name;
                     if (user.nationalId) document.getElementById('reg_national_id').value = user.nationalId;
                     if (user.phone) document.getElementById('reg_phone').value = user.phone;
-                    if (user.glcId) document.getElementById('reg_glc_id').value = user.glcId;
                 }
             }
 
@@ -2415,7 +2379,6 @@
                 const fullName = document.getElementById('reg_fullname').value.trim();
                 const nationalId = document.getElementById('reg_national_id').value.trim();
                 const phone = document.getElementById('reg_phone').value.trim();
-                const glcId = document.getElementById('reg_glc_id').value.trim();
                 const agreed = document.getElementById('reg_terms_agree').checked;
 
                 if (!agreed) {
@@ -2432,7 +2395,7 @@
                 }
 
                 // فحص السعة + تكرار الرقم القومي + توليد الكود (على السيرفر في وضع Supabase)
-                const result = await Store.bookIftar({ fullName, nationalId, phone, glcId });
+                const result = await Store.bookIftar({ fullName, nationalId, phone });
 
                 if (result.status === 'closed') {
                     await updateIftarCapacityUI();
@@ -2464,7 +2427,6 @@
                         full_name: fullName,
                         national_id: nationalId,
                         phone: phone,
-                        glc_id: glcId,
                         terms_accepted: 'نعم - موافق على الشروط العشرة',
                         registered_at: result.booking.timestamp
                     }
@@ -2500,12 +2462,11 @@
             document.getElementById('ticket-name').textContent = record.fullName;
             document.getElementById('ticket-nid').textContent = record.nationalId;
             document.getElementById('ticket-phone').textContent = record.phone;
-            document.getElementById('ticket-glcid').textContent = record.glcId;
             document.getElementById('qr-below-name').textContent = record.fullName;
             document.getElementById('ticket-id').textContent = record.bookingCode;
             document.getElementById('banner-booking-code').textContent = record.bookingCode;
 
-            const qrPayload = `Modern Paints School | Ramadan Iftar 2027\nCode: ${record.bookingCode}\nName: ${record.fullName}\nNID: ${record.nationalId}\nPhone: ${record.phone}\nGLC ID: ${record.glcId}`;
+            const qrPayload = `Modern Paints School | Ramadan Iftar 2027\nCode: ${record.bookingCode}\nName: ${record.fullName}\nNID: ${record.nationalId}\nPhone: ${record.phone}`;
             renderQRCode(qrPayload);
 
             const wrapper = document.getElementById('ticket-result-wrapper');
@@ -2669,7 +2630,7 @@
             try {
                 data = await Store.adminData();
             } catch (e) {
-                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-red-300">${esc(e.message || 'تعذّر تحميل البيانات.')}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-red-300">${esc(e.message || 'تعذّر تحميل البيانات.')}</td></tr>`;
                 return;
             }
             adminCache = data;
@@ -2742,7 +2703,7 @@
                 const isNumeric = /^[0-9]+$/.test(q);
                 const fieldsOf = function (r) {
                     return [normSearch(r.b.bookingCode), normSearch(r.b.fullName), normSearch(r.b.nationalId),
-                            normSearch(r.b.phone), normSearch(r.b.glcId)];
+                            normSearch(r.b.phone)];
                 };
                 const exact = rows.filter(function (r) { return fieldsOf(r).indexOf(q) !== -1; });
                 const prefix = rows.filter(function (r) { return fieldsOf(r).some(function (f) { return f.indexOf(q) === 0; }); });
@@ -2754,7 +2715,7 @@
             if (info) info.textContent = (q || date) ? ('نتائج: ' + rows.length + ' من ' + dashRows.length) : ('إجمالي: ' + dashRows.length);
 
             if (!rows.length) {
-                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">لا توجد نتائج مطابقة.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">لا توجد نتائج مطابقة.</td></tr>`;
                 return;
             }
 
@@ -2775,7 +2736,6 @@
                     <td class="p-3 font-bold text-white">${esc(b.fullName)}</td>
                     <td class="p-3 font-mono">${esc(b.nationalId)}</td>
                     <td class="p-3 font-mono">${esc(b.phone)}</td>
-                    <td class="p-3 font-bold text-sky-400">${esc(b.glcId || '-')}</td>
                     <td class="p-3 text-slate-400 whitespace-nowrap">${esc(b.timestamp || '-')}</td>
                     <td class="p-3 font-bold ${roleClass}">${esc(ROLE_LABELS[roleKey] || roleKey)}</td>
                     <td class="p-3 text-center whitespace-nowrap">
@@ -3198,7 +3158,7 @@
                 const s = String(value === null || value === undefined ? '' : value);
                 return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
             };
-            const headers = ['كود الحجز', 'الإسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'ID GLC', 'وقت التسجيل'];
+            const headers = ['كود الحجز', 'الإسم الرباعي', 'الرقم القومي', 'رقم الهاتف', 'وقت التسجيل'];
             let rows = [];
 
             if (Store.isCloud()) {
@@ -3214,7 +3174,7 @@
                     showToastMessage((data && data.message) || 'غير مصرح لك بالتصدير.', true);
                     return;
                 }
-                rows = (data.rows || []).map(r => [r[0], r[1], `'${r[2]}`, `'${r[3]}`, r[4], formatStamp(r[5])]);
+                rows = (data.rows || []).map(r => [r[0], r[1], `'${r[2]}`, `'${r[3]}`, formatStamp(r[4])]);
             } else {
                 let list = adminCache.bookings || [];
                 if (list.length === 0) {
@@ -3225,7 +3185,7 @@
                         return;
                     }
                 }
-                rows = list.map(r => [r.bookingCode, r.fullName, `'${r.nationalId}`, `'${r.phone}`, r.glcId, r.timestamp]);
+                rows = list.map(r => [r.bookingCode, r.fullName, `'${r.nationalId}`, `'${r.phone}`, r.timestamp]);
             }
 
             if (rows.length === 0) {
@@ -3310,7 +3270,6 @@
                 const fullName = document.getElementById('ticket-name')?.textContent || '';
                 const nid = document.getElementById('ticket-nid')?.textContent || '';
                 const phone = document.getElementById('ticket-phone')?.textContent || '';
-                const glcId = document.getElementById('ticket-glcid')?.textContent || '';
 
                 ctx.fillStyle = '#091834';
                 ctx.font = 'bold 24px Cairo, Arial';
@@ -3322,7 +3281,6 @@
                 ctx.fillText(`الإسم الرباعي: ${fullName}`, 920, 350);
                 ctx.fillText(`الرقم القومي: ${nid}`, 920, 435);
                 ctx.fillText(`رقم الهاتف: ${phone}`, 920, 520);
-                ctx.fillText(`ID GLC: ${glcId}`, 920, 605);
 
                 ctx.fillStyle = '#156b2c';
                 ctx.fillRect(60, 750, 880, 95);
