@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#091834" />
+    <title>لا يوجد اتصال — مدرسة الدهانات والديكورات الحديثة</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; text-align: center; padding: 24px;
+            color: #e2e8f0; background-color: #07142b;
+            background-image: radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.14) 0%, transparent 45%),
+                              radial-gradient(circle at 80% 80%, rgba(250, 204, 21, 0.10) 0%, transparent 50%);
+        }
+        .card { max-width: 420px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(250, 204, 21, 0.35);
+                border-radius: 24px; padding: 32px 24px; box-shadow: 0 18px 45px -18px rgba(0, 0, 0, 0.85); }
+        .mark { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 23px;
+                background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+                display: flex; align-items: center; justify-content: center; font-size: 30px; }
+        h1 { font-size: 20px; margin: 0 0 10px; color: #facc15; }
+        p { font-size: 14px; line-height: 1.8; margin: 0 0 22px; color: #cbd5e1; }
+        button { border: 0; cursor: pointer; padding: 12px 26px; border-radius: 16px; font-weight: 800; font-size: 14px;
+                 color: #0b1220; background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #ca8a04 100%); font-family: inherit; }
+        small { display: block; margin-top: 18px; font-size: 11px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="mark">🖌️</div>
+        <h1>لا يوجد اتصال بالإنترنت</h1>
+        <p>يبدو إن النت فصل. لما يرجع، اضغط «حاول تاني» وهتلاقي كل حاجة زي ما هي.</p>
+        <button onclick="location.reload()">حاول تاني</button>
+        <small>مدرسة الدهانات والديكورات الحديثة — برعاية GLC Paints</small>
+    </div>
+</body>
+</html>
