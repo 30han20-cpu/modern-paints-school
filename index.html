@@ -195,12 +195,13 @@
             box-shadow: 0 18px 45px -18px rgba(0,0,0,.85); background: #0b1a33; }
         .school-banner-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center center; }
         @media (max-width: 640px) {
-            .school-banner-wrap { border-radius: 1.1rem; }
+            #school-banner { padding-left: 0; padding-right: 0; }
+            .school-banner-wrap { border-radius: 0; border-left: 0; border-right: 0; }
         }
         /* ===== خلفية مطموسة خلف الهيدر ===== */
         .header-bg-blur { position: absolute; inset: -12px; z-index: 0; pointer-events: none;
-            background-image: linear-gradient(rgba(3,10,24,.80), rgba(3,10,24,.88)), url('/assets/banner-blur.jpg');
-            background-size: cover; background-position: center; filter: blur(14px) saturate(1.05); opacity: .9; }
+            background-image: linear-gradient(rgba(3,10,24,.58), rgba(3,10,24,.72)), url('/assets/banner-blur.jpg');
+            background-size: cover; background-position: center; filter: blur(16px) saturate(1.15); opacity: 1; }
         header > *:not(.header-bg-blur) { position: relative; z-index: 1; }
     </style>
 </head>
@@ -355,7 +356,7 @@
     <div id="main-app-shell" class="hidden flex-1 flex flex-col">
 
         <!-- Sticky Top Navbar -->
-        <header class="sticky top-0 z-50 bg-slate-950/60 backdrop-blur-xl border-b border-slate-800/90 overflow-hidden">
+        <header class="sticky top-0 z-50 bg-slate-950/40 backdrop-blur-xl border-b border-slate-800/90 overflow-hidden">
             <div class="header-bg-blur" aria-hidden="true"></div>
             <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <!-- Brand -->
