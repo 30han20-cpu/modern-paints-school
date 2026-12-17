@@ -387,6 +387,12 @@
                         <span>كشف الإدارة</span>
                     </button>
 
+                    <!-- My Ticket Button (any signed-in member) -->
+                    <button id="nav-my-ticket-btn" onclick="showMyTicket()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/30 text-xs font-black items-center gap-1.5 transition-all cursor-pointer">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>اعرض كارتك</span>
+                    </button>
+
                     <!-- User Profile / Logout -->
                     <button onclick="openUserProfileModal()" class="px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 hover:bg-sky-500/25 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-user-check"></i>
@@ -860,6 +866,17 @@
                 </div>
 
                 <!-- Registration Form Box -->
+                <div id="my-booking-banner" class="hidden mb-6 rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-sm text-emerald-200 font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="my-booking-banner-text">عندك حجز مؤكد في الإفطار.</span>
+                    </div>
+                    <button type="button" onclick="showMyTicket()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>اعرض كارتك</span>
+                    </button>
+                </div>
+
                 <div id="iftar-form-container" class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl">
                     <form id="iftar-registration-form" onsubmit="handleIftarRegistration(event)" class="space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1856,6 +1873,23 @@
                 if (data.status === 'existing') return { status: 'existing', booking: bookingFromCloudRow(data.booking) };
                 if (data.status === 'created') return { status: 'created', booking: bookingFromCloudRow(data.booking) };
                 throw new Error(data.message || 'تعذّر إتمام الحجز، حاول مرة أخرى.');
+            },
+
+            // حجز صاحب التوكن — الدالة على السيرفر لا تقبل أي معرّف من المتصفح
+            async myBooking() {
+                if (!this.isCloud()) {
+                    const list = getRegistrants();
+                    const nid = (currentAccount && currentAccount.nationalId) || '';
+                    const found = list.find(r => (r.nationalId || r.national_id) === nid);
+                    if (!found) return { status: 'none' };
+                    return { status: 'ok', booking: bookingFromLocalRow(found, list.indexOf(found)) };
+                }
+                const data = await this._rpc('app_my_booking', {
+                    p_token: (currentAccount && currentAccount.token) || null
+                });
+                if (!data) throw new Error('لم يصل رد من قاعدة البيانات.');
+                if (data.status === 'ok') return { status: 'ok', booking: bookingFromCloudRow(data.booking) };
+                return { status: data.status || 'error', message: data.message };
             }
         };
 
@@ -2079,6 +2113,9 @@
                     adminBtn.classList.remove('flex');
                 }
 
+                // زرار «اعرض كارتك» + حالة الحجز
+                refreshMyBookingState();
+
                 // تعبئة نموذج الإفطار للأعضاء
                 if (!user.isAdmin) {
                     if (user.name) document.getElementById('reg_fullname').value = user.name;
@@ -2094,6 +2131,7 @@
         async function logoutCurrentUser() {
             await Store.logout();
             currentAccount = null;
+            refreshMyBookingState();
             closeUserProfileModal();
             document.getElementById('main-app-shell').classList.add('hidden');
             document.getElementById('auth-gateway').classList.remove('hidden');
@@ -2280,6 +2318,56 @@
             document.getElementById('iftar-registration-form').reset();
             document.getElementById('ticket-result-wrapper').classList.add('hidden');
             document.getElementById('iftar-form-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* ---- حالة «كارتك»: عرض كارت الحجز بعد الدخول ---- */
+        async function refreshMyBookingState() {
+            const btn = document.getElementById('nav-my-ticket-btn');
+            const banner = document.getElementById('my-booking-banner');
+            const bannerText = document.getElementById('my-booking-banner-text');
+
+            if (!currentAccount) {
+                if (btn) { btn.classList.add('hidden'); btn.classList.remove('flex'); }
+                if (banner) banner.classList.add('hidden');
+                return;
+            }
+
+            if (btn) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
+
+            try {
+                const res = await Store.myBooking();
+                if (res && res.status === 'ok' && res.booking) {
+                    if (banner) banner.classList.remove('hidden');
+                    if (bannerText) bannerText.textContent = `عندك حجز مؤكد — كود الحجز (${res.booking.bookingCode}).`;
+                } else if (banner) {
+                    banner.classList.add('hidden');
+                }
+            } catch (e) {
+                console.warn('[Modern Paints] تعذّر تحميل حالة الحجز:', e);
+            }
+        }
+
+        async function showMyTicket() {
+            if (!currentAccount) {
+                showToastMessage('سجّل الدخول الأول لعرض كارت الحجز.', true);
+                return;
+            }
+            try {
+                const res = await Store.myBooking();
+                if (res && res.status === 'ok' && res.booking) {
+                    displayIssuedTicket(res.booking);
+                    return;
+                }
+                if (res && res.status === 'invalid') {
+                    showToastMessage('انتهت الجلسة. يرجى تسجيل الدخول من جديد.', true);
+                    return;
+                }
+                showToastMessage('مافيش حجز باسم حسابك لحد الآن. سجّل من قسم «إفطار رمضان 2027».', true);
+                const form = document.getElementById('iftar-registration-form');
+                if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (e) {
+                showToastMessage(e.message || 'تعذّر تحميل كارت الحجز.', true);
+            }
         }
 
         /* =========================================================
