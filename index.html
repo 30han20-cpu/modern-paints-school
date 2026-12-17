@@ -16,6 +16,12 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#091834" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="مدرسة الدهانات" />
     <title>مدرسة الدهانات والديكورات الحديثة | برعاية GLC Paints</title>
 
     <!-- Google Fonts: Cairo -->
@@ -3368,6 +3374,16 @@
                 console.warn('[Modern Paints] تعذّر استرجاع الجلسة السابقة:', err);
             }
         });
+    </script>
+    <!-- تسجيل Service Worker (تثبيت الموقع كتطبيق) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function (err) {
+                    console.warn('[MPS] فشل تسجيل service worker:', err);
+                });
+            });
+        }
     </script>
 </body>
 </html>
