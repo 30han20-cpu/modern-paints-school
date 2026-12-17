@@ -189,6 +189,19 @@
             height: 100%;
             object-fit: contain;
         }
+
+        /* ===== بانر المدرسة (البوستر) ===== */
+        .school-banner-wrap { border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(212,175,55,.45);
+            box-shadow: 0 18px 45px -18px rgba(0,0,0,.85); background: #0b1a33; }
+        .school-banner-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center center; }
+        @media (max-width: 640px) {
+            .school-banner-wrap { border-radius: 1.1rem; }
+        }
+        /* ===== خلفية مطموسة خلف الهيدر ===== */
+        .header-bg-blur { position: absolute; inset: -12px; z-index: 0; pointer-events: none;
+            background-image: linear-gradient(rgba(3,10,24,.80), rgba(3,10,24,.88)), url('/public/banner-blur.jpg');
+            background-size: cover; background-position: center; filter: blur(14px) saturate(1.05); opacity: .9; }
+        header > *:not(.header-bg-blur) { position: relative; z-index: 1; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-yellow-400 selection:text-slate-950">
@@ -342,7 +355,8 @@
     <div id="main-app-shell" class="hidden flex-1 flex flex-col">
 
         <!-- Sticky Top Navbar -->
-        <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/90">
+        <header class="sticky top-0 z-50 bg-slate-950/60 backdrop-blur-xl border-b border-slate-800/90 overflow-hidden">
+            <div class="header-bg-blur" aria-hidden="true"></div>
             <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <!-- Brand -->
                 <a href="#home" class="flex items-center gap-3">
@@ -414,6 +428,22 @@
                 </div>
             </div>
         </header>
+
+        <!-- School Banner (Poster) -->
+        <section id="school-banner" class="px-4 pt-4 sm:pt-6 pb-1">
+            <div class="max-w-7xl mx-auto">
+                <div class="school-banner-wrap">
+                    <picture>
+                        <source media="(max-width: 640px)" srcset="/public/banner-800.webp" type="image/webp" />
+                        <source media="(max-width: 640px)" srcset="/public/banner-1100.jpg" type="image/jpeg" />
+                        <source srcset="/public/banner.webp" type="image/webp" />
+                        <img src="/public/banner-1100.jpg"
+                             alt="بوستر مدرسة الدهانات والديكورات الحديثة — برعاية GLC Paints والوكيل الإعلاني MP Define"
+                             width="1536" height="1024" loading="lazy" decoding="async" class="school-banner-img" />
+                    </picture>
+                </div>
+            </div>
+        </section>
 
         <!-- Hero Section -->
         <section id="home" class="relative py-14 sm:py-20 px-4 islamic-pattern-bg border-b border-slate-800/80">
