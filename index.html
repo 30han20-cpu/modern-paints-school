@@ -841,7 +841,7 @@
                         <i class="fa-solid fa-star-and-crescent"></i> الملتقى الرمضاني السنوي
                     </span>
                     <h2 class="text-2xl sm:text-4xl font-black text-white">التسجيل في الإفطار الرمضاني 2027</h2>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-2">
+                    <p id="seats-counter-line" class="text-xs sm:text-sm text-slate-300 mt-2">
                         الحد الأقصى للحضور المعتمد <span id="max-seats-label" class="text-yellow-400 font-black">200 مقعد فقط</span> • متبقي الآن: <span id="remaining-seats-badge" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-black">200 مقعد</span>
                     </p>
                 </div>
@@ -2253,6 +2253,7 @@
             const formBox = document.getElementById('iftar-form-container');
             const capCountDisplay = document.getElementById('capacity-count-display');
             const maxLabel = document.getElementById('max-seats-label');
+            const counterLine = document.getElementById('seats-counter-line');
 
             if (badge) badge.textContent = `${remaining} مقعد`;
             if (capCountDisplay) capCountDisplay.textContent = count;
@@ -2264,6 +2265,7 @@
             if (closedBox) closedBox.classList.toggle('hidden', !showClosed);
             if (fullBox) fullBox.classList.toggle('hidden', !showFull);
             if (formBox) formBox.classList.toggle('hidden', showClosed || showFull);
+            if (counterLine) counterLine.classList.toggle('hidden', showClosed);
         }
 
         // توليد كود الحجز المتسلسل (يُستخدم في الوضع المحلي فقط، السيرفر يولّده في وضع Supabase)
