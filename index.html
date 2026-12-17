@@ -848,7 +848,7 @@
                     </span>
                     <h2 class="text-2xl sm:text-4xl font-black text-white">التسجيل في الإفطار الرمضاني 2027</h2>
                     <p class="text-xs sm:text-sm text-slate-300 mt-2">
-                        الحد الأقصى للحضور المعتمد <span class="text-yellow-400 font-black">200 مقعد فقط</span> • متبقي الآن: <span id="remaining-seats-badge" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-black">200 مقعد</span>
+                        الحد الأقصى للحضور المعتمد <span id="max-seats-label" class="text-yellow-400 font-black">200 مقعد فقط</span> • متبقي الآن: <span id="remaining-seats-badge" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-black">200 مقعد</span>
                     </p>
                 </div>
 
@@ -861,6 +861,17 @@
                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl mx-auto">
                         نشكركم على اهتمامكم ومشاركتكم، ونأسف لإبلاغكم بأن العدد المحدد لحضور إفطار رمضان 2027 قد اكتمل (<span id="capacity-count-display" class="font-black text-yellow-400">200</span>).<br/>
                         نتمنى لكم حظًا أوفر في المناسبات القادمة، ونسعد دائمًا بوجودكم معنا.<br/>
+                        <span class="text-yellow-400 font-black block mt-2">كل عام وأنتم بخير 🌙 — Modern Paints School</span>
+                    </p>
+                </div>
+
+                <div id="registration-closed-box" class="hidden glass-panel rounded-3xl p-8 text-center border-2 border-amber-500/50 shadow-2xl mb-8">
+                    <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-solid fa-circle-pause"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-amber-300 mb-3">عذرًا، لا يوجد تسجيل في الوقت الحالي</h3>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl mx-auto">
+                        التسجيل موقوف من الإدارة. تابعنا قريبًا إن شاء الله.<br/>
                         <span class="text-yellow-400 font-black block mt-2">كل عام وأنتم بخير 🌙 — Modern Paints School</span>
                     </p>
                 </div>
@@ -1143,6 +1154,18 @@
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2 sm:gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-3">
+                <button type="button" id="registration-toggle-btn" onclick="toggleRegistration()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer">
+                    التسجيل شغال
+                </button>
+                <div class="flex items-center gap-2">
+                    <label class="text-[11px] font-bold text-slate-300">عدد المقاعد</label>
+                    <input id="capacity-input" type="number" min="1" inputmode="numeric" class="w-24 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white" />
+                    <button type="button" onclick="saveCapacity()" class="px-3 py-2 rounded-xl gold-gradient-bg text-slate-950 text-xs font-black cursor-pointer">حفظ</button>
+                </div>
+                <span id="settings-hint" class="text-[11px] text-slate-400"></span>
             </div>
 
             <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
@@ -1678,7 +1701,8 @@
                 const data = await this._rpc('app_public_stats', {});
                 return {
                     booked: Number((data && data.booked) || 0),
-                    capacity: Number((data && data.capacity) || MAX_IFTAR_CAPACITY)
+                    capacity: Number((data && data.capacity) || MAX_IFTAR_CAPACITY),
+                    isOpen: (data && data.is_open) !== false
                 };
             },
 
@@ -1981,7 +2005,8 @@
                     p_token: (currentAccount && currentAccount.token) || null
                 });
                 if (!data) throw new Error('لم يصل رد من قاعدة البيانات.');
-                if (data.status === 'full') return { status: 'full' };
+                if (data.status === 'closed') return { status: 'closed', message: data.message };
+                if (data.status === 'full') return { status: 'full', capacity: data.capacity };
                 if (data.status === 'existing') return { status: 'existing', booking: bookingFromCloudRow(data.booking) };
                 if (data.status === 'created') return { status: 'created', booking: bookingFromCloudRow(data.booking) };
                 throw new Error(data.message || 'تعذّر إتمام الحجز، حاول مرة أخرى.');
@@ -2026,6 +2051,30 @@
                 });
                 if (!data || data.status !== 'ok') return [];
                 return data.rows || [];
+            },
+
+            // تشغيل / إيقاف التسجيل (أدمن فقط)
+            async setRegistration(isOpen) {
+                if (!this.isCloud()) return { ok: false, message: 'الوضع المحلي لا يدعم هذا الإعداد.' };
+                const data = await this._rpc('app_admin_set_registration', {
+                    p_token: (currentAccount && currentAccount.token) || null,
+                    p_open: !!isOpen
+                });
+                if (!data) return { ok: false, message: 'لم يصل رد من قاعدة البيانات.' };
+                if (data.status === 'ok') return { ok: true, isOpen: data.is_open };
+                return { ok: false, status: data.status, message: data.message };
+            },
+
+            // تعديل سعة المقاعد (أدمن فقط)
+            async setCapacity(capacity) {
+                if (!this.isCloud()) return { ok: false, message: 'الوضع المحلي لا يدعم هذا الإعداد.' };
+                const data = await this._rpc('app_admin_set_capacity', {
+                    p_token: (currentAccount && currentAccount.token) || null,
+                    p_capacity: capacity
+                });
+                if (!data) return { ok: false, message: 'لم يصل رد من قاعدة البيانات.' };
+                if (data.status === 'ok') return { ok: true, capacity: data.capacity };
+                return { ok: false, status: data.status, message: data.message };
             }
         };
 
@@ -2304,11 +2353,13 @@
         async function updateIftarCapacityUI() {
             let count = 0;
             let capacity = MAX_IFTAR_CAPACITY;
+            let isOpen = true;
 
             try {
                 const stats = await Store.stats();
                 count = stats.booked;
                 capacity = stats.capacity || MAX_IFTAR_CAPACITY;
+                isOpen = stats.isOpen !== false;
             } catch (err) {
                 console.warn('[Modern Paints] تعذّر قراءة عدد المسجلين:', err);
                 return;
@@ -2318,19 +2369,21 @@
 
             const badge = document.getElementById('remaining-seats-badge');
             const fullBox = document.getElementById('capacity-full-box');
+            const closedBox = document.getElementById('registration-closed-box');
             const formBox = document.getElementById('iftar-form-container');
             const capCountDisplay = document.getElementById('capacity-count-display');
+            const maxLabel = document.getElementById('max-seats-label');
 
             if (badge) badge.textContent = `${remaining} مقعد`;
             if (capCountDisplay) capCountDisplay.textContent = count;
+            if (maxLabel) maxLabel.textContent = `${capacity} مقعد فقط`;
 
-            if (count >= capacity) {
-                fullBox.classList.remove('hidden');
-                formBox.classList.add('hidden');
-            } else {
-                fullBox.classList.add('hidden');
-                formBox.classList.remove('hidden');
-            }
+            const showClosed = !isOpen;
+            const showFull = isOpen && count >= capacity;
+
+            if (closedBox) closedBox.classList.toggle('hidden', !showClosed);
+            if (fullBox) fullBox.classList.toggle('hidden', !showFull);
+            if (formBox) formBox.classList.toggle('hidden', showClosed || showFull);
         }
 
         // توليد كود الحجز المتسلسل (يُستخدم في الوضع المحلي فقط، السيرفر يولّده في وضع Supabase)
@@ -2381,9 +2434,15 @@
                 // فحص السعة + تكرار الرقم القومي + توليد الكود (على السيرفر في وضع Supabase)
                 const result = await Store.bookIftar({ fullName, nationalId, phone, glcId });
 
+                if (result.status === 'closed') {
+                    await updateIftarCapacityUI();
+                    showToastMessage(result.message || 'عذرًا، لا يوجد تسجيل في الوقت الحالي — التسجيل موقوف من الإدارة.', true);
+                    return;
+                }
+
                 if (result.status === 'full') {
                     await updateIftarCapacityUI();
-                    showToastMessage('عذراً، اكتمل العدد المسموح به للتسجيل (200) للتو!', true);
+                    showToastMessage('عذراً، اكتمل العدد المسموح به للتسجيل للتو!', true);
                     return;
                 }
 
@@ -2582,6 +2641,7 @@
         ========================================================= */
         const ROLE_LABELS = { admin: 'أدمن', glc: 'GLC', mp: 'MP Define', member: 'عضو' };
         let dashRows = [];
+        let dashStats = { booked: 0, capacity: MAX_IFTAR_CAPACITY, isOpen: true };
 
         function isDashboardOpen() {
             const el = document.getElementById('admin-dashboard');
@@ -2614,6 +2674,18 @@
             }
             adminCache = data;
             dashRows = data.bookings || [];
+
+            try {
+                const stats = await Store.stats();
+                dashStats = {
+                    booked: stats.booked,
+                    capacity: stats.capacity || MAX_IFTAR_CAPACITY,
+                    isOpen: stats.isOpen !== false
+                };
+            } catch (e) {
+                dashStats = { booked: dashRows.length, capacity: MAX_IFTAR_CAPACITY, isOpen: true };
+            }
+            renderDashSettings();
             renderDashKpis(data);
             renderDashTable();
             renderDashChart();
@@ -2633,8 +2705,9 @@
             const bookings = data.bookings || [];
             const accounts = data.accounts || [];
             const total = bookings.length;
-            const free = Math.max(0, MAX_IFTAR_CAPACITY - total);
-            const occ = Math.round((total / MAX_IFTAR_CAPACITY) * 100);
+            const cap = dashStats.capacity || MAX_IFTAR_CAPACITY;
+            const free = Math.max(0, cap - total);
+            const occ = Math.round((total / cap) * 100);
             const today = dashLocalDate(new Date().toISOString());
             const todayCount = bookings.filter(function (b) { return dashLocalDate(b.createdAtRaw) === today; }).length;
 
@@ -2713,6 +2786,72 @@
                     </td>
                 </tr>`;
             }).join('');
+        }
+
+        function renderDashSettings() {
+            const btn = document.getElementById('registration-toggle-btn');
+            const input = document.getElementById('capacity-input');
+            const hint = document.getElementById('settings-hint');
+            const open = dashStats.isOpen !== false;
+
+            if (btn) {
+                btn.textContent = open ? 'التسجيل شغال — اضغط للإيقاف' : 'التسجيل موقوف — اضغط للتشغيل';
+                btn.className = open
+                    ? 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer'
+                    : 'px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black cursor-pointer';
+            }
+            if (input && document.activeElement !== input) input.value = dashStats.capacity;
+            if (hint) hint.textContent = 'المسجلين الحاليين: ' + dashStats.booked + ' — أقل سعة مسموحة: ' + dashStats.booked;
+        }
+
+        async function toggleRegistration() {
+            const open = dashStats.isOpen !== false;
+            const question = open
+                ? 'إيقاف التسجيل في الإفطار؟ أي حد هيحاول يسجل هيتقاله إن التسجيل موقوف من الإدارة.'
+                : 'تشغيل التسجيل من جديد؟';
+            if (!window.confirm(question)) return;
+
+            try {
+                const res = await Store.setRegistration(!open);
+                if (!res || !res.ok) {
+                    showToastMessage((res && res.message) || 'تعذّر تغيير حالة التسجيل.', true);
+                    return;
+                }
+                showToastMessage(res.isOpen ? 'تم تشغيل التسجيل.' : 'تم إيقاف التسجيل.');
+                await loadAdminDashboard();
+                await updateIftarCapacityUI();
+            } catch (e) {
+                showToastMessage(e.message || 'تعذّر تغيير حالة التسجيل.', true);
+            }
+        }
+
+        async function saveCapacity() {
+            const input = document.getElementById('capacity-input');
+            const value = parseInt(input && input.value, 10);
+
+            if (!value || value < 1) {
+                showToastMessage('يرجى إدخال عدد مقاعد صحيح.', true);
+                return;
+            }
+            if (value === dashStats.capacity) {
+                showToastMessage('السعة الحالية هي ' + value + ' بالفعل.');
+                return;
+            }
+            if (!window.confirm('تغيير سعة المقاعد إلى ' + value + '؟')) return;
+
+            try {
+                const res = await Store.setCapacity(value);
+                if (!res || !res.ok) {
+                    showToastMessage((res && res.message) || 'تعذّر تعديل السعة.', true);
+                    renderDashSettings();
+                    return;
+                }
+                showToastMessage('تم تحديث السعة إلى ' + res.capacity + '.');
+                await loadAdminDashboard();
+                await updateIftarCapacityUI();
+            } catch (e) {
+                showToastMessage(e.message || 'تعذّر تعديل السعة.', true);
+            }
         }
 
         async function dashDeleteBooking(idx) {
