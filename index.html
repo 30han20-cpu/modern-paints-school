@@ -1249,7 +1249,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="relative flex items-center w-full sm:w-72">
                         <i class="fa-solid fa-magnifying-glass absolute right-3 text-slate-400 text-xs pointer-events-none"></i>
-                        <input id="admin-search" type="search" oninput="filterAdminRoster()" placeholder="ابحث بالاسم أو الكود أو التليفون أو GLC أو الرقم القومي" class="w-full pr-9 pl-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white placeholder:text-slate-500" />
+                        <input id="admin-search" type="search" oninput="filterAdminRoster()" placeholder="ابحث بالاسم أو الكود أو التليفون أو الرقم القومي" class="w-full pr-9 pl-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white placeholder:text-slate-500" />
                     </div>
                     <span id="admin-search-info" class="text-[11px] font-bold text-yellow-300"></span>
                     <button type="button" onclick="exportIftarCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer">
@@ -1273,7 +1273,6 @@
                                 <th class="p-3">الإسم الرباعي</th>
                                 <th class="p-3">الرقم القومي</th>
                                 <th class="p-3">رقم الهاتف</th>
-                                <th class="p-3">ID GLC</th>
                                 <th class="p-3">وقت التسجيل</th>
                                 <th class="p-3 text-center">إجراءات</th>
                             </tr>
@@ -1292,7 +1291,6 @@
                             <tr>
                                 <th class="p-3">الإسم / الجهة</th>
                                 <th class="p-3">التخصص</th>
-                                <th class="p-3">ID GLC</th>
                                 <th class="p-3">الهاتف / البريد</th>
                                 <th class="p-3">تاريخ الإنشاء</th>
                                 <th class="p-3 text-center">إجراءات</th>
@@ -1326,10 +1324,6 @@
                     <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف أو البريد</label>
                     <input id="edit-contact" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">رقم ID GLC</label>
-                    <input id="edit-glcid" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm" />
-                </div>
                 <div class="flex items-center justify-end gap-2 pt-3">
                     <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">إلغاء</button>
                     <button type="submit" class="px-5 py-2 rounded-xl gold-gradient-bg text-slate-950 text-xs font-black cursor-pointer">حفظ التعديلات</button>
@@ -1348,7 +1342,6 @@
             </div>
             <h3 id="profile-modal-name" class="text-lg font-black text-white">—</h3>
             <p id="profile-modal-role" class="text-xs font-bold text-yellow-400 mt-1">—</p>
-            <p id="profile-modal-glc" class="text-xs text-slate-300 mt-2">ID GLC: —</p>
 
             <div class="flex flex-col gap-2.5 mt-6">
                 <button type="button" onclick="logoutCurrentUser()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black cursor-pointer">
@@ -1769,7 +1762,7 @@
                 }
 
                 if (users.some(u => (payload.phone && u.phone === payload.phone) || (payload.glcId && u.glcId === payload.glcId))) {
-                    return { ok: false, status: 'duplicate', message: 'رقم الهاتف أو ID GLC مسجل مسبقاً. يمكنك تسجيل الدخول مباشرة.' };
+                    return { ok: false, status: 'duplicate', message: 'رقم الهاتف مسجل مسبقاً. يمكنك تسجيل الدخول مباشرة.' };
                 }
 
                 const record = {
@@ -1896,7 +1889,7 @@
                 const token = currentAccount && currentAccount.token;
                 const data = await this._rpc('app_admin_update_booking', {
                     p_token: token, p_id: record.id, p_name: patch.fullName,
-                    p_national_id: patch.nationalId, p_phone: patch.phone, p_glc_id: patch.glcId
+                    p_national_id: patch.nationalId, p_phone: patch.phone, p_glc_id: patch.glcId || null
                 });
                 if (!data || data.status !== 'ok') throw new Error((data && data.message) || 'تعذّر حفظ التعديل.');
                 return true;
@@ -1931,7 +1924,7 @@
                 const token = currentAccount && currentAccount.token;
                 const data = await this._rpc('app_admin_update_account', {
                     p_token: token, p_id: record.id, p_full_name: patch.fullName,
-                    p_contact: patch.contact, p_glc_id: patch.glcId
+                    p_contact: patch.contact, p_glc_id: patch.glcId || null
                 });
                 if (!data || data.status !== 'ok') throw new Error((data && data.message) || 'تعذّر حفظ التعديل.');
                 return true;
@@ -2251,7 +2244,6 @@
                 document.getElementById('nav-user-name').textContent = firstName;
                 document.getElementById('profile-modal-name').textContent = user.name;
                 document.getElementById('profile-modal-role').textContent = user.role;
-                document.getElementById('profile-modal-glc').textContent = `ID GLC: ${user.glcId}`;
 
                 // زرار كشف الإدارة للمدير فقط
                 const adminBtn = document.getElementById('nav-admin-roster-btn');
@@ -2995,8 +2987,8 @@
                 data = await Store.adminData();
             } catch (err) {
                 const msg = esc(err.message || 'تعذّر تحميل كشف الإدارة.');
-                iftarTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-red-300">${msg}</td></tr>`;
-                usersTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-red-300">${msg}</td></tr>`;
+                iftarTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-red-300">${msg}</td></tr>`;
+                usersTbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-red-300">${msg}</td></tr>`;
                 showToastMessage(err.message || 'تعذّر تحميل كشف الإدارة.', true);
                 return;
             }
@@ -3010,7 +3002,7 @@
             filterAdminRoster();
 
             if (registrants.length === 0) {
-                iftarTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">لا يوجد مسجلون في الإفطار الرمضاني بعد.</td></tr>`;
+                iftarTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">لا يوجد مسجلون في الإفطار الرمضاني بعد.</td></tr>`;
             } else {
                 iftarTbody.innerHTML = registrants.map((r, idx) => `
                     <tr class="hover:bg-slate-900/60">
@@ -3018,7 +3010,6 @@
                         <td class="p-3 font-bold text-white">${esc(r.fullName)}</td>
                         <td class="p-3 font-mono">${esc(r.nationalId)}</td>
                         <td class="p-3 font-mono">${esc(r.phone)}</td>
-                        <td class="p-3 font-bold text-sky-400">${esc(r.glcId)}</td>
                         <td class="p-3 text-slate-400">${esc(r.timestamp || '-')}</td>
                         <td class="p-3 text-center whitespace-nowrap">
                             <button type="button" onclick="viewAdminBookingCard(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 font-bold ml-1 cursor-pointer">اعرض</button>
@@ -3030,13 +3021,12 @@
             }
 
             if (users.length === 0) {
-                usersTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">لا يوجد حسابات مسجلة بعد.</td></tr>`;
+                usersTbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">لا يوجد حسابات مسجلة بعد.</td></tr>`;
             } else {
                 usersTbody.innerHTML = users.map((u, idx) => `
                     <tr class="hover:bg-slate-900/60">
                         <td class="p-3 font-bold text-white">${esc(u.name)}</td>
                         <td class="p-3 font-bold ${u.isAdmin ? 'text-yellow-400' : 'text-sky-300'}">${esc(u.role)}</td>
-                        <td class="p-3 font-mono">${esc(u.glcId)}</td>
                         <td class="p-3 font-mono">${esc(u.email || u.phone || '-')}</td>
                         <td class="p-3 text-slate-400">${esc(u.createdAt || '-')}</td>
                         <td class="p-3 text-center whitespace-nowrap">
@@ -3061,7 +3051,6 @@
                 document.getElementById('edit-name').value = item.fullName;
                 document.getElementById('edit-nid').value = item.nationalId;
                 document.getElementById('edit-contact').value = item.phone;
-                document.getElementById('edit-glcid').value = item.glcId;
             } else {
                 const user = adminCache.accounts[idx];
                 if (!user) return;
@@ -3069,7 +3058,6 @@
                 document.getElementById('edit-nid-wrapper').classList.add('hidden');
                 document.getElementById('edit-name').value = user.name;
                 document.getElementById('edit-contact').value = user.email || user.phone || '';
-                document.getElementById('edit-glcid').value = user.glcId;
             }
 
             document.getElementById('edit-record-modal').classList.remove('hidden');
@@ -3086,7 +3074,6 @@
             const idx = parseInt(document.getElementById('edit-index').value, 10);
             const nameVal = document.getElementById('edit-name').value.trim();
             const contactVal = document.getElementById('edit-contact').value.trim();
-            const glcVal = document.getElementById('edit-glcid').value.trim();
             const nidVal = document.getElementById('edit-nid').value.trim();
 
             const record = type === 'iftar' ? adminCache.bookings[idx] : adminCache.accounts[idx];
@@ -3108,14 +3095,12 @@
                     await Store.adminUpdateBooking(record, {
                         fullName: nameVal,
                         nationalId: nidVal,
-                        phone: contactVal,
-                        glcId: glcVal
+                        phone: contactVal
                     });
                 } else {
                     await Store.adminUpdateAccount(record, {
                         fullName: nameVal,
-                        contact: contactVal,
-                        glcId: glcVal
+                        contact: contactVal
                     });
                 }
 
