@@ -382,7 +382,7 @@
                     </button>
 
                     <!-- Admin Roster Button (Visible ONLY for GLC & MP Define Admin Accounts) -->
-                    <button id="nav-admin-roster-btn" onclick="openAdminRosterModal()" class="hidden px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 hover:bg-amber-500/30 text-xs font-black items-center gap-1.5 transition-all cursor-pointer">
+                    <button id="nav-admin-roster-btn" onclick="openAdminDashboard()" class="hidden px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 hover:bg-amber-500/30 text-xs font-black items-center gap-1.5 transition-all cursor-pointer">
                         <i class="fa-solid fa-table-list"></i>
                         <span>كشف الإدارة</span>
                     </button>
@@ -1125,6 +1125,97 @@
     <!-- =========================================================
          ADMIN ROSTER MODAL (GLC & MP DEFINE ONLY)
     ========================================================== -->
+    <div id="admin-dashboard" class="fixed inset-0 z-[130] hidden overflow-y-auto bg-slate-950/98 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-yellow-400/30">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gauge-high text-yellow-400"></i>
+                        <span>لوحة التحكم</span>
+                    </h2>
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1">مدرسة الدهانات والديكورات الحديثة — إفطار رمضان 2027</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="loadAdminDashboard()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-rotate"></i><span>تحديث</span>
+                    </button>
+                    <button type="button" onclick="closeAdminDashboard()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+                <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-yellow-400/25">
+                    <div class="text-[11px] font-bold text-slate-400">إجمالي المسجلين</div>
+                    <div id="kpi-total" class="text-2xl font-black text-yellow-400 mt-1">0</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-emerald-400/25">
+                    <div class="text-[11px] font-bold text-slate-400">مقاعد فاضية</div>
+                    <div id="kpi-free" class="text-2xl font-black text-emerald-400 mt-1">0</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-sky-400/25">
+                    <div class="text-[11px] font-bold text-slate-400">نسبة الإشغال</div>
+                    <div id="kpi-occupancy" class="text-2xl font-black text-sky-400 mt-1">0%</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-violet-400/25">
+                    <div class="text-[11px] font-bold text-slate-400">تسجيلات النهاردة</div>
+                    <div id="kpi-today" class="text-2xl font-black text-violet-300 mt-1">0</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-slate-700 col-span-2 lg:col-span-1">
+                    <div class="text-[11px] font-bold text-slate-400">إجمالي الحسابات</div>
+                    <div id="kpi-accounts" class="text-2xl font-black text-white mt-1">0</div>
+                </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+                <div class="relative flex items-center w-full sm:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 text-slate-400 text-xs pointer-events-none"></i>
+                    <input id="dash-search" type="search" oninput="renderDashTable()" placeholder="ابحث بالاسم أو الكود أو التليفون أو GLC أو الرقم القومي" class="w-full pr-9 pl-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white placeholder:text-slate-500" />
+                </div>
+                <input id="dash-date" type="date" onchange="renderDashTable()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white" />
+                <button type="button" onclick="clearDashFilters()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">مسح الفلاتر</button>
+                <span id="dash-info" class="text-[11px] font-bold text-yellow-300"></span>
+                <button type="button" onclick="exportIftarCSV()" class="w-full sm:w-auto sm:mr-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-excel"></i><span>تصدير CSV</span>
+                </button>
+            </div>
+
+            <div class="mt-4 overflow-x-auto rounded-2xl border border-slate-800">
+                <table class="w-full text-right text-xs">
+                    <thead class="bg-slate-900 text-yellow-400 font-black">
+                        <tr>
+                            <th class="p-3">كود الحجز</th>
+                            <th class="p-3">الإسم الرباعي</th>
+                            <th class="p-3">الرقم القومي</th>
+                            <th class="p-3">التليفون</th>
+                            <th class="p-3">ID GLC</th>
+                            <th class="p-3">وقت التسجيل</th>
+                            <th class="p-3">الصلاحية</th>
+                            <th class="p-3 text-center">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dash-tbody" class="divide-y divide-slate-800 bg-slate-950/70 text-slate-200"></tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
+                <div class="glass-panel rounded-2xl p-4 border border-slate-800">
+                    <h3 class="text-sm font-black text-yellow-400 mb-3">التسجيلات آخر 14 يوم</h3>
+                    <div id="dash-chart" class="flex items-end gap-1.5 h-40"></div>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 border border-slate-800">
+                    <h3 class="text-sm font-black text-yellow-400 mb-3">آخر العمليات</h3>
+                    <div class="max-h-40 overflow-y-auto">
+                        <table class="w-full text-right text-[11px]">
+                            <tbody id="dash-audit-tbody" class="divide-y divide-slate-800 text-slate-300"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="admin-card-modal" class="fixed inset-0 z-[120] hidden bg-slate-950/95 backdrop-blur-md overflow-y-auto p-4">
         <div class="max-w-4xl mx-auto my-6">
             <div class="flex items-center justify-between gap-3 pb-3">
@@ -1543,7 +1634,8 @@
                 nationalId: row.national_id || '',
                 phone: row.phone || '',
                 glcId: row.glc_id || '',
-                timestamp: formatStamp(row.created_at)
+                timestamp: formatStamp(row.created_at),
+                createdAtRaw: row.created_at || ''
             };
         }
 
@@ -1910,6 +2002,30 @@
                 if (!data) throw new Error('لم يصل رد من قاعدة البيانات.');
                 if (data.status === 'ok') return { status: 'ok', booking: bookingFromCloudRow(data.booking) };
                 return { status: data.status || 'error', message: data.message };
+            },
+
+            // تغيير دور حساب (أدمن فقط — التحقق النهائي على السيرفر)
+            async setRole(accountId, role) {
+                if (!this.isCloud()) return { ok: false, message: 'الوضع المحلي لا يدعم تغيير الأدوار.' };
+                const data = await this._rpc('app_admin_set_role', {
+                    p_token: (currentAccount && currentAccount.token) || null,
+                    p_account_id: accountId,
+                    p_role: role
+                });
+                if (!data) return { ok: false, message: 'لم يصل رد من قاعدة البيانات.' };
+                if (data.status === 'ok') return { ok: true, role: data.role };
+                return { ok: false, status: data.status, message: data.message };
+            },
+
+            // سجل آخر العمليات (أدمن فقط)
+            async adminAudit(limit) {
+                if (!this.isCloud()) return [];
+                const data = await this._rpc('app_admin_audit', {
+                    p_token: (currentAccount && currentAccount.token) || null,
+                    p_limit: limit || 30
+                });
+                if (!data || data.status !== 'ok') return [];
+                return data.rows || [];
             }
         };
 
@@ -2146,6 +2262,10 @@
             }
 
             updateIftarCapacityUI();
+
+            if (/^\/admin\/?$/i.test(location.pathname) && currentAccount && currentAccount.roleKey === 'admin') {
+                openAdminDashboard();
+            }
         }
 
         async function logoutCurrentUser() {
@@ -2410,6 +2530,269 @@
             </td></tr>`;
         }
 
+        // ---- ترقية / تنزيل حساب (أدمن فقط) ----
+        function applySelfRole(newRole) {
+            if (!currentAccount) return;
+            currentAccount.roleKey = newRole;
+            currentAccount.isAdmin = ADMIN_ROLES.includes(newRole);
+            try { localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentAccount)); } catch (e) {}
+
+            const adminBtn = document.getElementById('nav-admin-roster-btn');
+            if (adminBtn) {
+                if (currentAccount.isAdmin) {
+                    adminBtn.classList.remove('hidden');
+                    adminBtn.classList.add('flex');
+                } else {
+                    adminBtn.classList.add('hidden');
+                    adminBtn.classList.remove('flex');
+                }
+            }
+        }
+
+        async function toggleAccountAdmin(idx) {
+            const account = (adminCache.accounts || [])[idx];
+            if (!account) return;
+
+            const targetRole = account.roleKey === 'admin' ? 'member' : 'admin';
+            const isSelf = !!(currentAccount && currentAccount.id === account.id);
+            const question = targetRole === 'admin'
+                ? 'ترقية «' + account.name + '» لمشرف (أدمن)؟ هيقدر يفتح لوحة التحكم ويعدّل ويحذف.'
+                : 'تنزيل «' + account.name + '» من الأدمن لعضو عادي؟';
+            const warning = isSelf ? '\n\nتنبيه: ده حسابك انت — بعد التنزيل هتفقد الوصول للوحة التحكم.' : '';
+
+            if (!window.confirm(question + warning)) return;
+
+            try {
+                const res = await Store.setRole(account.id, targetRole);
+                if (!res || !res.ok) {
+                    showToastMessage((res && res.message) || 'تعذّر تغيير الدور.', true);
+                    return;
+                }
+                showToastMessage(targetRole === 'admin' ? 'تمت الترقية لمشرف.' : 'تم تنزيل الحساب لعضو عادي.');
+                if (isSelf) applySelfRole(targetRole);
+                await renderAdminTables();
+                if (isDashboardOpen()) await loadAdminDashboard();
+            } catch (err) {
+                showToastMessage(err.message || 'تعذّر تغيير الدور.', true);
+            }
+        }
+
+        /* =========================================================
+           لوحة التحكم (/admin)
+        ========================================================= */
+        const ROLE_LABELS = { admin: 'أدمن', glc: 'GLC', mp: 'MP Define', member: 'عضو' };
+        let dashRows = [];
+
+        function isDashboardOpen() {
+            const el = document.getElementById('admin-dashboard');
+            return !!el && !el.classList.contains('hidden');
+        }
+
+        function openAdminDashboard() {
+            if (!currentAccount || currentAccount.roleKey !== 'admin') {
+                showToastMessage('غير مصرح لك بالدخول للوحة التحكم.', true);
+                return;
+            }
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            loadAdminDashboard();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+        }
+
+        async function loadAdminDashboard() {
+            const tbody = document.getElementById('dash-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = loadingRow(8);
+            let data;
+            try {
+                data = await Store.adminData();
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-red-300">${esc(e.message || 'تعذّر تحميل البيانات.')}</td></tr>`;
+                return;
+            }
+            adminCache = data;
+            dashRows = data.bookings || [];
+            renderDashKpis(data);
+            renderDashTable();
+            renderDashChart();
+            loadDashAudit();
+        }
+
+        function dashLocalDate(raw) {
+            if (!raw) return '';
+            const d = new Date(raw);
+            if (isNaN(d.getTime())) return '';
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return d.getFullYear() + '-' + m + '-' + day;
+        }
+
+        function renderDashKpis(data) {
+            const bookings = data.bookings || [];
+            const accounts = data.accounts || [];
+            const total = bookings.length;
+            const free = Math.max(0, MAX_IFTAR_CAPACITY - total);
+            const occ = Math.round((total / MAX_IFTAR_CAPACITY) * 100);
+            const today = dashLocalDate(new Date().toISOString());
+            const todayCount = bookings.filter(function (b) { return dashLocalDate(b.createdAtRaw) === today; }).length;
+
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-free').textContent = free;
+            document.getElementById('kpi-occupancy').textContent = occ + '%';
+            document.getElementById('kpi-today').textContent = todayCount;
+            document.getElementById('kpi-accounts').textContent = accounts.length;
+        }
+
+        function dashAccountForBooking(b) {
+            const accounts = adminCache.accounts || [];
+            return accounts.find(function (a) {
+                return (b.nationalId && a.nationalId === b.nationalId) ||
+                       (b.glcId && a.glcId && String(a.glcId).toLowerCase() === String(b.glcId).toLowerCase());
+            }) || null;
+        }
+
+        function renderDashTable() {
+            const tbody = document.getElementById('dash-tbody');
+            if (!tbody) return;
+
+            const searchEl = document.getElementById('dash-search');
+            const dateEl = document.getElementById('dash-date');
+            const q = normSearch(searchEl ? searchEl.value : '');
+            const date = dateEl ? dateEl.value : '';
+
+            let rows = dashRows.map(function (b, idx) { return { b: b, idx: idx, acc: dashAccountForBooking(b) }; });
+            if (date) rows = rows.filter(function (r) { return dashLocalDate(r.b.createdAtRaw) === date; });
+
+            if (q) {
+                const isNumeric = /^[0-9]+$/.test(q);
+                const fieldsOf = function (r) {
+                    return [normSearch(r.b.bookingCode), normSearch(r.b.fullName), normSearch(r.b.nationalId),
+                            normSearch(r.b.phone), normSearch(r.b.glcId)];
+                };
+                const exact = rows.filter(function (r) { return fieldsOf(r).indexOf(q) !== -1; });
+                const prefix = rows.filter(function (r) { return fieldsOf(r).some(function (f) { return f.indexOf(q) === 0; }); });
+                const sub = rows.filter(function (r) { return fieldsOf(r).some(function (f) { return f.indexOf(q) !== -1; }); });
+                rows = isNumeric ? (exact.length ? exact : (prefix.length ? prefix : sub)) : sub;
+            }
+
+            const info = document.getElementById('dash-info');
+            if (info) info.textContent = (q || date) ? ('نتائج: ' + rows.length + ' من ' + dashRows.length) : ('إجمالي: ' + dashRows.length);
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">لا توجد نتائج مطابقة.</td></tr>`;
+                return;
+            }
+
+            const canManageRoles = !!(currentAccount && currentAccount.roleKey === 'admin');
+
+            tbody.innerHTML = rows.map(function (r) {
+                const b = r.b;
+                const acc = r.acc;
+                const roleKey = acc ? acc.roleKey : 'member';
+                const accIdx = acc ? (adminCache.accounts || []).indexOf(acc) : -1;
+                const roleClass = roleKey === 'admin' ? 'text-amber-300' : (roleKey === 'member' ? 'text-slate-300' : 'text-sky-300');
+                const roleBtn = (canManageRoles && accIdx >= 0)
+                    ? `<button type="button" onclick="toggleAccountAdmin(${accIdx})" class="px-2.5 py-1 rounded-lg ${roleKey === 'admin' ? 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30' : 'bg-violet-500/20 text-violet-300 hover:bg-violet-500/30'} font-bold ml-1 cursor-pointer">${roleKey === 'admin' ? 'شيل الأدمن' : 'خليه أدمن'}</button>`
+                    : '';
+                return `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="p-3 font-black text-yellow-400">${esc(b.bookingCode)}</td>
+                    <td class="p-3 font-bold text-white">${esc(b.fullName)}</td>
+                    <td class="p-3 font-mono">${esc(b.nationalId)}</td>
+                    <td class="p-3 font-mono">${esc(b.phone)}</td>
+                    <td class="p-3 font-bold text-sky-400">${esc(b.glcId || '-')}</td>
+                    <td class="p-3 text-slate-400 whitespace-nowrap">${esc(b.timestamp || '-')}</td>
+                    <td class="p-3 font-bold ${roleClass}">${esc(ROLE_LABELS[roleKey] || roleKey)}</td>
+                    <td class="p-3 text-center whitespace-nowrap">
+                        <button type="button" onclick="viewAdminBookingCard(${r.idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 font-bold ml-1 cursor-pointer">اعرض</button>
+                        <button type="button" onclick="openEditModal('iftar', ${r.idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-bold ml-1 cursor-pointer">تعديل</button>
+                        <button type="button" onclick="dashDeleteBooking(${r.idx})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold ml-1 cursor-pointer">حذف</button>
+                        ${roleBtn}
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function dashDeleteBooking(idx) {
+            const record = dashRows[idx];
+            if (!record) return;
+            if (!window.confirm('حذف حجز «' + record.fullName + '» (كود ' + record.bookingCode + ')؟ لا يمكن التراجع.')) return;
+            try {
+                await Store.adminDeleteBooking(record);
+                showToastMessage('تم حذف الحجز.');
+                await loadAdminDashboard();
+                await updateIftarCapacityUI();
+            } catch (e) {
+                showToastMessage(e.message || 'تعذّر الحذف.', true);
+            }
+        }
+
+        function clearDashFilters() {
+            const s = document.getElementById('dash-search');
+            const d = document.getElementById('dash-date');
+            if (s) s.value = '';
+            if (d) d.value = '';
+            renderDashTable();
+        }
+
+        function renderDashChart() {
+            const holder = document.getElementById('dash-chart');
+            if (!holder) return;
+
+            const days = [];
+            const counts = {};
+            for (let i = 13; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const key = dashLocalDate(d.toISOString());
+                days.push(key);
+                counts[key] = 0;
+            }
+            dashRows.forEach(function (b) {
+                const k = dashLocalDate(b.createdAtRaw);
+                if (k in counts) counts[k] += 1;
+            });
+
+            const max = Math.max.apply(null, [1].concat(days.map(function (d) { return counts[d]; })));
+            holder.innerHTML = days.map(function (d) {
+                const h = Math.round((counts[d] / max) * 100);
+                const label = d.slice(8) + '/' + d.slice(5, 7);
+                return `<div class="flex-1 flex flex-col items-center justify-end gap-1 h-full">
+                    <div class="text-[9px] font-bold text-yellow-300">${counts[d] || ''}</div>
+                    <div class="w-full rounded-t-md gold-gradient-bg" style="height:${Math.max(3, h)}%"></div>
+                    <div class="text-[8px] text-slate-500 whitespace-nowrap" dir="ltr">${label}</div>
+                </div>`;
+            }).join('');
+        }
+
+        async function loadDashAudit() {
+            const tbody = document.getElementById('dash-audit-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = `<tr><td class="p-3 text-slate-500">جاري التحميل...</td></tr>`;
+            let rows = [];
+            try { rows = await Store.adminAudit(30); } catch (e) { rows = []; }
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td class="p-3 text-slate-500">لا توجد عمليات مسجلة.</td></tr>`;
+                return;
+            }
+            const actionLabels = {
+                register: 'تسجيل حساب', login_ok: 'دخول', login_failed: 'محاولة دخول فاشلة',
+                booking_created: 'تسجيل إفطار', booking_updated: 'تعديل حجز', booking_deleted: 'حذف حجز',
+                account_updated: 'تعديل حساب', account_deleted: 'حذف حساب', role_changed: 'تغيير صلاحية',
+                password_reset: 'تصفير باسورد', change_password: 'تغيير باسورد',
+                admin_view: 'فتح الكشف', admin_export: 'تصدير CSV', my_booking_view: 'عرض كارت'
+            };
+            tbody.innerHTML = rows.map(function (a) {
+                return `<tr>
+                    <td class="p-2 text-slate-400 whitespace-nowrap" dir="ltr">${esc(formatStamp(a.at))}</td>
+                    <td class="p-2 font-bold text-slate-200">${esc(actionLabels[a.action] || a.action)}</td>
+                    <td class="p-2 text-slate-500">${esc(ROLE_LABELS[a.role] || a.role || '-')}</td>
+                </tr>`;
+            }).join('');
+        }
+
         // ---- معاينة بطاقة الدعوة من داخل كشف الإدارة (بدون أي تعديل في البيانات) ----
         function viewAdminBookingCard(idx) {
             const record = (adminCache.bookings || [])[idx];
@@ -2459,22 +2842,44 @@
             const input = document.getElementById('admin-search');
             const q = normSearch(input ? input.value : '');
             const bodies = [document.getElementById('admin-iftar-tbody'), document.getElementById('admin-users-tbody')];
-            let shown = 0, total = 0;
+            const rows = [];
 
             bodies.forEach(function (tb) {
                 if (!tb) return;
-                Array.prototype.forEach.call(tb.rows, function (row) {
-                    const hay = normSearch(row.textContent);
-                    const match = !q || hay.indexOf(q) !== -1;
-                    row.classList.toggle('hidden', !match);
-                    total += 1;
-                    if (match) shown += 1;
-                });
+                Array.prototype.forEach.call(tb.rows, function (row) { rows.push(row); });
             });
+
+            const fieldsOf = function (row) {
+                // كل الأعمدة ما عدا آخر عمود (الأزرار)
+                const count = row.cells.length;
+                const out = [];
+                for (let i = 0; i < count - 1; i++) out.push(normSearch(row.cells[i].textContent));
+                return out;
+            };
+
+            let matched = rows;
+            if (q) {
+                const isNumeric = /^[0-9]+$/.test(q);
+                const exact = [], prefix = [], sub = [];
+
+                rows.forEach(function (row) {
+                    const fields = fieldsOf(row);
+                    if (fields.indexOf(q) !== -1) { exact.push(row); return; }
+                    if (fields.some(function (f) { return f.indexOf(q) === 0; })) { prefix.push(row); return; }
+                    if (fields.some(function (f) { return f.indexOf(q) !== -1; })) { sub.push(row); }
+                });
+
+                // لو الرقم مطابق بالظبط (كود حجز / تليفون / رقم قومي) نعرضه لوحده،
+                // وإلا نوسّع تدريجيًا لحد البحث الجزئي
+                matched = isNumeric ? (exact.length ? exact : (prefix.length ? prefix : sub)) : exact.concat(prefix, sub);
+            }
+
+            const set = new Set(matched);
+            rows.forEach(function (row) { row.classList.toggle('hidden', !set.has(row)); });
 
             const info = document.getElementById('admin-search-info');
             if (info) {
-                info.textContent = q ? ('نتائج البحث: ' + shown + ' من ' + total) : '';
+                info.textContent = q ? ('نتائج البحث: ' + matched.length + ' من ' + rows.length) : '';
             }
         }
 
@@ -2536,6 +2941,7 @@
                         <td class="p-3 font-mono">${esc(u.email || u.phone || '-')}</td>
                         <td class="p-3 text-slate-400">${esc(u.createdAt || '-')}</td>
                         <td class="p-3 text-center whitespace-nowrap">
+                            ${(currentAccount && currentAccount.roleKey === 'admin') ? `<button type="button" onclick="toggleAccountAdmin(${idx})" class="px-2.5 py-1 rounded-lg ${u.roleKey === 'admin' ? 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30' : 'bg-violet-500/20 text-violet-300 hover:bg-violet-500/30'} font-bold ml-1 cursor-pointer">${u.roleKey === 'admin' ? 'إلغاء الأدمن' : 'خليه أدمن'}</button>` : ''}
                             <button type="button" onclick="openEditModal('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-bold ml-1 cursor-pointer">تعديل</button>
                             <button type="button" onclick="deleteRecord('user', ${idx})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold cursor-pointer">حذف</button>
                         </td>
