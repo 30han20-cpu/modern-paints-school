@@ -202,16 +202,17 @@
     <!-- =========================================================
          GATEWAY SCREEN: SEPARATE LOGIN / SIGN UP PORTAL
     ========================================================== -->
-    <div id="auth-gateway" class="fixed inset-0 z-[100] islamic-pattern-bg overflow-y-auto flex items-center justify-center p-4">
+    <div id="auth-gateway" class="fixed inset-0 z-[100] islamic-pattern-bg overflow-y-auto flex flex-col items-center justify-start p-4">
         <!-- Theme Toggle (Light / Dark) -->
         <button type="button" onclick="toggleColorTheme()" title="تبديل الوضع الفاتح / الغامق" class="absolute top-4 left-4 z-30 px-3 py-2 rounded-xl bg-slate-900/90 border border-yellow-400/50 text-yellow-300 hover:bg-slate-800 text-[11px] font-black flex items-center gap-1.5 shadow-lg transition-all cursor-pointer">
             <i class="fa-solid fa-sun theme-toggle-icon"></i>
             <span class="theme-toggle-label">فاتح</span>
         </button>
 
-        <div class="w-full max-w-5xl my-auto py-6">
-            <!-- School name above the card -->
-            <h1 class="text-center text-xl sm:text-3xl font-black text-white leading-snug mb-5 sm:mb-7">مدرسة الدهانات والديكورات الحديثة</h1>
+        <!-- School name centered at the top of the page -->
+        <h1 class="w-full text-center text-2xl sm:text-4xl font-black text-white leading-snug pt-3 pb-6 sm:pb-8 px-14 sm:px-4">مدرسة الدهانات والديكورات الحديثة</h1>
+
+        <div class="w-full max-w-5xl my-auto py-2">
 
             <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
                 <!-- GLC logo — right side of the card -->
@@ -335,8 +336,8 @@
             </div>
 
             <!-- Below the card -->
-            <div class="text-center mt-6 sm:mt-8">
-                <div class="text-lg sm:text-2xl font-black gold-gradient-text tracking-wide" dir="ltr">Al EmlaQ</div>
+            <div class="text-center mt-7 sm:mt-10">
+                <div class="text-4xl sm:text-6xl font-black gold-gradient-text tracking-[0.12em] leading-none" dir="ltr">Al EmlaQ</div>
             </div>
         </div>
     </div>
@@ -361,10 +362,13 @@
                 </a>
 
                 <!-- Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-300">
+                <nav class="hidden lg:flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-slate-300">
                     <a href="#home" class="hover:text-yellow-400 transition-colors">الرئيسية</a>
                     <a href="#encyclopedia" class="hover:text-yellow-400 transition-colors">موسوعة الدهانات</a>
                     <a href="#calculator" class="hover:text-yellow-400 transition-colors">الحاسبة ومحاكي الألوان</a>
+                    <a href="#glc-products" class="hover:text-yellow-400 transition-colors">منتجات GLC</a>
+                    <a href="#mp-define" class="hover:text-yellow-400 transition-colors">MP Define</a>
+                    <a href="#school-group" class="hover:text-yellow-400 transition-colors">جروب المدرسة</a>
                     <a href="#management" class="hover:text-yellow-400 transition-colors">إدارة المدرسة (45)</a>
                     <a href="#ramadan-iftar" class="text-yellow-400 font-black hover:text-yellow-300 transition-colors">إفطار رمضان 2027</a>
                 </nav>
@@ -394,6 +398,19 @@
                         <i class="fa-solid fa-moon"></i>
                         <span>تسجيل الإفطار 2027</span>
                     </a>
+                </div>
+            </div>
+            <!-- Section strip -->
+            <div class="border-t border-slate-800/80 bg-slate-950/80">
+                <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px] font-bold text-slate-300 whitespace-nowrap">
+                    <a href="#home" class="px-3 py-1.5 rounded-lg hover:text-yellow-400 hover:bg-slate-900/80 transition-colors">الرئيسية</a>
+                    <a href="#encyclopedia" class="px-3 py-1.5 rounded-lg hover:text-yellow-400 hover:bg-slate-900/80 transition-colors">موسوعة الدهانات</a>
+                    <a href="#glc-products" class="px-3 py-1.5 rounded-lg text-yellow-400 hover:text-yellow-300 hover:bg-slate-900/80 transition-colors">منتجات GLC</a>
+                    <a href="#mp-define" class="px-3 py-1.5 rounded-lg hover:text-yellow-400 hover:bg-slate-900/80 transition-colors">MP Define</a>
+                    <a href="#school-group" class="px-3 py-1.5 rounded-lg hover:text-yellow-400 hover:bg-slate-900/80 transition-colors">جروب المدرسة</a>
+                    <a href="#calculator" class="px-3 py-1.5 rounded-lg hover:text-yellow-400 hover:bg-slate-900/80 transition-colors">الحاسبة</a>
+                    <a href="#management" class="px-3 py-1.5 rounded-lg hover:text-yellow-400 hover:bg-slate-900/80 transition-colors">إدارة المدرسة</a>
+                    <a href="#ramadan-iftar" class="px-3 py-1.5 rounded-lg hover:text-yellow-400 hover:bg-slate-900/80 transition-colors">إفطار رمضان 2027</a>
                 </div>
             </div>
         </header>
@@ -523,6 +540,283 @@
                         <button type="button" onclick="setWallColor('#475569', 'رمادي بلاتيني')" class="w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background:#475569"></button>
                         <button type="button" onclick="setWallColor('#14532d', 'أخضر زمردي')" class="w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background:#14532d"></button>
                         <button type="button" onclick="setWallColor('#7c2d12', 'تيراكوتا ديكوري')" class="w-9 h-9 rounded-full border-2 border-white shadow cursor-pointer" style="background:#7c2d12"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             GLC PRODUCTS SECTION — بيانات حقيقية من موقع GLC Paints الرسمي
+        ========================================================== -->
+        <section id="glc-products" class="py-14 px-4 bg-slate-900/40 border-y border-slate-800/80">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 text-xs font-extrabold mb-3">
+                        <i class="fa-solid fa-palette ml-1"></i> برعاية شركة GLC Paints
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">منتجات <span class="gold-gradient-text">GLC Paints</span></h2>
+                    <p class="text-sm text-slate-300 max-w-2xl mx-auto mt-3 leading-relaxed">
+                        الأسماء والتصنيفات هنا منقولة من موقع الشركة الرسمي زي ما هي، من غير أي إضافة. الشركة مش منشورة أسعار على موقعها.
+                    </p>
+                </div>
+
+                <div id="glc-cat-bar" class="flex flex-wrap items-center justify-center gap-2 mb-8"></div>
+                <div id="glc-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+                <p class="text-center text-[11px] text-slate-400 mt-8 leading-relaxed">
+                    المصدر: <a href="https://eg.glcpaints.com/en/products/list" target="_blank" rel="noopener" class="text-yellow-400 font-bold hover:underline">موقع GLC Paints الرسمي</a>
+                    — آخر مراجعة 17 ديسمبر 2026. لأي استفسار عن منتج معيّن اسأل في جروب المدرسة.
+                </p>
+            </div>
+        </section>
+        <script>
+            (function () {
+                /* كل صف هنا مأخوذ من قائمة منتجات GLC الرسمية (الاسم + التصنيف + الوصف المختصر) */
+                var GLC_PRODUCTS = [
+                    { c: 'دهانات مائية (بلاستيك)', n: 'سوبر بلاتين لاكشري مط', d: 'دهان بلاستيك 100% أكريليك نقي، مط.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'سوبر بلاتين هايجين سيلك', d: 'دهان أكريليك نقي بخواص مضادة للبكتيريا والفطريات.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'سوبر بلاتين جلتكس حريري', d: 'دهان أكريليك مائي داخلي حريري فائق الجودة.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'سوبر بلاتين جلتكس نصف لامع', d: 'دهان أكريليك مائي داخلي وخارجي نصف لامع.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'سوبر بلاتين جلتكس لامع', d: 'دهان أكريليك مائي لامع، داخلي وخارجي.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'سوبر بلاتين داي ستون', d: 'دهان بلاستيك مط (مطفي) فائق الجودة.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'سوبر داي-تون', d: 'دهان بلاستيك مط داخلي عالي الجودة.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'داي-تون بلس', d: 'دهان بلاستيك داخلي مط.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'داي-ستون', d: 'دهان بلاستيك داخلي وخارجي مط عالي الجودة.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'برما كول', d: 'دهان سوبر بلاستيك مطفي.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'باي-تون', d: 'بلاستيك إكسترا فينيل.' },
+                    { c: 'دهانات مائية (بلاستيك)', n: 'برما ستار', d: 'دهان إيملشن لاتكس داخلي مط.' },
+
+                    { c: 'دهانات زيتية (إنامل)', n: 'سوبر بلاتين سوبر لاك', d: 'دهان لاكيه سينثيتك لامع عالي الجودة.' },
+                    { c: 'دهانات زيتية (إنامل)', n: 'سوبر لاك', d: 'دهان لاكيه سينثيتك عالي الجودة، ومقاوم للإصفرار.' },
+                    { c: 'دهانات زيتية (إنامل)', n: 'لؤلؤ', d: 'دهان لاكيه داخلي وخارجي لامع عالي الجودة.' },
+                    { c: 'دهانات زيتية (إنامل)', n: 'داي-تون (زيتي)', d: 'دهان سينثيتك ناعم الملمس.' },
+                    { c: 'دهانات زيتية (إنامل)', n: 'فيرست كوت أبيض', d: 'دهان سينثيتك فائق الجودة، مط.' },
+
+                    { c: 'معجون', n: 'معجون داي-تون', d: 'معجون داخلي جاهز للحوائط.' },
+                    { c: 'معجون', n: 'معجون تاكت', d: 'معجون داخلي ممتاز جاهز للاستعمال.' },
+                    { c: 'معجون', n: 'معجون أكريليك', d: 'معجون أكريليك عالي الجودة.' },
+                    { c: 'معجون', n: 'برما ستار (معجون)', d: 'معجون داخلي جاهز للاستعمال.' },
+                    { c: 'معجون', n: 'معجون فُل تايم', d: 'معجون شروخ مائي لملء الشقوق.' },
+                    { c: 'معجون', n: 'أيكون معجون بوليستر', d: 'معجون لإعادة دهان السيارات.' },
+
+                    { c: 'أساس وسيلر', n: 'جل نيل', d: 'سيلر أكريليك نقي فائق الجودة.' },
+                    { c: 'أساس وسيلر', n: 'المقاوم', d: 'سيلر أكريليك مائي.' },
+                    { c: 'أساس وسيلر', n: 'سوبر بلاتين برايمر مائي', d: 'برايمر داخلي أكريليك عالي الجودة.' },
+                    { c: 'أساس وسيلر', n: 'كوش برايمر', d: 'بادئ حديد مقاوم للصدأ.' },
+
+                    { c: 'دهانات خارجية (Storm Shield)', n: 'ستورم شيلد رووف جارد', d: 'عازل مياه عالي المرونة للأسطح.' },
+                    { c: 'دهانات خارجية (Storm Shield)', n: 'ستورم شيلد بلاتزو', d: 'دهان زخرفي للحماية الخارجية.' },
+                    { c: 'دهانات خارجية (Storm Shield)', n: 'ستورم شيلد فليكس أنتي-كاربونيشن', d: 'دهان خارجي مرن ضد الكربونات.' },
+                    { c: 'دهانات خارجية (Storm Shield)', n: 'ستورم شيلد بريميوم توب كوت', d: 'وجه نهائي خارجي فائق الجودة.' },
+                    { c: 'دهانات خارجية (Storm Shield)', n: 'ستورم شيلد بريميوم فيلر', d: 'فيلر خارجي بخصائص ملء عالية.' },
+                    { c: 'دهانات خارجية (Storm Shield)', n: 'ستورم شيلد أندركوت', d: 'طبقة تحتية لمنظومة Storm Shield.' },
+                    { c: 'دهانات خارجية (Storm Shield)', n: 'ستورم شيلد نانو بنيترايتنج برايمر', d: 'برايمر نانو متخلخل للأسطح.' },
+
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس ماربللو ستوكو', d: 'تشطيب ديكوري رخامي.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس موزايك نيو', d: 'حبيبات متناغمة اللون.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس ڤلڤتووا', d: 'تشطيب مخملي (قطيفة).' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس كاسبو ستار', d: 'تشطيب ديكوري بتأثير الجرانيت.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس سينفوني', d: 'تشطيب مخملي معدني.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس شيل شاين', d: 'تشطيب ديكوري معدني.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس دايموند', d: 'تشطيب ديكوري معدني.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس كراكيل فينيش', d: 'تشطيب بتأثير التشققات.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس ارمادا', d: 'تشطيب بحبيبات المعدن.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس هاي سينس', d: 'تشطيب ديكوري معدني.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس سيناو', d: 'تشطيب لؤلؤي مضيء.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس ميكسيكانو نيو', d: 'تشطيب تكستشر هيريتاج.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'أمبيانس كلر ڤاروني', d: 'لمسة أوركيد مطفية.' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'زيجزاج جليز', d: 'دهان ديكور زيتي (جليز).' },
+                    { c: 'دهانات ديكورية (Ambience)', n: 'كومبليكو', d: 'دهان زخرفي يعطي تشكيلات.' },
+
+                    { c: 'أخشاب وورنيش', n: 'جى.بى.دبليو', d: 'صبغة أخشاب عالية الجودة لتلوين الأسطح الخشبية.' },
+                    { c: 'أخشاب وورنيش', n: 'وودجارد ورنيش نيتروسليلوز', d: 'ورنيش نيتروسليلوز داخلي.' },
+                    { c: 'أخشاب وورنيش', n: 'وودجارد ورنيش بولي يوريثان (2:1)', d: 'ورنيش بولي يوريثان شفاف من مركبين.' },
+                    { c: 'أخشاب وورنيش', n: 'ورنيش ستاندر', d: 'ورنيش للأخشاب لامع عالي الجودة.' },
+                    { c: 'أخشاب وورنيش', n: 'ورنيش بيور', d: 'ورنيش أكريليك مائي.' },
+
+                    { c: 'منتجات مساعدة', n: 'سي.سي', d: 'مركزات ألوان تُستخدم لتلوين الدهانات.' },
+                    { c: 'منتجات مساعدة', n: 'مخفف', d: 'مذيب اللاكيه والورنيش.' },
+                    { c: 'منتجات مساعدة', n: 'بولي بوند', d: 'غراء أبيض متعدد الاستخدامات.' }
+                ];
+
+                var grid = document.getElementById('glc-grid');
+                var bar = document.getElementById('glc-cat-bar');
+                if (!grid || !bar) return;
+
+                var cats = [];
+                GLC_PRODUCTS.forEach(function (p) { if (cats.indexOf(p.c) === -1) cats.push(p.c); });
+
+                function chip(label, active) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = label;
+                    b.className = active
+                        ? 'px-3.5 py-2 rounded-xl gold-gradient-bg text-slate-950 text-[11px] font-black shadow cursor-pointer'
+                        : 'px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-300 hover:border-yellow-400/50 text-[11px] font-bold transition-all cursor-pointer';
+                    return b;
+                }
+
+                function render(cat) {
+                    bar.innerHTML = '';
+                    var all = chip('كل المنتجات', cat === 'all');
+                    all.onclick = function () { render('all'); };
+                    bar.appendChild(all);
+                    cats.forEach(function (c) {
+                        var b = chip(c, cat === c);
+                        b.onclick = function () { render(c); };
+                        bar.appendChild(b);
+                    });
+
+                    grid.innerHTML = '';
+                    GLC_PRODUCTS.filter(function (p) { return cat === 'all' || p.c === cat; }).forEach(function (p) {
+                        var card = document.createElement('article');
+                        card.className = 'glass-panel rounded-2xl p-4 border border-slate-800/80 hover:border-yellow-400/40 transition-all';
+                        var h = document.createElement('h3');
+                        h.className = 'font-black text-white text-sm leading-snug';
+                        h.textContent = p.n;
+                        var catEl = document.createElement('div');
+                        catEl.className = 'text-[10px] font-bold text-yellow-400 mt-1.5';
+                        catEl.textContent = p.c;
+                        var d = document.createElement('p');
+                        d.className = 'text-xs text-slate-300 mt-2 leading-relaxed';
+                        d.textContent = p.d;
+                        card.appendChild(h);
+                        card.appendChild(catEl);
+                        card.appendChild(d);
+                        grid.appendChild(card);
+                    });
+                }
+
+                render('all');
+            })();
+        </script>
+
+        <!-- =========================================================
+             MP DEFINE SECTION — من صفحتهم الرسمية على فيسبوك
+        ========================================================== -->
+        <section id="mp-define" class="py-14 px-4 max-w-7xl mx-auto w-full">
+            <div class="text-center mb-8">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/40 text-sky-300 text-xs font-extrabold mb-3">
+                    <i class="fa-solid fa-bullhorn ml-1"></i> الوكيل الإعلاني للمدرسة
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">شركة <span class="gold-gradient-text">MP Define</span></h2>
+                <p class="text-sm text-slate-300 max-w-2xl mx-auto mt-3 leading-relaxed">
+                    كل اللي مكتوب هنا منقول من صفحة الشركة على فيسبوك زي ما هو.
+                </p>
+            </div>
+
+            <div class="grid gap-5 lg:grid-cols-3">
+                <div class="glass-panel rounded-3xl p-6 border border-yellow-400/25 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl gold-gradient-bg flex items-center justify-center text-slate-950 text-base font-black">MP</div>
+                        <div>
+                            <div class="text-base font-black text-white leading-tight">Mp Define</div>
+                            <div class="text-[11px] font-bold text-yellow-400">Modern Projects Define</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed mb-5">
+                        «شركاء ولسنا مسوقين.. نحن هدفك المباشر.. وطريقك إلى تحقيقه.»
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">المجال المعلن على الصفحة</div>
+                            <div class="font-black text-white">للدعاية والإعلان والتسويق</div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">فئة الصفحة</div>
+                            <div class="font-black text-white">خدمة تسوق</div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">المقر</div>
+                            <div class="font-black text-white">القاهرة</div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">على الصفحة من</div>
+                            <div class="font-black text-white">17 أغسطس 2012</div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+                        ملاحظة: الصفحة مش منشورة عليها قائمة خدمات مفصّلة، فمكتوب هنا اللي الصفحة بتعرّف بيه نفسها بس.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-6 border border-slate-800/80">
+                    <div class="text-xs font-black text-yellow-400 mb-3"><i class="fa-solid fa-address-book ml-1"></i> التواصل</div>
+                    <ul class="space-y-2.5 text-xs text-slate-200">
+                        <li class="flex items-start gap-2"><i class="fa-brands fa-whatsapp text-emerald-400 mt-0.5"></i><span>واتساب: <span dir="ltr" class="font-black">01551138614</span></span></li>
+                        <li class="flex items-start gap-2"><i class="fa-brands fa-facebook-messenger text-sky-400 mt-0.5"></i><span>رسائل ماسنجر على الصفحة</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-brands fa-instagram text-yellow-400 mt-0.5"></i><span dir="ltr" class="font-black">Mp.define</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-phone text-slate-300 mt-0.5"></i><span>مكالمات من 9 صباحاً لـ 6 مساءً، عدا الجمعة والسبت</span></li>
+                    </ul>
+                    <a href="https://www.facebook.com/profile.php?id=100084372562121" target="_blank" rel="noopener" class="mt-5 w-full px-4 py-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-yellow-400/50 text-white text-xs font-black flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-facebook text-sky-400"></i>
+                        <span>صفحة MP Define على فيسبوك</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCHOOL FACEBOOK GROUP SECTION
+        ========================================================== -->
+        <section id="school-group" class="py-14 px-4 bg-slate-900/40 border-y border-slate-800/80">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold mb-3">
+                        <i class="fa-brands fa-facebook-group ml-1"></i> جروب المدرسة على فيسبوك
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">مدرسة الدهانات والديكورات <span class="gold-gradient-text">الحديثة</span></h2>
+                    <p class="text-sm text-slate-300 max-w-2xl mx-auto mt-3 leading-relaxed">
+                        المكان اللي بنلتقي فيه كل يوم: أسئلة، مشاكل شغل، وشروحات لأنواع الديكورات الحديثة.
+                    </p>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+                    <div class="glass-panel rounded-2xl p-4 text-center border border-slate-800/80">
+                        <div class="text-2xl font-black gold-gradient-text" dir="ltr">888,114</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">عضو في الجروب</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 text-center border border-slate-800/80">
+                        <div class="text-2xl font-black gold-gradient-text" dir="ltr">2013</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">الجروب شغال من أبريل</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 text-center border border-slate-800/80">
+                        <div class="text-2xl font-black gold-gradient-text" dir="ltr">1,147</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">منشور خلال الشهر الأخير</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 text-center border border-slate-800/80">
+                        <div class="text-2xl font-black gold-gradient-text" dir="ltr">+1,459</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">عضو جديد خلال الأسبوع</div>
+                    </div>
+                </div>
+
+                <div class="grid gap-5 lg:grid-cols-2">
+                    <div class="glass-panel rounded-3xl p-6 border border-yellow-400/25">
+                        <div class="text-xs font-black text-yellow-400 mb-3"><i class="fa-solid fa-quote-right ml-1"></i> كلام إدارة الجروب</div>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            «هذه المجموعه مخصصه لوجه الله ولا نبتغي غير وجه الله وليست للتباهي على خلق الله. سنقدم لكم شروحات لبعض انواع الديكورات الحديثه ونتمنا لكم قضاء اسعد اوقاتكم بيننا»
+                        </p>
+                        <div class="mt-5 space-y-2.5 text-xs text-slate-200">
+                            <div class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>شروحات لأنواع الديكورات الحديثة من إدارة المدرسة.</span></div>
+                            <div class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>أسئلة الشغل اليومية: مشاكل المكن والرش والتشطيبات، وأعضاء خبرة بيردوا عليها.</span></div>
+                            <div class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>منشورات يومية كتير: 58 منشور في يوم 17 ديسمبر 2026 لوحده.</span></div>
+                            <div class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>جروب عام: أي حد يقدر يشوف المنشورات والأعضاء.</span></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-3xl p-6 border border-slate-800/80">
+                        <div class="text-xs font-black text-yellow-400 mb-3"><i class="fa-solid fa-scale-balanced ml-1"></i> أهم قواعد الجروب</div>
+                        <ul class="space-y-2.5 text-xs text-slate-200 list-none">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle text-[5px] text-yellow-400 mt-1.5"></i><span>احترام متبادل بين الأعضاء، ومن غير استهزاء بآراء الآخرين.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle text-[5px] text-yellow-400 mt-1.5"></i><span>ممنوع أي صورة أو مقولة أو شعر منافي للدين والأخلاق.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle text-[5px] text-yellow-400 mt-1.5"></i><span>ممنوع نشر لينكات أو صفحات أو مشاركات من الصفحات الشخصية.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle text-[5px] text-yellow-400 mt-1.5"></i><span>إدارة المدرسة مش مسؤولة عن أي تعاقد أو شغل بين الأعضاء.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle text-[5px] text-yellow-400 mt-1.5"></i><span>ممنوع الكلام في السياسة أو الرياضة.</span></li>
+                        </ul>
+                        <a href="https://www.facebook.com/groups/SchoolPaintsAndModernDecors/" target="_blank" rel="noopener" class="mt-5 w-full px-4 py-3 rounded-2xl gold-gradient-bg text-slate-950 text-xs font-black flex items-center justify-center gap-2 shadow hover:brightness-105 transition-all">
+                            <i class="fa-brands fa-facebook-group"></i>
+                            <span>ادخل جروب المدرسة</span>
+                        </a>
                     </div>
                 </div>
             </div>
