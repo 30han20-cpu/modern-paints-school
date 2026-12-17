@@ -1103,7 +1103,7 @@
                                         <span>طباعة التذكرة</span>
                                     </button>
                                 </div>
-                                <button type="button" onclick="resetForAnotherRegistration()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#091834] border border-slate-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+                                <button type="button" id="ticket-another-btn" onclick="resetForAnotherRegistration()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#091834] border border-slate-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
                                     <i class="fa-solid fa-user-plus"></i>
                                     <span>تسجيل شخص آخر</span>
                                 </button>
@@ -1125,6 +1125,21 @@
     <!-- =========================================================
          ADMIN ROSTER MODAL (GLC & MP DEFINE ONLY)
     ========================================================== -->
+    <div id="admin-card-modal" class="fixed inset-0 z-[120] hidden bg-slate-950/95 backdrop-blur-md overflow-y-auto p-4">
+        <div class="max-w-4xl mx-auto my-6">
+            <div class="flex items-center justify-between gap-3 pb-3">
+                <h3 class="text-sm sm:text-base font-black text-yellow-300 flex items-center gap-2">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>بطاقة الدعوة</span>
+                </h3>
+                <button type="button" onclick="closeAdminCardModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="admin-card-holder"></div>
+        </div>
+    </div>
+
     <div id="admin-roster-modal" class="fixed inset-0 z-[110] hidden bg-slate-950/90 backdrop-blur-md overflow-y-auto p-4">
         <div class="max-w-6xl mx-auto glass-panel rounded-3xl p-5 sm:p-7 border border-yellow-400/40 my-6">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
@@ -1138,7 +1153,12 @@
                         إجمالي حسابات الموقع: <span id="admin-users-count" class="text-sky-400 font-black">0</span>
                     </p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="relative flex items-center w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3 text-slate-400 text-xs pointer-events-none"></i>
+                        <input id="admin-search" type="search" oninput="filterAdminRoster()" placeholder="ابحث بالاسم أو الكود أو التليفون أو GLC أو الرقم القومي" class="w-full pr-9 pl-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-yellow-400 outline-none text-xs text-white placeholder:text-slate-500" />
+                    </div>
+                    <span id="admin-search-info" class="text-[11px] font-bold text-yellow-300"></span>
                     <button type="button" onclick="exportIftarCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-file-excel"></i>
                         <span>تصدير كشف Excel (CSV)</span>
@@ -2390,6 +2410,74 @@
             </td></tr>`;
         }
 
+        // ---- معاينة بطاقة الدعوة من داخل كشف الإدارة (بدون أي تعديل في البيانات) ----
+        function viewAdminBookingCard(idx) {
+            const record = (adminCache.bookings || [])[idx];
+            if (!record) {
+                showToastMessage('تعذّر إيجاد بيانات هذا الحجز.', true);
+                return;
+            }
+            const wrapper = document.getElementById('ticket-result-wrapper');
+            const holder = document.getElementById('admin-card-holder');
+            if (!wrapper || !holder) return;
+
+            if (!wrapper.__originParent) {
+                wrapper.__originParent = wrapper.parentElement;
+                wrapper.__originNext = wrapper.nextElementSibling;
+            }
+
+            holder.appendChild(wrapper);
+
+            const anotherBtn = document.getElementById('ticket-another-btn');
+            if (anotherBtn) anotherBtn.classList.add('hidden');
+
+            displayIssuedTicket(record);
+            document.getElementById('admin-card-modal').classList.remove('hidden');
+        }
+
+        function closeAdminCardModal() {
+            document.getElementById('admin-card-modal').classList.add('hidden');
+            const wrapper = document.getElementById('ticket-result-wrapper');
+            if (wrapper && wrapper.__originParent) {
+                wrapper.classList.add('hidden');
+                wrapper.__originParent.insertBefore(wrapper, wrapper.__originNext || null);
+            }
+            const anotherBtn = document.getElementById('ticket-another-btn');
+            if (anotherBtn) anotherBtn.classList.remove('hidden');
+        }
+
+        // ---- بحث فوري في كشف الإدارة (اسم / كود / تليفون / GLC / رقم قومي) ----
+        function normSearch(value) {
+            return String(value === null || value === undefined ? '' : value)
+                .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+                .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+                .toLowerCase()
+                .replace(/[\s\u200e\u200f\u061c-]/g, '');
+        }
+
+        function filterAdminRoster() {
+            const input = document.getElementById('admin-search');
+            const q = normSearch(input ? input.value : '');
+            const bodies = [document.getElementById('admin-iftar-tbody'), document.getElementById('admin-users-tbody')];
+            let shown = 0, total = 0;
+
+            bodies.forEach(function (tb) {
+                if (!tb) return;
+                Array.prototype.forEach.call(tb.rows, function (row) {
+                    const hay = normSearch(row.textContent);
+                    const match = !q || hay.indexOf(q) !== -1;
+                    row.classList.toggle('hidden', !match);
+                    total += 1;
+                    if (match) shown += 1;
+                });
+            });
+
+            const info = document.getElementById('admin-search-info');
+            if (info) {
+                info.textContent = q ? ('نتائج البحث: ' + shown + ' من ' + total) : '';
+            }
+        }
+
         async function renderAdminTables() {
             const iftarTbody = document.getElementById('admin-iftar-tbody');
             const usersTbody = document.getElementById('admin-users-tbody');
@@ -2415,6 +2503,7 @@
 
             document.getElementById('admin-iftar-count').textContent = registrants.length;
             document.getElementById('admin-users-count').textContent = users.length;
+            filterAdminRoster();
 
             if (registrants.length === 0) {
                 iftarTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">لا يوجد مسجلون في الإفطار الرمضاني بعد.</td></tr>`;
@@ -2428,6 +2517,7 @@
                         <td class="p-3 font-bold text-sky-400">${esc(r.glcId)}</td>
                         <td class="p-3 text-slate-400">${esc(r.timestamp || '-')}</td>
                         <td class="p-3 text-center whitespace-nowrap">
+                            <button type="button" onclick="viewAdminBookingCard(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 font-bold ml-1 cursor-pointer">اعرض</button>
                             <button type="button" onclick="openEditModal('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-bold ml-1 cursor-pointer">تعديل</button>
                             <button type="button" onclick="deleteRecord('iftar', ${idx})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold cursor-pointer">حذف</button>
                         </td>
@@ -2811,3 +2901,4 @@
     </script>
 </body>
 </html>
+
