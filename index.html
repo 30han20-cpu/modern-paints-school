@@ -386,7 +386,7 @@
                     <a href="#cmb-products" class="hover:text-yellow-400 transition-colors">منتجات CMB</a>
                     <a href="#mp-define" class="hover:text-yellow-400 transition-colors">MP Define</a>
                     <a href="#school-group" class="hover:text-yellow-400 transition-colors">جروب المدرسة</a>
-                    <a href="#management" class="hover:text-yellow-400 transition-colors">إدارة المدرسة (45)</a>
+                    <a href="#management" class="hover:text-yellow-400 transition-colors">إدارة المدرسة</a>
                     <a href="#ramadan-iftar" class="text-yellow-400 font-black hover:text-yellow-300 transition-colors">إفطار رمضان 2027</a>
                 </nav>
 
@@ -2546,10 +2546,36 @@
         <section id="management" class="py-14 px-4 max-w-7xl mx-auto w-full">
             <div class="text-center mb-8">
                 <span class="text-xs font-black text-yellow-400">الهيكل التنظيمي</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">إدارة مدرسة الدهانات والديكورات الحديثة (45 عضواً)</h2>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">إدارة المدرسة</h2>
+                <p class="text-sm text-slate-300 mt-2">المسؤولون والمشرفون على جروب المدرسة على فيسبوك — <span id="management-count">41</span> عضواً. اضغط على أي حد تشوف بياناته.</p>
             </div>
             <div id="management-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
         </section>
+
+        <!-- Management member details modal -->
+        <div id="management-modal" class="fixed inset-0 z-[118] hidden bg-slate-950/90 backdrop-blur-md overflow-y-auto p-4">
+            <div class="min-h-full flex items-start sm:items-center justify-center py-4">
+                <div class="glass-panel w-full max-w-md rounded-3xl border border-yellow-400/30 shadow-2xl overflow-hidden">
+                    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-800/80">
+                        <div class="text-xs font-black text-yellow-400"><i class="fa-solid fa-user-tie ml-1"></i> إدارة المدرسة</div>
+                        <button type="button" onclick="closeAdminMember()" title="إغلاق" class="w-9 h-9 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="p-6 text-center">
+                        <div id="mg-photo-wrap" class="mb-4"></div>
+                        <h3 id="mg-name" class="text-lg font-black text-white leading-snug"></h3>
+                        <div id="mg-role" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-lg bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 text-[11px] font-black"></div>
+                        <p id="mg-since" class="text-[11px] text-slate-400 font-bold mt-2.5"></p>
+                        <a id="mg-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 mt-5 px-5 py-3 rounded-xl bg-[#1877F2] hover:brightness-110 text-white text-xs font-black transition-all w-full">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>افتح صفحته على فيسبوك</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         <!-- =========================================================
              RAMADAN IFTAR 2027 REGISTRATION & LUXURY INVITATION CARD
@@ -4986,25 +5012,130 @@
             document.getElementById('selected-color-code').textContent = `${hex.toUpperCase()} • ${label}`;
         }
 
-        // Render 45 School Management Members
+        // إدارة المدرسة — بيانات حقيقية من جروب المدرسة على فيسبوك
+        const ADMIN_TEAM = [
+            {"n": "محمد المعداوي", "r": "مسؤول", "u": "https://www.facebook.com/profile.php?id=100066719343597", "s": "", "i": "01.jpg"},
+            {"n": "مدرسة الدهانات والديكورات الحديثه", "r": "مسؤول", "u": "https://www.facebook.com/profile.php?id=100066645103764", "s": "", "i": "02.jpg"},
+            {"n": "محمد المعداوي", "r": "مسؤول", "u": "https://www.facebook.com/profile.php?id=100002180528614", "s": "", "i": "03.jpg"},
+            {"n": "Mp Define", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100084372562121", "s": "٢٠ أغسطس ٢٠٢٢", "i": "04.jpg"},
+            {"n": "Abo Ali", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100078031630583", "s": "٨ فبراير ٢٠٢٢", "i": "05.jpg"},
+            {"n": "محمد مسعد ابو فياض", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100077292705989", "s": "١٩ يناير ٢٠٢٢", "i": "06.jpg"},
+            {"n": "مصطفى الخطيب", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100039063918829", "s": "١١ يوليو ٢٠١٩", "i": "07.jpg"},
+            {"n": "كابو السياف", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100022642942171", "s": "٢٢ ديسمبر ٢٠٢٥", "i": "08.jpg"},
+            {"n": "مصطفي سعيد", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100014520164828", "s": "٢٤ ديسمبر ٢٠١٨", "i": "09.jpg"},
+            {"n": "Ayman Abdelwahab", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100013402180034", "s": "٢٥ أبريل ٢٠١٧", "i": "10.jpg"},
+            {"n": "سامى عبدالتواب", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100012493270248", "s": "٥ يونيو ٢٠٢١", "i": "11.jpg"},
+            {"n": "كريم كيشو", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100010168748981", "s": "٢١ نوفمبر ٢٠١٥", "i": "12.jpg"},
+            {"n": "Essam Abdo", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100009754864215", "s": "٢٠ نوفمبر ٢٠١٦", "i": "13.jpg"},
+            {"n": "محمد الجندى", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100008794355852", "s": "٢ فبراير ٢٠١٨", "i": "14.jpg"},
+            {"n": "عمر محمد", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100008418707185", "s": "٢٧ ديسمبر ٢٠١٨", "i": "15.jpg"},
+            {"n": "اشرف اسبونش", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100008223067785", "s": "٤ مارس ٢٠١٦", "i": "16.jpg"},
+            {"n": "حماده السراميجى", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100007809185662", "s": "٢٨ مارس ٢٠١٦", "i": "17.jpg"},
+            {"n": "أحمد البطوط", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100007778983549", "s": "٢٤ ديسمبر ٢٠١٨", "i": "18.jpg"},
+            {"n": "Ahm ED", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100007579607963", "s": "٢٧ أبريل ٢٠١٨", "i": "19.jpg"},
+            {"n": "اشرف خلف", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100007457228097", "s": "٢٤ ديسمبر ٢٠١٨", "i": "20.jpg"},
+            {"n": "غريب محمد", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100007196774251", "s": "١٨ نوفمبر ٢٠١٥", "i": "21.jpg"},
+            {"n": "محمد رومى", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100006677086038", "s": "٢ مارس ٢٠١٨", "i": "22.jpg"},
+            {"n": "حماده حنفي", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100005992380576", "s": "١٩ نوفمبر ٢٠١٥", "i": "23.jpg"},
+            {"n": "هاني عزت", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100005968116406", "s": "١٩ أكتوبر ٢٠٢٦", "i": "24.jpg"},
+            {"n": "مصطفي احمد حسن", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100005642586236", "s": "٩ فبراير ٢٠٢٠", "i": "25.jpg"},
+            {"n": "مؤمن عبد النعيم", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100005304159757", "s": "٢٤ ديسمبر ٢٠١٨", "i": "26.jpg"},
+            {"n": "Ahmed Ragab", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100005213733597", "s": "١١ أغسطس ٢٠١٩", "i": "27.jpg"},
+            {"n": "Yasser Alteraawi", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100005152667375", "s": "١١ فبراير ٢٠١٨", "i": "28.jpg"},
+            {"n": "هشام الصعيدي", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100005146840433", "s": "٢٤ ديسمبر ٢٠١٨", "i": "29.jpg"},
+            {"n": "هشام ابوعدنان", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100004814687820", "s": "٣١ ديسمبر ٢٠١٥", "i": "30.jpg"},
+            {"n": "Hares El Bauomy", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100004791099528", "s": "٢٣ يوليو ٢٠١٩", "i": "31.jpg"},
+            {"n": "محمد الجبلاوى ابوانس", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100004508860618", "s": "٢٤ ديسمبر ٢٠١٨", "i": "32.jpg"},
+            {"n": "تامر عفيفى", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100003875620602", "s": "٢١ فبراير ٢٠٢٦", "i": "33.jpg"},
+            {"n": "محمود الحلواني", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100003580954185", "s": "٢٤ ديسمبر ٢٠١٨", "i": "34.jpg"},
+            {"n": "محمد فتحي", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100002988709091", "s": "٩ فبراير ٢٠١٦", "i": "35.jpg"},
+            {"n": "رفيق عبدالنور", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100002774642522", "s": "٢٤ ديسمبر ٢٠١٨", "i": "36.jpg"},
+            {"n": "مصطفى محمد صلاح", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100002588557407", "s": "١٨ يونيو ٢٠٢٠", "i": "37.jpg"},
+            {"n": "كامل البيجى", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100002462127499", "s": "١٩ ديسمبر ٢٠١٥", "i": "38.jpg"},
+            {"n": "بدر رجب", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100002113009718", "s": "١٩ نوفمبر ٢٠١٥", "i": "39.jpg"},
+            {"n": "حسن نشأت", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100001269343908", "s": "١٤ مارس ٢٠١٧", "i": "40.jpg"},
+            {"n": "أيمن جابر", "r": "مشرف", "u": "https://www.facebook.com/profile.php?id=100000420162694", "s": "١١ سبتمبر ٢٠١٦", "i": "41.jpg"}
+        ];
+
         function renderManagementMembers() {
             const grid = document.getElementById('management-grid');
             if (!grid) return;
-            const roles = ['رئيس مجلس الإدارة', 'مدير التدريب الفني', 'مشرف الديكورات الحديثة', 'منسق العلاقات العامة', 'عضو اللجنة الفنية'];
-            let html = '';
-            for (let i = 1; i <= 45; i++) {
-                const roleTitle = roles[(i - 1) % roles.length];
-                html += `
-                    <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-yellow-400/40 transition-all text-center">
-                        <div class="w-9 h-9 rounded-full bg-yellow-400/15 text-yellow-400 font-black text-xs flex items-center justify-center mx-auto mb-1.5">
-                            ${i}
-                        </div>
-                        <div class="text-xs font-black text-white">عضو الإدارة #${i}</div>
-                        <div class="text-[10px] font-bold text-slate-400 mt-0.5">${roleTitle}</div>
-                    </div>
-                `;
+            const countEl = document.getElementById('management-count');
+            if (countEl) countEl.textContent = ADMIN_TEAM.length;
+
+            grid.innerHTML = '';
+            ADMIN_TEAM.forEach(function (m, i) {
+                const card = document.createElement('article');
+                card.className = 'glass-panel rounded-2xl p-3 border border-slate-800/80 hover:border-yellow-400/50 transition-all text-center cursor-pointer';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', 'بيانات ' + m.n);
+
+                if (m.i) {
+                    const img = document.createElement('img');
+                    img.src = 'fb-admins/' + m.i;
+                    img.alt = m.n;
+                    img.loading = 'lazy';
+                    img.className = 'w-16 h-16 rounded-full object-cover mx-auto mb-2 border-2 border-yellow-400/40 bg-slate-900';
+                    card.appendChild(img);
+                } else {
+                    const ph = document.createElement('div');
+                    ph.className = 'w-16 h-16 rounded-full mx-auto mb-2 border-2 border-yellow-400/40 bg-yellow-400/15 text-yellow-400 font-black text-lg flex items-center justify-center';
+                    ph.textContent = m.n.trim().charAt(0);
+                    card.appendChild(ph);
+                }
+
+                const nm = document.createElement('div');
+                nm.className = 'text-xs font-black text-white leading-snug';
+                nm.textContent = m.n;
+                card.appendChild(nm);
+
+                const rl = document.createElement('div');
+                rl.className = 'text-[10px] font-bold text-yellow-400 mt-0.5';
+                rl.textContent = m.r;
+                card.appendChild(rl);
+
+                card.onclick = function () { openAdminMember(i); };
+                card.onkeydown = function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAdminMember(i); }
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        function openAdminMember(i) {
+            const m = ADMIN_TEAM[i];
+            if (!m) return;
+            const modal = document.getElementById('management-modal');
+            const photoWrap = document.getElementById('mg-photo-wrap');
+            photoWrap.innerHTML = '';
+            if (m.i) {
+                const img = document.createElement('img');
+                img.src = 'fb-admins/' + m.i;
+                img.alt = m.n;
+                img.className = 'w-28 h-28 rounded-full object-cover border-2 border-yellow-400/50 bg-slate-900 mx-auto';
+                photoWrap.appendChild(img);
+            } else {
+                const ph = document.createElement('div');
+                ph.className = 'w-28 h-28 rounded-full mx-auto border-2 border-yellow-400/50 bg-yellow-400/15 text-yellow-400 font-black text-3xl flex items-center justify-center';
+                ph.textContent = m.n.trim().charAt(0);
+                photoWrap.appendChild(ph);
             }
-            grid.innerHTML = html;
+            document.getElementById('mg-name').textContent = m.n;
+            document.getElementById('mg-role').textContent = m.r;
+            const sinceEl = document.getElementById('mg-since');
+            if (m.s) { sinceEl.textContent = 'مشرف من: ' + m.s; sinceEl.classList.remove('hidden'); }
+            else { sinceEl.classList.add('hidden'); }
+            const link = document.getElementById('mg-link');
+            if (m.u) { link.href = m.u; link.classList.remove('hidden'); }
+            else { link.classList.add('hidden'); }
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminMember() {
+            document.getElementById('management-modal').classList.add('hidden');
+            document.body.style.overflow = '';
         }
 
         /* =========================================================
