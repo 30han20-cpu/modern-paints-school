@@ -1,5 +1,5 @@
-/* مدرسة الدهانات والديكورات الحديثة — Service Worker (v2: allowlist + كاش للردود الناجحة فقط) */
-const CACHE = 'mps-shell-v2';
+/* مدرسة الدهانات والديكورات الحديثة — Service Worker (v3: allowlist + كاش للردود الناجحة فقط) */
+const CACHE = 'mps-shell-v3';
 const OFFLINE_URL = '/offline.html';
 
 /* الأصول والصفحات العامة المسموح بتخزينها فقط */

@@ -3372,6 +3372,13 @@
             },
 
             _registerLocal(payload) {
+                // التسجيل لازم يعدّي على قاعدة البيانات: أي تسجيل محلي مابيتحفظش ولا بيتفحصش
+                return {
+                    ok: false,
+                    status: 'offline',
+                    message: 'تعذّر الاتصال بقاعدة البيانات. التسجيل محتاج إنترنت — جرّب تاني بعد ما الاتصال يرجع.'
+                };
+                // eslint-disable-next-line no-unreachable
                 const users = getUsersDB();
                 const roleKey = roleKeyFromSpecialty(payload.specialty);
                 const max = roleKey === 'admin' ? MAX_GENERAL_ADMIN_ACCOUNTS : 1;
