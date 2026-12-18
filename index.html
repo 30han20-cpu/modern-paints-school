@@ -3,15 +3,25 @@
 <head>
     <meta charset="UTF-8" />
     <script>
-        /* اختيار الوضع (فاتح / غامق) — يُقرأ قبل رسم الصفحة لمنع الوميض */
+        /* اختيار الوضع (فاتح / غامق) — يُقرأ قبل رسم الصفحة لمنع الوميض
+           الافتراضي: إعدادات النظام (prefers-color-scheme)، والاختيار اليدوي يتغلب عليها */
         (function () {
-            var savedTheme = 'dark';
+            var theme = null;
             try {
-                savedTheme = localStorage.getItem('mp_site_theme') === 'light' ? 'light' : 'dark';
+                var savedTheme = localStorage.getItem('mp_site_theme');
+                if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
             } catch (e) {
-                savedTheme = 'dark';
+                /* التخزين غير متاح */
             }
-            document.documentElement.setAttribute('data-theme', savedTheme);
+            if (!theme) {
+                try {
+                    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+                        ? 'light' : 'dark';
+                } catch (e2) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -94,7 +104,7 @@
 
         /* =========================================================
            نظام الوضع الفاتح / الغامق
-           (الوضع الغامق هو الافتراضي — الفاتح يُفعّل من زرار التبديل)
+           (يتبع إعدادات النظام افتراضيًا — وزرار التبديل يبقى override محفوظ)
         ========================================================= */
         html { color-scheme: dark; }
         html[data-theme="light"] { color-scheme: light; }
@@ -5139,9 +5149,29 @@
         }
 
         /* =========================================================
-           نظام الوضع الفاتح / الغامق (محفوظ في localStorage)
+           نظام الوضع الفاتح / الغامق
+           الافتراضي: إعدادات النظام (prefers-color-scheme) — والاختيار اليدوي
+           (محفوظ في localStorage) يتغلب عليها، وبيتغير مباشرة لو النظام اتغيّر
         ========================================================= */
         const THEME_STORAGE_KEY = 'mp_site_theme';
+
+        function systemColorTheme() {
+            try {
+                return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+                    ? 'light' : 'dark';
+            } catch (e) {
+                return 'dark';
+            }
+        }
+
+        function savedColorTheme() {
+            try {
+                const saved = localStorage.getItem(THEME_STORAGE_KEY);
+                return (saved === 'light' || saved === 'dark') ? saved : null;
+            } catch (e) {
+                return null;
+            }
+        }
 
         function currentColorTheme() {
             return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -5171,11 +5201,24 @@
 
         function toggleColorTheme() {
             const next = currentColorTheme() === 'light' ? 'dark' : 'light';
+            /* الاختيار اليدوي يُحفظ ويتغلب على إعدادات النظام من هنا ورايح */
             applyColorTheme(next, true);
             if (typeof showToastMessage === 'function') {
                 showToastMessage(next === 'light' ? 'تم تشغيل الوضع الفاتح' : 'تم تشغيل الوضع الغامق');
             }
         }
+
+        /* متابعة تغيير إعداد النظام والموقع مفتوح — يُطبَّق فقط لو مفيش اختيار يدوي */
+        (function () {
+            if (!window.matchMedia) return;
+            const mq = window.matchMedia('(prefers-color-scheme: light)');
+            const onSystemThemeChange = function () {
+                if (savedColorTheme()) return;
+                applyColorTheme(systemColorTheme(), false);
+            };
+            if (mq.addEventListener) mq.addEventListener('change', onSystemThemeChange);
+            else if (mq.addListener) mq.addListener(onSystemThemeChange);
+        })();
 
         /* =========================================================
            19) تشغيل الموقع
